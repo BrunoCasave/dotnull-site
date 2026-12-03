@@ -17,6 +17,9 @@ import html
 import json
 import importlib.util
 import pathlib
+import sys
+
+sys.dont_write_bytecode = True
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent  # apps/choshoku
 BASE = "https://dotnull.co.jp/apps/choshoku"
