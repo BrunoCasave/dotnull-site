@@ -23,7 +23,13 @@ BASE = "https://dotnull.co.jp/apps/choshoku"
 LANGS = ["ja", "en", "es", "fr", "pt-BR", "de", "ko", "zh-Hans"]
 MODULES = {"pt-BR": "pt_BR", "zh-Hans": "zh_Hans"}
 HREFLANG = {l: l for l in LANGS}
-VERSION = "20261203"
+VERSION = "20261203b"
+# 書体（Google Fonts）。日本語は Noto Sans JP、韓国語・中国語はそれぞれの Noto Sans
+FONTS = {
+    "ja": "family=Noto+Sans+JP:wght@400;700;900",
+    "ko": "family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+KR:wght@400;700;900",
+    "zh-Hans": "family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900",
+}
 
 # 公開後に入れる（例: "https://apps.apple.com/jp/app/id0000000000"）
 STORE_URLS = {
@@ -87,6 +93,8 @@ def head(L: dict, page: str, title: str, desc: str, *, canonical: str, redirect:
 {alts}
 <link rel="icon" href="{BASE}/assets/favicon.png">
 <link rel="apple-touch-icon" href="{BASE}/assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{FONTS.get(L['code'], FONTS['ja'])}&display=swap">
 <link rel="stylesheet" href="/apps/choshoku/style.css?v={VERSION}">
 {redirect_js}
 </head>

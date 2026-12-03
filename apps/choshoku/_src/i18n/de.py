@@ -32,7 +32,7 @@ L = {
             "target": "Vorlage", "current": "Aktuell",
             "pass": "Bestanden", "spray": "Spritzen & prüfen",
             "moves": ["Zug 1", "Zug 2", "Zug 3"],
-            "adds": ["Blau (grünstichig) +2,4 g", "Weiß +1,1 g", "Alu fein +0,6 g"],
+            "adds": ["Rot (blaustichig) +2,1 g", "Schwarz +0,3 g", "Alu fein +0,6 g"],
             "aria": "Vorschau des Nuancier-Bildschirms. Mit jeder Zugabe nähert sich der aktuelle Farbton der Vorlage, und ΔE (der Farbabstand) wird kleiner.",
         },
         "how_title": "In drei Schritten spielen",

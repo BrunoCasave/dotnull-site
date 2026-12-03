@@ -32,7 +32,7 @@ L = {
             "target": "Alvo", "current": "Atual",
             "pass": "Aprovado", "spray": "Aplicar e conferir",
             "moves": ["Demão 1", "Demão 2", "Demão 3"],
-            "adds": ["Azul (esverdeado) +2,4 g", "Branco +1,1 g", "Alumínio fino +0,6 g"],
+            "adds": ["Vermelho (azulado) +2,1 g", "Preto +0,3 g", "Alumínio fino +0,6 g"],
             "aria": "Prévia da tela de acerto de cor. A cada base adicionada, a cor atual se aproxima do alvo e o ΔE (diferença de cor) diminui.",
         },
         "how_title": "Três passos para jogar",

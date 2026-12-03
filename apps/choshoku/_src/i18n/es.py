@@ -32,7 +32,7 @@ L = {
             "target": "Objetivo", "current": "Actual",
             "pass": "Aprobado", "spray": "Aplicar y comprobar",
             "moves": ["Paso 1", "Paso 2", "Paso 3"],
-            "adds": ["Azul (verdoso) +2,4 g", "Blanco +1,1 g", "Aluminio fino +0,6 g"],
+            "adds": ["Rojo (azulado) +2,1 g", "Negro +0,3 g", "Aluminio fino +0,6 g"],
             "aria": "Vista previa de la pantalla de ajuste. Cada vez que se añade tinte, el color actual se acerca al objetivo y el ΔE (diferencia de color) baja.",
         },
         "how_title": "Tres pasos para jugar",

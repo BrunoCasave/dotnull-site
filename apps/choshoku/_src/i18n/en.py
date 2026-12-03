@@ -32,7 +32,7 @@ L = {
             "target": "Target", "current": "Current",
             "pass": "Pass", "spray": "Spray & check",
             "moves": ["Move 1", "Move 2", "Move 3"],
-            "adds": ["Blue (green shade) +2.4 g", "White +1.1 g", "Fine Aluminum +0.6 g"],
+            "adds": ["Red (blue shade) +2.1 g", "Black +0.3 g", "Fine Aluminum +0.6 g"],
             "aria": "Preview of the tinting screen. Each time toner is added, the current color moves closer to the target and ΔE (the color difference) gets smaller.",
         },
         "how_title": "Three steps to play",

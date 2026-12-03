@@ -32,7 +32,7 @@ L = {
             "target": "Cible", "current": "Actuel",
             "pass": "Réussi", "spray": "Appliquer et vérifier",
             "moves": ["Coup 1", "Coup 2", "Coup 3"],
-            "adds": ["Bleu (nuance verte) +2,4 g", "Blanc +1,1 g", "Alu grain fin +0,6 g"],
+            "adds": ["Rouge (nuance bleue) +2,1 g", "Noir +0,3 g", "Alu grain fin +0,6 g"],
             "aria": "Aperçu de l'écran de mise à la teinte. À chaque ajout de base, la couleur actuelle se rapproche de la cible et le ΔE (écart de couleur) diminue.",
         },
         "how_title": "Trois étapes pour jouer",

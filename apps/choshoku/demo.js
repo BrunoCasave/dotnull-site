@@ -6,12 +6,12 @@
   var log = demo.querySelector('.demo-log');
   var moves = (demo.getAttribute('data-moves') || '').split('|');
   var adds = (demo.getAttribute('data-adds') || '').split('|');
-  // 正面・すかし・日陰の ΔE（step 0 → 3）
+  // 正面・すかし・日陰の ΔE2000（style.css の色から計算した値。step 0 → 3）
   var values = [
-    [3.01, 4.12, 3.46],
-    [1.84, 2.27, 1.95],
-    [0.96, 1.48, 1.12],
-    [0.32, 0.61, 0.44]
+    [2.82, 4.39, 3.40],
+    [1.73, 2.26, 1.83],
+    [1.03, 1.30, 1.26],
+    [0.18, 0.75, 0.36]
   ];
   var lang = document.documentElement.lang || 'ja';
   var comma = /^(es|fr|pt|de)/.test(lang);
