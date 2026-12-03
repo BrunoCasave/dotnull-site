@@ -354,6 +354,22 @@ body {
 .btn-terrapi { background: #d9682b; color: #fff; }
 .btn-terrapi:hover { background: #ec7d40; }
 
+/* 調色クイズ: the app's dark workbench gray with the spray-gun orange. */
+.feature-choshoku {
+  background: radial-gradient(70% 90% at 100% 0%, #ffb74d33, transparent 75%), #1e1f21;
+  color: #f1f1ef;
+}
+.feature-choshoku .feature-badge span { background: #ffb74d; color: #241a0c; }
+.feature-choshoku .feature-brand h3 { font-family: inherit; letter-spacing: 0; }
+.feature-choshoku .feature-brand img { border-radius: 22%; }
+.feature-choshoku .feature-lead { color: #f1f1efd9; }
+.feature-choshoku .feature-facts li { border-color: #ffb74d59; color: #f1f1efcc; }
+.feature-choshoku .feature-soon { color: #f1f1efa6; }
+.feature-choshoku .feature-shot,
+.feature-choshoku:hover .feature-shot { transform: none; }
+.btn-choshoku { background: #ffb74d; color: #241a0c; }
+.btn-choshoku:hover { background: #ffc978; }
+
 
 /* ---------- Apps ---------- */
 .apps-head {
