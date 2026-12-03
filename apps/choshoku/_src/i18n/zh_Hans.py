@@ -131,7 +131,7 @@ L = {
                 "当法律或本应用功能发生变化时，本公司可能变更本政策。重要变更将在本页面或本应用中通知。",
             ]),
             ("联系窗口", [
-                "DOTNULL Co., Ltd.（株式会社どっとぬる）<br>日本三重县津市芸浓町中绳 437-1，邮编 514-2203<br>代表人：Bruno Tetsuo Casavechia<br>电子邮箱：<a href=\"mailto:info@dotnull.co.jp\">info@dotnull.co.jp</a>",
+                "DOTNULL Co., Ltd.（株式会社どっとぬる）<br>日本三重县津市芸浓町中绳 437-1，邮编 514-2203<br>代表人：Bruno Tetsuo Casavechia<br>电子邮箱：<a href=\"mailto:choshoku@dotnull.co.jp\">choshoku@dotnull.co.jp</a>",
             ]),
         ],
     },
@@ -191,7 +191,7 @@ L = {
                 "本条款依日本法律解释。除法律另有规定外，与本应用有关的争议以津地方法院（津地方裁判所）为第一审专属合意管辖法院。这不妨碍您所在国家强制性消费者保护规定的适用。",
             ]),
             ("联系窗口", [
-                "DOTNULL Co., Ltd.（株式会社どっとぬる）<br>日本三重县津市芸浓町中绳 437-1，邮编 514-2203<br>电子邮箱：<a href=\"mailto:info@dotnull.co.jp\">info@dotnull.co.jp</a>",
+                "DOTNULL Co., Ltd.（株式会社どっとぬる）<br>日本三重县津市芸浓町中绳 437-1，邮编 514-2203<br>电子邮箱：<a href=\"mailto:choshoku@dotnull.co.jp\">choshoku@dotnull.co.jp</a>",
                 "日本法律要求的销售者信息，请参阅<a href=\"/legal/tokushoho/\" lang=\"ja\">特定商取引法に基づく表記</a>（日文）。",
             ]),
         ],

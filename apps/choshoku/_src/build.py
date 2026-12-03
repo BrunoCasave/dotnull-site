@@ -317,7 +317,7 @@ def support(L: dict, all_L: dict, *, root: bool = False) -> str:
 <h2>{esc(x['faq_title'])}</h2>
 <div class="faq">{faq}</div>
 <h2 id="contact">{esc(x['contact_title'])}</h2>
-<a class="mail" href="mailto:info@dotnull.co.jp?subject={esc(u['app_name'])}">info@dotnull.co.jp</a>
+<a class="mail" href="mailto:choshoku@dotnull.co.jp?subject={esc(u['app_name'])}">choshoku@dotnull.co.jp</a>
 <p>{esc(x['contact_body'])}</p>
 <ul>{inc}</ul>
 <p class="note">{esc(x['dont'])}</p>
