@@ -17,6 +17,9 @@ import html
 import json
 import importlib.util
 import pathlib
+import sys
+
+sys.dont_write_bytecode = True
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent  # apps/choshoku
 BASE = "https://dotnull.co.jp/apps/choshoku"
@@ -247,7 +250,7 @@ def landing(L: dict, all_L: dict, *, root: bool = False) -> str:
 </div></section>
 <section class="band band-alt"><div class="wrap two">
 <div><h2>{esc(x['who_title'])}</h2><ul class="who">{who}</ul></div>
-<div class="maker"><h2>{esc(x['maker_title'])}</h2><p>{esc(x['maker_body'])}</p><a class="more" href="/coating/">{esc(x['maker_link'])}{ICON_ARROW}</a></div>
+<div class="maker"><h2>{esc(x['maker_title'])}</h2><p>{esc(x['maker_body'])}</p></div>
 </div></section>
 <section class="band"><div class="wrap narrow">
 <h2>{esc(x['faq_title'])}</h2>

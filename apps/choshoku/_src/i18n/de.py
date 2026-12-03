@@ -64,7 +64,6 @@ L = {
         },
         "maker_title": "Von einem Lackierbetrieb entwickelt",
         "maker_body": "DOTNULL Co., Ltd. lackiert Carbonteile in Mie, Japan. Aus dem alltäglichen „fast, aber nicht ganz“ beim Nuancieren haben wir ein Puzzle für alle gemacht.",
-        "maker_link": "Unsere Lackierarbeiten ansehen",
         "who_title": "Für wen?",
         "who": [
             "Lackierer und Karosseriebauer, die ihr Farbgefühl schärfen wollen",
