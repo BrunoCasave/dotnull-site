@@ -64,7 +64,6 @@ L = {
         },
         "maker_title": "Créé par un atelier de peinture",
         "maker_body": "DOTNULL Co., Ltd. peint des pièces en carbone à Mie, au Japon. Nous avons transformé le « presque, mais pas tout à fait » quotidien de la mise à la teinte en un puzzle pour tous.",
-        "maker_link": "Voir notre travail de peinture",
         "who_title": "Pour qui ?",
         "who": [
             "Peintres et carrossiers qui veulent affûter leur œil",

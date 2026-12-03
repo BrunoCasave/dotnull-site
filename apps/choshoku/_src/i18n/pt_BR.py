@@ -64,7 +64,6 @@ L = {
         },
         "maker_title": "Feito por uma oficina de pintura",
         "maker_body": "A DOTNULL Co., Ltd. pinta peças de carbono em Mie, no Japão. Transformamos o “quase, mas não” do dia a dia do acerto de cor num quebra-cabeça para todos.",
-        "maker_link": "Ver nosso trabalho de pintura",
         "who_title": "Para quem é",
         "who": [
             "Pintores e funileiros que querem afiar o olho para a cor",

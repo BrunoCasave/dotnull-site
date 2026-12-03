@@ -64,7 +64,6 @@ L = {
         },
         "maker_title": "Hecho por un taller de pintura",
         "maker_body": "DOTNULL Co., Ltd. pinta piezas de carbono en Mie (Japón). Convertimos el «casi, pero no» de cada día al igualar colores en un puzle para todos.",
-        "maker_link": "Ver nuestro trabajo de pintura",
         "who_title": "Pensado para",
         "who": [
             "Pintores y chapistas que quieren afinar su intuición del color",

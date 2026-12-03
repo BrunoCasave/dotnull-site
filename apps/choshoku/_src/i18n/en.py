@@ -64,7 +64,6 @@ L = {
         },
         "maker_title": "Made by a paint shop",
         "maker_body": "DOTNULL Co., Ltd. paints carbon parts in Mie, Japan. We turned the everyday “so close, but not quite” of color matching into a puzzle anyone can play.",
-        "maker_link": "See our coating work",
         "who_title": "Made for",
         "who": [
             "Painters and body shop techs who want to sharpen their tinting instincts",
