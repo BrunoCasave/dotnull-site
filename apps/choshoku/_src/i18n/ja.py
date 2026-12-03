@@ -131,7 +131,7 @@ L = {
                 "法令や本アプリの機能が変わった場合などに、このポリシーを変更することがあります。重要な変更は、本ページまたは本アプリでお知らせします。",
             ]),
             ("お問い合わせ窓口", [
-                "株式会社どっとぬる<br>〒514-2203 三重県津市芸濃町中縄437-1<br>代表者：Bruno Tetsuo Casavechia<br>メール：<a href=\"mailto:info@dotnull.co.jp\">info@dotnull.co.jp</a>",
+                "株式会社どっとぬる<br>〒514-2203 三重県津市芸濃町中縄437-1<br>代表者：Bruno Tetsuo Casavechia<br>メール：<a href=\"mailto:choshoku@dotnull.co.jp\">choshoku@dotnull.co.jp</a>",
             ]),
         ],
     },
@@ -191,7 +191,7 @@ L = {
                 "本規約は日本法に従って解釈されます。本アプリに関して紛争が生じた場合は、法令で別に定める場合を除き、津地方裁判所を第一審の専属的合意管轄裁判所とします。",
             ]),
             ("お問い合わせ窓口", [
-                "株式会社どっとぬる<br>〒514-2203 三重県津市芸濃町中縄437-1<br>メール：<a href=\"mailto:info@dotnull.co.jp\">info@dotnull.co.jp</a>",
+                "株式会社どっとぬる<br>〒514-2203 三重県津市芸濃町中縄437-1<br>メール：<a href=\"mailto:choshoku@dotnull.co.jp\">choshoku@dotnull.co.jp</a>",
                 "販売に関する表示は、<a href=\"/legal/tokushoho/\">特定商取引法に基づく表記</a>をご覧ください。",
             ]),
         ],

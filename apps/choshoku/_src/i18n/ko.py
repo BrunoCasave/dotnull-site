@@ -131,7 +131,7 @@ L = {
                 "법령이나 본 앱의 기능이 바뀌는 경우 등에 이 방침을 변경할 수 있습니다. 중요한 변경은 이 페이지나 본 앱에서 알립니다.",
             ]),
             ("문의 창구", [
-                "DOTNULL Co., Ltd.(株式会社どっとぬる)<br>437-1 Nakanawa, Geino-cho, Tsu, Mie 514-2203, Japan<br>대표자: Bruno Tetsuo Casavechia<br>이메일: <a href=\"mailto:info@dotnull.co.jp\">info@dotnull.co.jp</a>",
+                "DOTNULL Co., Ltd.(株式会社どっとぬる)<br>437-1 Nakanawa, Geino-cho, Tsu, Mie 514-2203, Japan<br>대표자: Bruno Tetsuo Casavechia<br>이메일: <a href=\"mailto:choshoku@dotnull.co.jp\">choshoku@dotnull.co.jp</a>",
             ]),
         ],
     },
@@ -191,7 +191,7 @@ L = {
                 "본 약관은 일본법에 따라 해석됩니다. 법령에서 달리 정하는 경우를 제외하고, 본 앱에 관한 분쟁은 쓰 지방재판소(津地方裁判所)를 제1심 전속적 합의 관할 법원으로 합니다. 이는 거주 국가의 강행적 소비자 보호 규정의 적용을 방해하지 않습니다.",
             ]),
             ("문의 창구", [
-                "DOTNULL Co., Ltd.(株式会社どっとぬる)<br>437-1 Nakanawa, Geino-cho, Tsu, Mie 514-2203, Japan<br>이메일: <a href=\"mailto:info@dotnull.co.jp\">info@dotnull.co.jp</a>",
+                "DOTNULL Co., Ltd.(株式会社どっとぬる)<br>437-1 Nakanawa, Geino-cho, Tsu, Mie 514-2203, Japan<br>이메일: <a href=\"mailto:choshoku@dotnull.co.jp\">choshoku@dotnull.co.jp</a>",
                 "일본 법률에 따른 판매자 정보는 <a href=\"/legal/tokushoho/\" lang=\"ja\">特定商取引法に基づく表記</a>(일본어)를 참고하세요.",
             ]),
         ],

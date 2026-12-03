@@ -131,7 +131,7 @@ L = {
                 "Podemos atualizar esta política se as leis ou os recursos do App mudarem. Mudanças importantes serão avisadas nesta página ou no App.",
             ]),
             ("Contato", [
-                "DOTNULL Co., Ltd. (株式会社どっとぬる)<br>437-1 Nakanawa, Geino-cho, Tsu, Mie 514-2203, Japão<br>Representante: Bruno Tetsuo Casavechia<br>E-mail: <a href=\"mailto:info@dotnull.co.jp\">info@dotnull.co.jp</a>",
+                "DOTNULL Co., Ltd. (株式会社どっとぬる)<br>437-1 Nakanawa, Geino-cho, Tsu, Mie 514-2203, Japão<br>Representante: Bruno Tetsuo Casavechia<br>E-mail: <a href=\"mailto:choshoku@dotnull.co.jp\">choshoku@dotnull.co.jp</a>",
             ]),
         ],
     },
@@ -191,7 +191,7 @@ L = {
                 "Estes Termos são regidos pelas leis do Japão. Salvo disposição legal em contrário, o Tribunal Distrital de Tsu terá competência exclusiva em primeira instância para disputas relativas ao App. Isso não afeta as normas obrigatórias de defesa do consumidor do seu país de residência.",
             ]),
             ("Contato", [
-                "DOTNULL Co., Ltd. (株式会社どっとぬる)<br>437-1 Nakanawa, Geino-cho, Tsu, Mie 514-2203, Japão<br>E-mail: <a href=\"mailto:info@dotnull.co.jp\">info@dotnull.co.jp</a>",
+                "DOTNULL Co., Ltd. (株式会社どっとぬる)<br>437-1 Nakanawa, Geino-cho, Tsu, Mie 514-2203, Japão<br>E-mail: <a href=\"mailto:choshoku@dotnull.co.jp\">choshoku@dotnull.co.jp</a>",
                 "As informações do vendedor exigidas pela lei japonesa estão em <a href=\"/legal/tokushoho/\" lang=\"ja\">特定商取引法に基づく表記</a> (em japonês).",
             ]),
         ],
