@@ -8,11 +8,13 @@
 
 ストアの URL が決まったら STORE_URLS に入れて実行すると、
 「近日配信」の表示がストアのボタンに変わります。
-スクリーンショットは img/<言語>/01.webp 〜 のように置くと、紹介ページに並びます。
+スクリーンショットは img/<言語>/01.webp 〜 のように置くと、紹介ページに並びます
+（説明文は _src/screenshot_alts.json。元はストア素材の captions.json）。
 """
 from __future__ import annotations
 
 import html
+import json
 import importlib.util
 import pathlib
 
@@ -182,8 +184,11 @@ def gallery(L: dict) -> str:
     shots = sorted(p for p in folder.glob("*") if p.suffix.lower() in {".webp", ".png", ".jpg", ".jpeg"}) if folder.exists() else []
     if not shots:
         return ""
+    alts_file = ROOT / "_src" / "screenshot_alts.json"
+    alts = json.loads(alts_file.read_text(encoding="utf-8")).get(L["code"], []) if alts_file.exists() else []
     imgs = "".join(
-        f'<li><img src="/apps/choshoku/img/{L["code"]}/{p.name}" alt="" loading="lazy" decoding="async"></li>' for p in shots
+        f'<li><img src="/apps/choshoku/img/{L["code"]}/{p.name}" alt="{esc(alts[i]) if i < len(alts) else ""}" width="540" height="960" loading="lazy" decoding="async"></li>'
+        for i, p in enumerate(shots)
     )
     return f'<section class="shots" aria-label="{esc(L["ui"]["app_name"])}"><ul class="shot-row" tabindex="0">{imgs}</ul></section>'
 
