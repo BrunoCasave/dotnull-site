@@ -131,7 +131,7 @@ L = {
                 "法令や本アプリの機能が変わった場合などに、このポリシーを変更することがあります。重要な変更は、本ページまたは本アプリでお知らせします。",
             ]),
             ("お問い合わせ窓口", [
-                "株式会社どっとぬる<br>〒514-2203 三重県津市芸濃町中縄437-1<br>代表者：Bruno Tetsuo Casavechia<br>メール：<a href=\"mailto:choshoku@dotnull.co.jp\">choshoku@dotnull.co.jp</a>",
+                "株式会社どっとぬる<br>〒514-2203 三重県津市芸濃町中縄437-1<br>代表者：カザヴェシア ブルーノ テツオ（Bruno Tetsuo Casavechia）<br>メール：<a href=\"mailto:choshoku@dotnull.co.jp\">choshoku@dotnull.co.jp</a>",
             ]),
         ],
     },

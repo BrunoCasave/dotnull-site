@@ -1074,6 +1074,35 @@ body.film-open {
 }
 
 /* Company */
+.greeting {
+  margin-bottom: clamp(48px, 6vw, 80px);
+}
+.greeting h2 {
+  margin-top: 10px;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.greeting-body {
+  max-width: 40em;
+  margin-top: 20px;
+}
+.greeting-body p {
+  margin-top: 1em;
+  line-height: 2;
+}
+.greeting-body p:first-child {
+  margin-top: 0;
+}
+.greeting-sign {
+  text-align: right;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.greeting-sign span {
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
 .company-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
