@@ -95,8 +95,9 @@ L = {
                 "<ul><li>Results of problems you played, tinting points, rank and Daily Challenge records</li><li>Whether you have seen the tutorial</li><li>Whether your purchases (Remove ads, Pro mode) are active</li></ul>",
             ]),
             ("Advertising (Google AdMob)", [
-                'The App shows banner, full-screen and rewarded video ads through Google AdMob, provided by Google LLC. To serve and measure ads, prevent fraud and limit how often ads appear, AdMob may send the following to Google and use it: Google and its advertising partners may process information. Where available, use the app’s ad privacy settings to change consent or opt out of the sale or sharing of data.',
+                "The App shows banner, full-screen and rewarded video ads through Google AdMob, provided by Google LLC. To serve and measure ads, prevent fraud and limit how often ads appear, AdMob may send the following to Google and use it:",
                 "<ul><li>Advertising identifiers (IDFA on iOS, advertising ID on Android)</li><li>IP address and device information such as model, OS and language</li><li>Information about how you use the App, such as ad views and taps</li><li>Approximate region inferred from your IP address</li></ul>",
+                'Google and its advertising partners may process information. Where available, use the app’s ad privacy settings to change consent or opt out of the sale or sharing of data.',
                 "On iPhone, ads personalized with the IDFA are shown only if you allow tracking in the App Tracking Transparency prompt. You can play everything without allowing it, and change this at any time in Settings → Privacy &amp; Security → Tracking. On Android you can delete or reset the advertising ID in your device settings.",
                 "In regions where the law requires consent (such as the EEA and the UK), a consent form is shown and your choice is respected.",
                 "If you buy “Remove ads” or Pro mode, banner and full-screen ads stop, and hints and similar features can be used without watching ads.",
