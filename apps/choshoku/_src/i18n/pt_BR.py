@@ -82,20 +82,22 @@ L = {
     "privacy": {
         "title": "Política de Privacidade",
         "desc": "Política de privacidade do Quiz de Acerto de Cor: dados guardados no aparelho, anúncios (Google AdMob), compras no app e ranking.",
-        "date": "3 de dezembro de 2026",
+        "date": '7 de dezembro de 2026',
         "intro": "A DOTNULL Co., Ltd. (“nós”) explica abaixo como as informações dos usuários são tratadas no jogo para smartphone “Quiz de Acerto de Cor” (調色クイズ, o “App”).",
         "sections": [
             ("Informações que recebemos", [
-                "O App não tem cadastro nem login. Não coletamos seu nome, e-mail, telefone ou localização, e o App não envia suas partidas para nenhum servidor nosso.",
+                'Não é necessária uma conta administrada por nós. Os rankings usam o login do Game Center ou Google Play Games. Os resultados não são enviados a um servidor operado por nós.',
                 "Só quando você entra em contato recebemos seu e-mail e sua mensagem, usados apenas para responder e ajudar.",
             ]),
+            ('Verificação de idade', ['Podemos solicitar sua data de nascimento para configurar anúncios e, no Android, o acesso aos rankings. O aplicativo não armazena nem transmite a data informada; ele armazena uma categoria de idade e, para menores, o ano da confirmação no cache do dispositivo. Ela poderá ser solicitada novamente se o cache for apagado ou após algum tempo. Se a categoria não puder ser salva, você poderá jogar sem anúncios e sem os rankings do Android. Um sinal de restrição de anúncios relacionado à idade é enviado ao Google para a veiculação de anúncios.']),
             ("Informações guardadas no seu aparelho", [
-                "Os itens abaixo ficam só no seu aparelho e são apagados quando você exclui o App:",
+                'Resultados, pontos de mistura e direitos de compra são armazenados no dispositivo. Dependendo das configurações, eles podem ser incluídos no backup do sistema e restaurados depois. Excluir o aplicativo remove os dados do dispositivo; consulte as configurações do dispositivo ou do serviço de backup para gerenciar as cópias. A categoria de idade é armazenada no cache.',
                 "<ul><li>Resultados dos problemas jogados, pontos de cor, título e registros do Desafio do dia</li><li>Se você já viu o tutorial</li><li>Se as suas compras (Remover anúncios, Modo Pro) estão ativas</li></ul>",
             ]),
             ("Anúncios (Google AdMob)", [
                 "O App exibe banners, anúncios em tela cheia e vídeos premiados pelo Google AdMob, da Google LLC. Para veicular e medir anúncios, evitar fraudes e limitar a frequência, o AdMob pode enviar ao Google e usar:",
                 "<ul><li>Identificadores de publicidade (IDFA no iOS, ID de publicidade no Android)</li><li>Endereço IP e informações do aparelho, como modelo, sistema e idioma</li><li>Informações de uso do App, como exibições e toques em anúncios</li><li>Região aproximada deduzida do IP</li></ul>",
+                'O Google e seus parceiros de publicidade podem tratar informações. Quando disponível, use a opção «Configurações de privacidade dos anúncios» no aplicativo para alterar seu consentimento ou recusar a venda ou o compartilhamento de dados.',
                 "No iPhone, anúncios personalizados com o IDFA só aparecem se você permitir o rastreamento no aviso do App Tracking Transparency. Dá para jogar tudo sem permitir, e você pode mudar isso quando quiser em Ajustes → Privacidade e Segurança → Rastreamento. No Android, é possível excluir ou redefinir o ID de publicidade nas configurações do aparelho.",
                 "Nas regiões em que a lei exige consentimento (como o EEE e o Reino Unido), é exibido um formulário de consentimento e a sua escolha é respeitada.",
                 "Se você comprar “Remover anúncios” ou o Modo Pro, os banners e anúncios em tela cheia param, e dicas e recursos parecidos podem ser usados sem assistir a anúncios.",
@@ -106,7 +108,7 @@ L = {
                 "Para liberar o que você comprou, o App recebe da loja o resultado da compra (qual produto e se é válida) e o guarda no aparelho.",
             ]),
             ("Ranking (Game Center / Google Play Games)", [
-                "O ranking usa o Game Center da Apple no iPhone e os serviços do Google Play Games no Android. Se você estiver conectado, sua pontuação do Desafio do dia e seu total de pontos de cor são enviados à Apple ou ao Google com seu ID de jogador e apelido, e exibidos para outros jogadores.",
+                'O aplicativo usa o Game Center no iPhone e o Google Play Games no Android. Os rankings do Android estão disponíveis para pessoas a partir de 18 anos. Ao entrar, as pontuações do desafio diário e os pontos de mistura são enviados ao serviço correspondente e podem ser exibidos a outros jogadores conforme a visibilidade do perfil. É possível jogar sem usar os rankings. Gerencie o perfil e os dados de ranking nas configurações do respectivo serviço. Nos rankings do Game Center, podemos consultar os nomes dos jogadores e as melhores pontuações no App Store Connect.',
                 "Sem se conectar, nenhuma pontuação é enviada e o jogo continua todo disponível. Você pode alterar seu perfil e a visibilidade nas configurações do Game Center ou do Google Play Games.",
             ]),
             ("Compartilhar resultados", [
@@ -121,11 +123,11 @@ L = {
                 "O App não foi feito para crianças. Menores de idade precisam da autorização dos pais ou responsáveis para fazer compras no app.",
             ]),
             ("Exclusão de dados e solicitações", [
-                "Os dados do aparelho são apagados quando você exclui o App. Você pode gerenciar os identificadores de publicidade nas configurações do aparelho e os dados de ranking no Game Center ou no Google Play Games.",
+                'Excluir o aplicativo remove os dados do dispositivo. Consulte as configurações do dispositivo ou do serviço de backup para gerenciar as cópias. Os identificadores de publicidade podem ser gerenciados no dispositivo e os dados de ranking no Game Center ou Google Play Games. Para excluir os dados deste jogo no Google Play Games, siga as <a href="https://support.google.com/googleplay/answer/9130646?hl=pt-BR">instruções do Google</a>. Os dados do Play Games e o histórico do Google Play são gerenciados separadamente. <a href="/apps/choshoku/data-deletion/#pt-BR">Exclusão de dados</a>',
                 "Pedidos de acesso, correção, exclusão ou interrupção do uso das informações que mantemos (como seus e-mails ao suporte) podem ser enviados ao contato abaixo, e responderemos conforme a lei.",
             ]),
             ("Segurança", [
-                "Guardamos as informações recebidas em contatos apenas pelo tempo necessário e as gerenciamos de forma adequada para evitar vazamentos.",
+                'Guardamos as informações recebidas em contatos apenas pelo tempo necessário e as gerenciamos de forma adequada para evitar vazamentos. Buscamos excluir os e-mails de contato um ano após a conclusão do atendimento. Podemos mantê-los pelo tempo necessário para cumprir obrigações legais de retenção ou tratar uma disputa ainda não resolvida.',
             ]),
             ("Alterações desta política", [
                 "Podemos atualizar esta política se as leis ou os recursos do App mudarem. Mudanças importantes serão avisadas nesta página ou no App.",
@@ -217,3 +219,4 @@ L = {
         "reply": "",
     },
 }
+

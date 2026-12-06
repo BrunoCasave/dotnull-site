@@ -82,20 +82,22 @@ L = {
     "privacy": {
         "title": "Privacy Policy",
         "desc": "Privacy policy for Color Match Quiz: data kept on your device, ads (Google AdMob), in-app purchases and leaderboards.",
-        "date": "December 3, 2026",
+        "date": 'December 7, 2026',
         "intro": "DOTNULL Co., Ltd. (“we”) sets out below how user information is handled in the smartphone game “Color Match Quiz” (調色クイズ, the “App”).",
         "sections": [
             ("Information we receive", [
-                "The App has no sign-up or login. We do not collect your name, email address, phone number or location, and the App does not send your game records to any server we operate.",
+                'No account managed by us is required. Leaderboards use Game Center or Google Play Games sign-in. Game records are not sent to a server operated by us.',
                 "Only when you contact us do we receive your email address and message, which we use solely to reply and help you.",
             ]),
+            ('Age check', ['We may ask for your date of birth to configure advertising and, on Android, access to leaderboards. The app does not store or transmit the date of birth you enter; it stores an age category and, for minors, the year of confirmation in the device cache. You may be asked again if the cache is cleared or after a period of time. If the category cannot be saved, you can still play without ads or Android leaderboards. An age-related ad restriction signal is sent to Google for ad delivery.']),
             ("Information stored on your device", [
-                "The following is stored only on your device and is erased when you delete the App:",
+                'Game results, color-mixing points and purchase entitlements are stored on your device. Depending on your device settings, they may be included in an operating-system backup and restored later. Deleting the app removes its on-device data; check your device or backup service settings to manage backup copies. The age category is stored in the cache.',
                 "<ul><li>Results of problems you played, tinting points, rank and Daily Challenge records</li><li>Whether you have seen the tutorial</li><li>Whether your purchases (Remove ads, Pro mode) are active</li></ul>",
             ]),
             ("Advertising (Google AdMob)", [
                 "The App shows banner, full-screen and rewarded video ads through Google AdMob, provided by Google LLC. To serve and measure ads, prevent fraud and limit how often ads appear, AdMob may send the following to Google and use it:",
                 "<ul><li>Advertising identifiers (IDFA on iOS, advertising ID on Android)</li><li>IP address and device information such as model, OS and language</li><li>Information about how you use the App, such as ad views and taps</li><li>Approximate region inferred from your IP address</li></ul>",
+                'Google and its advertising partners may process information. Where available, use the app’s ad privacy settings to change consent or opt out of the sale or sharing of data.',
                 "On iPhone, ads personalized with the IDFA are shown only if you allow tracking in the App Tracking Transparency prompt. You can play everything without allowing it, and change this at any time in Settings → Privacy &amp; Security → Tracking. On Android you can delete or reset the advertising ID in your device settings.",
                 "In regions where the law requires consent (such as the EEA and the UK), a consent form is shown and your choice is respected.",
                 "If you buy “Remove ads” or Pro mode, banner and full-screen ads stop, and hints and similar features can be used without watching ads.",
@@ -106,7 +108,7 @@ L = {
                 "To unlock what you bought, the App receives the purchase result from the store (which product, and whether the purchase is valid) and stores it on your device.",
             ]),
             ("Leaderboards (Game Center / Google Play Games)", [
-                "Leaderboards use Apple Game Center on iPhone and Google Play Games services on Android. If you are signed in, your Daily Challenge score and total tinting points are sent to Apple or Google together with your player ID and nickname, and shown to other players.",
+                "The app uses Game Center on iPhone and Google Play Games on Android. Android leaderboards are available to users aged 18 or older. When you sign in, daily challenge scores and color-mixing points are sent to the relevant service and may be shown to other players according to your profile visibility settings. You can play without using leaderboards. Manage your profile and leaderboard data in the respective service's settings. For Game Center leaderboards, we may be able to view player names and top scores in App Store Connect.",
                 "If you don't sign in, no scores are sent, and the whole game remains playable. You can change your profile and visibility in Game Center or Google Play Games settings.",
             ]),
             ("Sharing results", [
@@ -121,11 +123,11 @@ L = {
                 "The App is not designed for children. Minors must get a parent's or guardian's permission before making in-app purchases.",
             ]),
             ("Deleting data and your requests", [
-                "Data on your device is erased when you delete the App. You can manage advertising identifiers in your device settings, and leaderboard data in Game Center or Google Play Games settings.",
+                'Deleting the app removes its on-device data. Check your device or backup service settings to manage backup copies. You can manage advertising identifiers in your device settings and leaderboard data in Game Center or Google Play Games. To delete this game’s Google Play Games data, follow <a href="https://support.google.com/googleplay/answer/9130646?hl=en">Google’s instructions</a>. Play Games data and Google Play history are managed separately. <a href="/apps/choshoku/data-deletion/#en">Data deletion</a>',
                 "Requests to access, correct, delete or stop using information we hold (such as your support emails) can be sent to the contact below, and we will respond as required by law.",
             ]),
             ("Security", [
-                "We keep information received through inquiries only as long as necessary and manage it appropriately to prevent leaks.",
+                'We keep information received through inquiries only as long as necessary and manage it appropriately to prevent leaks. We aim to delete inquiry emails one year after the inquiry is resolved. We may retain them for as long as necessary to meet legal retention obligations or address an unresolved dispute.',
             ]),
             ("Changes to this policy", [
                 "We may update this policy when laws or the App's features change. Important changes will be announced on this page or in the App.",
@@ -217,3 +219,4 @@ L = {
         "reply": "",
     },
 }
+
