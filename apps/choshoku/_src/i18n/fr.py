@@ -82,19 +82,20 @@ L = {
     "privacy": {
         "title": "Politique de confidentialité",
         "desc": "Politique de confidentialité de Quiz mise à la teinte : données conservées sur l'appareil, publicité (Google AdMob), achats intégrés et classement.",
-        "date": "3 décembre 2026",
+        "date": '7 décembre 2026',
         "intro": "DOTNULL Co., Ltd. (« nous ») décrit ci-dessous le traitement des informations des utilisateurs dans le jeu pour smartphone « Quiz mise à la teinte » (調色クイズ, l'« App »).",
         "sections": [
             ("Informations que nous recevons", [
-                "L'App n'a ni inscription ni connexion. Nous ne collectons ni votre nom, ni votre e-mail, ni votre numéro de téléphone, ni votre position, et l'App n'envoie pas vos parties à un serveur que nous exploitons.",
+                "Aucun compte géré par notre société n'est nécessaire. Les classements utilisent la connexion à Game Center ou Google Play Games. Les résultats ne sont pas transmis à un serveur que nous exploitons.",
                 "Ce n'est que lorsque vous nous contactez que nous recevons votre adresse e-mail et votre message, utilisés uniquement pour vous répondre.",
             ]),
+            ("Vérification de l'âge", ["Nous pouvons demander votre date de naissance pour configurer les publicités et, sur Android, l'accès aux classements. L'application ne conserve ni ne transmet la date saisie ; elle conserve une catégorie d'âge et, pour les mineurs, l'année de confirmation dans le cache de l'appareil. Cette information peut être redemandée si le cache est effacé ou après un certain temps. Si la catégorie ne peut pas être enregistrée, vous pouvez jouer sans publicités ni classements Android. Un signal de restriction publicitaire lié à l'âge est transmis à Google pour la diffusion des annonces."]),
             ("Informations stockées sur votre appareil", [
-                "Les éléments suivants sont stockés uniquement sur votre appareil et sont effacés si vous supprimez l'App :",
+                "Les résultats, les points de mélange et les droits d'achat sont enregistrés sur l'appareil. Selon ses réglages, ils peuvent être inclus dans une sauvegarde du système et restaurés ultérieurement. La suppression de l'application efface les données sur l'appareil ; consultez les réglages de l'appareil ou du service de sauvegarde pour gérer les copies. La catégorie d'âge est conservée dans le cache.",
                 "<ul><li>Résultats des problèmes joués, points de teinte, grade et historique du Défi du jour</li><li>Le fait d'avoir vu le tutoriel</li><li>L'état de vos achats (Supprimer les pubs, Mode Pro)</li></ul>",
             ]),
             ("Publicité (Google AdMob)", [
-                "L'App affiche des bannières, des publicités plein écran et des vidéos avec récompense via Google AdMob, fourni par Google LLC. Pour diffuser et mesurer les publicités, prévenir la fraude et limiter leur fréquence, AdMob peut transmettre à Google et utiliser :",
+                "L'App affiche des bannières, des publicités plein écran et des vidéos avec récompense via Google AdMob, fourni par Google LLC. Pour diffuser et mesurer les publicités, prévenir la fraude et limiter leur fréquence, AdMob peut transmettre à Google et utiliser : Google et ses partenaires publicitaires peuvent traiter des informations. Lorsque cette option est disponible, la rubrique « Paramètres de confidentialité des annonces » de l’application permet de modifier le consentement ou de refuser la vente ou le partage des données.",
                 "<ul><li>Les identifiants publicitaires (IDFA sur iOS, identifiant publicitaire sur Android)</li><li>L'adresse IP et des informations sur l'appareil (modèle, système, langue)</li><li>Des informations d'utilisation de l'App, comme l'affichage et les touches sur les publicités</li><li>La région approximative déduite de l'adresse IP</li></ul>",
                 "Sur iPhone, des publicités personnalisées à l'aide de l'IDFA ne sont affichées que si vous autorisez le suivi dans la fenêtre App Tracking Transparency. Vous pouvez tout jouer sans l'autoriser et modifier ce choix à tout moment dans Réglages → Confidentialité et sécurité → Suivi. Sur Android, vous pouvez supprimer ou réinitialiser l'identifiant publicitaire dans les paramètres.",
                 "Dans les régions où la loi exige un consentement (EEE, Royaume-Uni, etc.), un formulaire de consentement s'affiche et votre choix est respecté.",
@@ -106,7 +107,7 @@ L = {
                 "Pour débloquer vos achats, l'App reçoit de la boutique le résultat de l'achat (quel produit et s'il est valide) et l'enregistre sur votre appareil.",
             ]),
             ("Classement (Game Center / Google Play Games)", [
-                "Le classement utilise Game Center d'Apple sur iPhone et les services Google Play Games sur Android. Si vous êtes connecté, votre score du Défi du jour et votre total de points de teinte sont envoyés à Apple ou Google avec votre identifiant de joueur et votre pseudo, et affichés aux autres joueurs.",
+                "L'application utilise Game Center sur iPhone et Google Play Games sur Android. Les classements Android sont réservés aux personnes de 18 ans et plus. Après connexion, les scores du défi quotidien et les points de mélange sont transmis au service concerné et peuvent être affichés aux autres joueurs selon les réglages de visibilité du profil. Vous pouvez jouer sans utiliser les classements. Gérez votre profil et les données de classement dans les réglages de chaque service. Pour les classements Game Center, nous pouvons consulter les noms des joueurs et les meilleurs scores dans App Store Connect.",
                 "Si vous ne vous connectez pas, aucun score n'est envoyé et tout le jeu reste jouable. Vous pouvez modifier votre profil et sa visibilité dans Game Center ou Google Play Games.",
             ]),
             ("Partage des résultats", [
@@ -121,11 +122,11 @@ L = {
                 "L'App n'est pas conçue pour les enfants. Les mineurs doivent obtenir l'accord d'un parent ou tuteur avant tout achat intégré.",
             ]),
             ("Suppression des données et demandes", [
-                "Les données de l'appareil sont effacées lorsque vous supprimez l'App. Vous pouvez gérer les identifiants publicitaires dans les paramètres de l'appareil, et les données de classement dans Game Center ou Google Play Games.",
+                'La suppression de l\'application efface les données sur l\'appareil. Consultez les réglages de l\'appareil ou du service de sauvegarde pour gérer les copies. Les identifiants publicitaires se gèrent dans les réglages de l\'appareil et les données de classement dans Game Center ou Google Play Games. Pour supprimer les données de ce jeu dans Google Play Games, suivez les <a href="https://support.google.com/googleplay/answer/9130646?hl=fr">instructions de Google</a>. Les données Play Games et l’historique Google Play sont gérés séparément. <a href="/apps/choshoku/data-deletion/#fr">Suppression des données</a>',
                 "Les demandes d'accès, de rectification, d'effacement ou d'arrêt d'utilisation des informations que nous détenons (comme vos e-mails à l'assistance) peuvent être adressées au contact ci-dessous ; nous y répondrons conformément à la loi.",
             ]),
             ("Sécurité", [
-                "Nous ne conservons les informations reçues lors des demandes que le temps nécessaire et les gérons de façon appropriée pour éviter toute fuite.",
+                'Nous ne conservons les informations reçues lors des demandes que le temps nécessaire et les gérons de façon appropriée pour éviter toute fuite. Nous visons à supprimer les e-mails de demande un an après sa résolution. Nous pouvons les conserver pendant la durée nécessaire au respect d’une obligation légale de conservation ou au traitement d’un litige non résolu.',
             ]),
             ("Modifications de cette politique", [
                 "Nous pouvons mettre à jour cette politique en cas d'évolution des lois ou des fonctions de l'App. Les changements importants seront annoncés sur cette page ou dans l'App.",
@@ -217,3 +218,4 @@ L = {
         "reply": "",
     },
 }
+

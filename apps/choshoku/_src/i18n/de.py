@@ -82,19 +82,20 @@ L = {
     "privacy": {
         "title": "Datenschutzerklärung",
         "desc": "Datenschutzerklärung für Nuancier-Quiz: auf dem Gerät gespeicherte Daten, Werbung (Google AdMob), In-App-Käufe und Ranglisten.",
-        "date": "3. Dezember 2026",
+        "date": '7. Dezember 2026',
         "intro": "Die DOTNULL Co., Ltd. („wir“) erläutert im Folgenden, wie Informationen der Nutzer im Smartphone-Spiel „Nuancier-Quiz“ (調色クイズ, die „App“) verarbeitet werden.",
         "sections": [
             ("Informationen, die wir erhalten", [
-                "Die App hat keine Registrierung und keine Anmeldung. Wir erheben weder Ihren Namen noch Ihre E-Mail-Adresse, Telefonnummer oder Ihren Standort, und die App sendet Ihre Spielstände an keinen von uns betriebenen Server.",
+                'Ein von uns verwaltetes Konto ist nicht erforderlich. Bestenlisten verwenden die Anmeldung bei Game Center oder Google Play Games. Spielergebnisse werden nicht an einen von uns betriebenen Server gesendet.',
                 "Nur wenn Sie uns kontaktieren, erhalten wir Ihre E-Mail-Adresse und Nachricht und verwenden sie ausschließlich, um Ihnen zu antworten.",
             ]),
+            ('Altersabfrage', ['Wir können nach Ihrem Geburtsdatum fragen, um Werbung und unter Android den Zugang zu Bestenlisten einzustellen. Die App speichert oder überträgt das eingegebene Geburtsdatum nicht, sondern speichert eine Altersgruppe und bei Minderjährigen das Jahr der Bestätigung im Gerätecache. Wenn der Cache gelöscht wird oder einige Zeit vergangen ist, kann die Abfrage erneut erscheinen. Falls die Altersgruppe nicht gespeichert werden kann, können Sie ohne Werbung und Android-Bestenlisten spielen. Für die Anzeigenauslieferung wird ein altersbezogenes Werbebeschränkungssignal an Google übermittelt.']),
             ("Auf Ihrem Gerät gespeicherte Informationen", [
-                "Folgendes wird nur auf Ihrem Gerät gespeichert und beim Löschen der App entfernt:",
+                'Spielergebnisse, Farbmischpunkte und Kaufberechtigungen werden auf dem Gerät gespeichert. Je nach Geräteeinstellung können sie in einer Betriebssystemsicherung enthalten sein und später wiederhergestellt werden. Beim Löschen der App werden die Daten auf dem Gerät entfernt; Sicherungskopien verwalten Sie über die Einstellungen des Geräts oder Sicherungsdienstes. Die Altersgruppe wird im Cache gespeichert.',
                 "<ul><li>Ergebnisse gespielter Aufgaben, Nuancierpunkte, Rang und Tagesaufgaben-Verlauf</li><li>Ob Sie die Anleitung gesehen haben</li><li>Ob Ihre Käufe (Werbung entfernen, Profi-Modus) aktiv sind</li></ul>",
             ]),
             ("Werbung (Google AdMob)", [
-                "Die App zeigt Banner-, Vollbild- und Video-Werbung mit Belohnung über Google AdMob der Google LLC. Zur Auslieferung und Messung von Werbung, zur Betrugsprävention und zur Begrenzung der Häufigkeit kann AdMob folgende Daten an Google übermitteln und nutzen:",
+                'Die App zeigt Banner-, Vollbild- und Video-Werbung mit Belohnung über Google AdMob der Google LLC. Zur Auslieferung und Messung von Werbung, zur Betrugsprävention und zur Begrenzung der Häufigkeit kann AdMob folgende Daten an Google übermitteln und nutzen: Google und seine Werbepartner können Informationen verarbeiten. Soweit verfügbar, können Sie unter „Datenschutzeinstellungen für Werbung“ in der App Ihre Einwilligung ändern oder dem Verkauf beziehungsweise der Weitergabe von Daten widersprechen.',
                 "<ul><li>Werbe-IDs (IDFA unter iOS, Werbe-ID unter Android)</li><li>IP-Adresse und Geräteinformationen wie Modell, Betriebssystem und Sprache</li><li>Informationen zur Nutzung der App, z. B. Anzeigen-Einblendungen und -Tipps</li><li>Ungefähre Region, abgeleitet aus der IP-Adresse</li></ul>",
                 "Auf dem iPhone wird personalisierte Werbung mit der IDFA nur gezeigt, wenn Sie das Tracking im App-Tracking-Transparency-Dialog erlauben. Sie können ohne Erlaubnis alles spielen und die Einstellung jederzeit unter Einstellungen → Datenschutz &amp; Sicherheit → Tracking ändern. Unter Android können Sie die Werbe-ID in den Geräteeinstellungen löschen oder zurücksetzen.",
                 "In Regionen, in denen das Gesetz eine Einwilligung verlangt (z. B. EWR und Vereinigtes Königreich), wird ein Einwilligungsformular angezeigt und Ihre Wahl beachtet. Rechtsgrundlage ist dort Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie jederzeit widerrufen können.",
@@ -106,7 +107,7 @@ L = {
                 "Um Gekauftes freizuschalten, erhält die App vom Store das Kaufergebnis (welches Produkt und ob der Kauf gültig ist) und speichert es auf Ihrem Gerät.",
             ]),
             ("Ranglisten (Game Center / Google Play Games)", [
-                "Die Ranglisten nutzen auf dem iPhone Apple Game Center und unter Android die Google Play Games-Dienste. Wenn Sie angemeldet sind, werden Ihre Punktzahl der Tagesaufgabe und Ihre gesamten Nuancierpunkte mit Ihrer Spieler-ID und Ihrem Spitznamen an Apple bzw. Google gesendet und anderen Spielern angezeigt.",
+                'Die App verwendet Game Center auf dem iPhone und Google Play Games auf Android. Android-Bestenlisten stehen Personen ab 18 Jahren zur Verfügung. Nach der Anmeldung werden die Punkte der Tagesaufgabe und die Farbmischpunkte an den jeweiligen Dienst übermittelt und können abhängig von der Profilsichtbarkeit anderen Spielern angezeigt werden. Das Spiel ist auch ohne Bestenlisten spielbar. Profil und Bestenlistendaten lassen sich in den Einstellungen des jeweiligen Dienstes verwalten. Bei Game-Center-Bestenlisten können wir Spielernamen und Spitzenwerte in App Store Connect einsehen.',
                 "Ohne Anmeldung werden keine Punkte gesendet, und das ganze Spiel bleibt spielbar. Profil und Sichtbarkeit ändern Sie in den Einstellungen von Game Center bzw. Google Play Games.",
             ]),
             ("Ergebnisse teilen", [
@@ -121,11 +122,11 @@ L = {
                 "Die App ist nicht für Kinder konzipiert. Minderjährige brauchen für In-App-Käufe die Zustimmung eines Elternteils oder Erziehungsberechtigten.",
             ]),
             ("Löschung und Ihre Rechte", [
-                "Daten auf dem Gerät werden beim Löschen der App entfernt. Werbe-IDs verwalten Sie in den Geräteeinstellungen, Ranglisten-Daten in Game Center bzw. Google Play Games.",
+                'Beim Löschen der App werden die Daten auf dem Gerät entfernt. Sicherungskopien verwalten Sie über die Einstellungen des Geräts oder Sicherungsdienstes. Werbe-IDs können Sie in den Geräteeinstellungen und Bestenlistendaten bei Game Center oder Google Play Games verwalten. Um die Daten dieses Spiels in Google Play Games zu löschen, folgen Sie <a href="https://support.google.com/googleplay/answer/9130646?hl=de">Googles Anleitung</a>. Play-Games-Daten und der Google-Play-Verlauf werden getrennt verwaltet. <a href="/apps/choshoku/data-deletion/#de">Daten löschen</a>',
                 "Anfragen auf Auskunft, Berichtigung, Löschung oder Einschränkung der Nutzung von Informationen, die wir speichern (z. B. Ihre Support-E-Mails), richten Sie bitte an den unten genannten Kontakt; wir antworten gemäß den gesetzlichen Vorgaben. Sie haben außerdem das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren.",
             ]),
             ("Sicherheit", [
-                "Informationen aus Anfragen speichern wir nur so lange wie nötig und verwalten sie angemessen, um Datenlecks zu verhindern.",
+                'Informationen aus Anfragen speichern wir nur so lange wie nötig und verwalten sie angemessen, um Datenlecks zu verhindern. Wir beabsichtigen, Anfragemails etwa ein Jahr nach Abschluss der Bearbeitung zu löschen. Soweit gesetzliche Aufbewahrungspflichten oder die Bearbeitung eines ungelösten Rechtsstreits dies erfordern, können wir sie für den erforderlichen Zeitraum länger aufbewahren.',
             ]),
             ("Änderungen dieser Erklärung", [
                 "Wir können diese Erklärung aktualisieren, wenn sich Gesetze oder Funktionen der App ändern. Wichtige Änderungen kündigen wir auf dieser Seite oder in der App an.",
@@ -217,3 +218,4 @@ L = {
         "reply": "",
     },
 }
+
