@@ -1246,7 +1246,24 @@ body.film-open {
     padding-bottom: 32px;
   }
   .icon-shelf {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 72px));
+  }
+}
+/* Tablets held upright (iPad etc.): stack the two doors so neither column is a tall, empty strip. */
+@media (min-width: 700px) and (max-width: 1100px) and (orientation: portrait) {
+  .doors {
+    flex-direction: column;
+    min-height: max(560px, calc(100svh - 68px - 64px));
+  }
+  .door {
+    flex: 1 0 auto;
+    min-height: 0;
+  }
+  .door-coat .door-mark {
+    padding-bottom: 32px;
+  }
+  .door-apps {
+    min-height: 0;
   }
 }
 @media (max-width: 520px) {
