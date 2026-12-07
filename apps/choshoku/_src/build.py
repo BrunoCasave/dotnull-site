@@ -7,13 +7,25 @@
 できた HTML もいっしょにコミットしてください（_src は公開されません）。
 
 ストアの URL が決まったら STORE_URLS に入れて実行すると、
-「近日配信」の表示がストアのボタンに変わります。
+「近日配信」の表示がストアのボタンに変わります。そのときは次も自動で有効になります。
+  - ページ途中（スクショの下・プロモードの比較表の下）にもストアのボタン
+  - スマホでは画面下に固定のダウンロードボタン（stores.js。iPhone なら App Store、
+    Android なら Google Play だけを出し、2つ並ぶ場所では使っている端末のストアを先にする）
+  - iPhone の Safari で上に出る「スマートアプリバナー」
+  - ストアのリンクに、このページ経由のインストール数を数える印（ct / utm_campaign）
+    App Store は APPSTORE_PROVIDER_TOKEN（App Store Connect のキャンペーンリンク作成画面の pt=）も
+    入れないと数えられません。結果は App Store Connect の「アプリ分析」→「キャンペーン」、
+    Google Play Console の「ユーザー獲得レポート」で見られます。
+プレビュー動画は video/<言語>.mp4（とポスター画像 video/<言語>.webp）を置くと、スクショの先頭に並びます。
+SNS で共有されたときの画像は assets/og/<言語>.jpg（Google Play のフィーチャーグラフィック）。
 スクリーンショットは img/<言語>/01.webp 〜 のように置くと、紹介ページに並びます
 （説明文は _src/screenshot_alts.json。元はストア素材の captions.json）。
 """
 from __future__ import annotations
 
 import html
+import re
+import urllib.parse
 import json
 import importlib.util
 import pathlib
@@ -26,7 +38,7 @@ BASE = "https://dotnull.co.jp/apps/choshoku"
 LANGS = ["ja", "en", "es", "fr", "pt-BR", "de", "ko", "zh-Hans"]
 MODULES = {"pt-BR": "pt_BR", "zh-Hans": "zh_Hans"}
 HREFLANG = {l: l for l in LANGS}
-VERSION = "20261203b"
+VERSION = "20261207"
 # 書体（Google Fonts）。日本語は Noto Sans JP、韓国語・中国語はそれぞれの Noto Sans
 FONTS = {
     "ja": "family=Noto+Sans+JP:wght@400;700;900",
@@ -39,6 +51,8 @@ STORE_URLS = {
     "ios": None,
     "android": None,  # "https://play.google.com/store/apps/details?id=com.brunocasave.choshoku_quiz"
 }
+# App Store のキャンペーン計測用のプロバイダトークン（数字。App Store Connect で確認）
+APPSTORE_PROVIDER_TOKEN = None
 
 ICON_ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>'
 
@@ -66,7 +80,18 @@ def head(L: dict, page: str, title: str, desc: str, *, canonical: str, redirect:
         f'<link rel="alternate" hreflang="{HREFLANG[c]}" href="{url(page, c)}">' for c in LANGS
     )
     alts += f'<link rel="alternate" hreflang="x-default" href="{BASE}/{page + "/" if page else ""}">'
-    og_img = f"{BASE}/assets/app-icon.png"
+    og = ROOT / "assets" / "og" / f"{L['code']}.jpg"
+    if og.exists():
+        og_meta = (
+            f'<meta property="og:image" content="{BASE}/assets/og/{L["code"]}.jpg">'
+            '<meta property="og:image:width" content="1024"><meta property="og:image:height" content="500">'
+            '\n<meta name="twitter:card" content="summary_large_image">'
+        )
+    else:
+        og_meta = f'<meta property="og:image" content="{BASE}/assets/app-icon.png">\n<meta name="twitter:card" content="summary">'
+    m = re.search(r"/id(\d+)", STORE_URLS["ios"] or "")
+    if m:
+        og_meta += f'\n<meta name="apple-itunes-app" content="app-id={m.group(1)}">'
     redirect_js = ""
     if redirect:
         # 言語の指定がないURL（/apps/choshoku/ など）に来た人を、端末の言語のページへ案内する
@@ -90,8 +115,7 @@ def head(L: dict, page: str, title: str, desc: str, *, canonical: str, redirect:
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{og_img}">
-<meta name="twitter:card" content="summary">
+{og_meta}
 <link rel="canonical" href="{canonical}">
 {alts}
 <link rel="icon" href="{BASE}/assets/favicon.png">
@@ -150,23 +174,53 @@ def footer(L: dict) -> str:
 """
 
 
-def store_buttons(L: dict, big: bool = False) -> str:
+def store_link(store: str, code: str, place: str) -> str:
+    """ストアのURLに、このページ経由のインストールを数える印を付ける。"""
+    base = STORE_URLS[store]
+    campaign = f"lp-{code}-{place}"  # App Store の ct は40文字まで
+    sep = "&" if "?" in base else "?"
+    if store == "ios":
+        q = {"ct": campaign, "mt": "8"}
+        if APPSTORE_PROVIDER_TOKEN:
+            q = {"pt": str(APPSTORE_PROVIDER_TOKEN), **q}
+        return base + sep + urllib.parse.urlencode(q)
+    ref = urllib.parse.urlencode({"utm_source": "dotnull.co.jp", "utm_medium": "lp", "utm_campaign": campaign})
+    return base + sep + urllib.parse.urlencode({"referrer": ref})
+
+
+def store_buttons(L: dict, place: str) -> str:
+    """place: hero / shots / plans / cta / bar。ストアURLがまだ無いときは、hero と cta だけ「近日配信」を出す。"""
     u = L["ui"]
     c = L["code"]
     if STORE_URLS["ios"] or STORE_URLS["android"]:
         out = []
         if STORE_URLS["ios"]:
             out.append(
-                f'<a class="badge" href="{STORE_URLS["ios"]}"><img src="/apps/choshoku/assets/store-badges/app-store-{c}.svg" alt="App Store" height="48"></a>'
+                f'<a class="badge" data-store="ios" href="{esc(store_link("ios", c, place))}"><img src="/apps/choshoku/assets/store-badges/app-store-{c}.svg" alt="App Store" height="48"></a>'
             )
         if STORE_URLS["android"]:
             out.append(
-                f'<a class="badge" href="{STORE_URLS["android"]}"><img src="/apps/choshoku/assets/store-badges/google-play-{c}.png" alt="Google Play" height="48" width="162"></a>'
+                f'<a class="badge" data-store="android" href="{esc(store_link("android", c, place))}"><img src="/apps/choshoku/assets/store-badges/google-play-{c}.png" alt="Google Play" height="48" width="162"></a>'
             )
-        return f'<div class="stores">{"".join(out)}</div>'
+        return f'<div class="stores stores-{place}">{"".join(out)}</div>'
+    if place not in ("hero", "cta"):
+        return ""
     return (
         f'<div class="stores"><p class="soon"><span class="soon-dot" aria-hidden="true"></span>'
         f'<b>{esc(u["coming_soon"])}</b><span>{esc(u["platforms"])}</span></p></div>'
+    )
+
+
+def store_bar(L: dict) -> str:
+    """スマホの画面下に固定するダウンロードボタン（ストアURLがあるときだけ）。"""
+    if not (STORE_URLS["ios"] or STORE_URLS["android"]):
+        return ""
+    u = L["ui"]
+    return (
+        f'<div class="store-bar" hidden><div class="store-bar-in">'
+        f'<img src="/apps/choshoku/assets/icon-180.png" alt="" width="40" height="40">'
+        f'<p><b>{esc(u["app_name"])}</b><span>{esc(u["get_free"])}</span></p>'
+        f'{store_buttons(L, "bar")}</div></div>'
     )
 
 
@@ -191,17 +245,49 @@ def demo(L: dict) -> str:
 
 
 def gallery(L: dict) -> str:
-    folder = ROOT / "img" / L["code"]
+    c = L["code"]
+    folder = ROOT / "img" / c
     shots = sorted(p for p in folder.glob("*") if p.suffix.lower() in {".webp", ".png", ".jpg", ".jpeg"}) if folder.exists() else []
-    if not shots:
-        return ""
     alts_file = ROOT / "_src" / "screenshot_alts.json"
-    alts = json.loads(alts_file.read_text(encoding="utf-8")).get(L["code"], []) if alts_file.exists() else []
-    imgs = "".join(
-        f'<li><img src="/apps/choshoku/img/{L["code"]}/{p.name}" alt="{esc(alts[i]) if i < len(alts) else ""}" width="540" height="960" loading="lazy" decoding="async"></li>'
+    alts = json.loads(alts_file.read_text(encoding="utf-8")).get(c, []) if alts_file.exists() else []
+    items = []
+    if (ROOT / "video" / f"{c}.mp4").exists():
+        # 押したときだけ読み込む（preload="none"）。ポスターは動画の2秒目
+        items.append(
+            f'<li class="shot-video"><video controls playsinline preload="none" width="480" height="1040" '
+            f'poster="/apps/choshoku/video/{c}.webp" aria-label="{esc(L["landing"]["video"])}">'
+            f'<source src="/apps/choshoku/video/{c}.mp4" type="video/mp4"></video></li>'
+        )
+    items += [
+        f'<li><img src="/apps/choshoku/img/{c}/{p.name}" alt="{esc(alts[i]) if i < len(alts) else ""}" width="540" height="960" loading="lazy" decoding="async"></li>'
         for i, p in enumerate(shots)
+    ]
+    if not items:
+        return ""
+    return f'<section class="shots" aria-label="{esc(L["ui"]["app_name"])}"><ul class="shot-row" tabindex="0">{"".join(items)}</ul>{store_buttons(L, "shots")}</section>'
+
+
+def plans_table(L: dict) -> str:
+    p = L["landing"]["plans"]
+    head_cells = "".join(
+        f'<th scope="col"{" class=\"pro-col\"" if i == 2 else ""}>{esc(t)}</th>' for i, t in enumerate(p["cols"])
     )
-    return f'<section class="shots" aria-label="{esc(L["ui"]["app_name"])}"><ul class="shot-row" tabindex="0">{imgs}</ul></section>'
+
+    def cell(v: str, i: int) -> str:
+        cls = ' class="pro-col"' if i == 2 else ""
+        if v == "✓":
+            return f'<td{cls}><span class="yes" aria-label="✓">✓</span></td>'
+        return f"<td{cls}>{esc(v)}</td>"
+
+    rows = "".join(
+        f'<tr><th scope="row">{esc(label)}</th>{"".join(cell(v, i) for i, v in enumerate(vals))}</tr>'
+        for label, vals in p["rows"]
+    )
+    return (
+        f'<h3 class="plans-title">{esc(p["title"])}</h3>'
+        f'<div class="table-wrap plans-wrap"><table class="plans"><thead><tr><td></td>{head_cells}</tr></thead>'
+        f"<tbody>{rows}</tbody></table></div>"
+    )
 
 
 def landing(L: dict, all_L: dict, *, root: bool = False) -> str:
@@ -217,6 +303,8 @@ def landing(L: dict, all_L: dict, *, root: bool = False) -> str:
     who = "".join(f"<li>{esc(w)}</li>" for w in x["who"])
     faq = "".join(f"<details><summary>{esc(q)}</summary><p>{a}</p></details>" for q, a in x["faq"])
     canonical = url("", c)
+    has_store = bool(STORE_URLS["ios"] or STORE_URLS["android"])
+    script = f'<script src="/apps/choshoku/stores.js?v={VERSION}" defer></script>\n' if has_store else ""
     return (
         head(L, "", x["title"], x["desc"], canonical=canonical, redirect=root)
         + header(L, "", all_L)
@@ -227,12 +315,17 @@ def landing(L: dict, all_L: dict, *, root: bool = False) -> str:
 <div class="hero-title"><img class="hero-icon" src="/apps/choshoku/assets/app-icon.png" alt="" width="88" height="88"><h1>{esc(u['app_name'])}</h1></div>
 <p class="catch">{esc(x['catch'])}</p>
 <p class="lead">{x['lead']}</p>
-{store_buttons(L)}
+{store_buttons(L, "hero")}
 <p class="free">{esc(x['free'])}</p>
+<p class="made-by">{esc(x['made_by'])}</p>
 </div>
 {demo(L)}
 </div></section>
 {gallery(L)}
+<section class="band band-alt"><div class="wrap">
+<h2>{esc(x['who_title'])}</h2>
+<ul class="who">{who}</ul>
+</div></section>
 <section class="band"><div class="wrap">
 <h2>{esc(x['how_title'])}</h2>
 <ol class="steps">{steps}</ol>
@@ -245,12 +338,14 @@ def landing(L: dict, all_L: dict, *, root: bool = False) -> str:
 <div class="pro">
 <div class="pro-head"><span class="pro-badge">{esc(pro['badge'])}</span><h2>{esc(pro['title'])}</h2><p>{esc(pro['lead'])}</p></div>
 <ul class="pro-list">{pro_items}</ul>
-<p class="pro-note">{esc(pro['note'])}</p>
 </div>
+{plans_table(L)}
+<p class="pro-note">{esc(pro['note'])}</p>
+{store_buttons(L, "plans")}
 </div></section>
-<section class="band band-alt"><div class="wrap two">
-<div><h2>{esc(x['who_title'])}</h2><ul class="who">{who}</ul></div>
-<div class="maker"><h2>{esc(x['maker_title'])}</h2><p>{esc(x['maker_body'])}</p></div>
+<section class="band band-alt"><div class="wrap narrow maker">
+<h2>{esc(x['maker_title'])}</h2>
+<p>{esc(x['maker_body'])}</p>
 </div></section>
 <section class="band"><div class="wrap narrow">
 <h2>{esc(x['faq_title'])}</h2>
@@ -261,11 +356,12 @@ def landing(L: dict, all_L: dict, *, root: bool = False) -> str:
 <img src="/apps/choshoku/assets/app-icon.png" alt="" width="72" height="72">
 <h2>{esc(x['cta_title'])}</h2>
 <p>{esc(x['cta_body'])}</p>
-{store_buttons(L)}
+{store_buttons(L, "cta")}
 </div></section>
 </main>
+{store_bar(L)}
 <script src="/apps/choshoku/demo.js?v={VERSION}" defer></script>
-"""
+{script}"""
         + footer(L)
     )
 
