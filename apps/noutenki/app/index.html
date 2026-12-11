@@ -1208,7 +1208,12 @@ function showResult(){mode='result';const Li=st.log.length-1,e=st.log[Li],zs=DK.
   buzz(30);setTimeout(()=>SFX.result(w),300);if(isBest||w===3)setTimeout(confetti,500);
   $('shr').onclick=async()=>{const txt=L.shareTxt(target,sm);const copy=async()=>{try{await navigator.clipboard.writeText(txt);toast(L.copied)}catch(e){toast(txt)}};try{const SH=CP()&&CP().Share;if(SH)await SH.share({text:txt,url:'https://dotnull.co.jp/apps/noutenki/'});else if(navigator.share)await navigator.share({text:txt});else await copy()}catch(err){if(err&&err.name!=='AbortError')await copy()}};
   const xp=$('xp');if(xp)xp.ontoggle=()=>{const b=lab.querySelector('.lbody');b.style.justifyContent=xp.open?'flex-start':'';if(xp.open)xp.scrollIntoView({behavior:'smooth',block:'start'})};
-  $('fin').onclick=()=>{close();setTab('today',false)}}
+  $('fin').onclick=()=>{close();setTab('today',false);if(w>=2||isBest)askReview()}}
+
+/* store rating: the OS's own dialog, after a good result once there are 5+ real check-ins; at most every 60 days, 3 times in all (the OS may show it less) */
+function askReview(){const R=CP()&&CP().InAppReview;if(!R||st.sample||st.log.length<5||(cfg.rvN||0)>=3)return;
+  if(cfg.rvAt&&Date.now()-new Date(cfg.rvAt).getTime()<60*864e5)return;
+  cfg.rvAt=today();cfg.rvN=(cfg.rvN||0)+1;saveCfg();setTimeout(()=>{try{R.requestReview().catch(()=>{})}catch(e){}},700)}
 
 /* a solved puzzle: the series with the answer filled in, the steps between numbers, the rule in words, and the answer */
 function expItem(q,you,head){const g=q.kind==='g',show=v=>g?gItem(v):`<b>${v}</b>`;
