@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>脳天気 - 毎朝90秒の脳トレ天気予報</title>
+<meta name="description" content="毎朝90秒のミニ課題で、今日の頭の調子を天気予報のように表示するアプリ。いつもの自分と比べて快晴から雨まで。無料・登録不要。">
+<meta property="og:title" content="脳天気 - 毎朝90秒の脳トレ天気予報"><meta property="og:description" content="毎朝90秒のミニ課題で、今日の頭の調子を天気予報のように表示するアプリ。いつもの自分と比べて快晴から雨まで。無料・登録不要。"><meta property="og:image" content="https://dotnull.co.jp/apps/noutenki/img/icon-512.png"><meta property="og:type" content="website">
+<link rel="icon" href="img/icon-180.png"><link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="alternate" hreflang="ja" href="https://dotnull.co.jp/apps/noutenki/"><link rel="alternate" hreflang="en" href="https://dotnull.co.jp/apps/noutenki/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1433;--panel:#121d45;--line:#26346b;--ink:#eef1ff;--mute:#a6b0da;--sun:#f7e463;--clear:#e8452c;--cloud:#4fc1c6;--rain:#3b4fd8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif}
+a{color:var(--sun)}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:9px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding:40px 0 64px}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.12;margin:0 0 18px;font-weight:700}
+.lead{color:var(--mute);font-size:18px;max-width:30em;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:14px;background:var(--sun);color:var(--bg);font-weight:700;text-decoration:none}
+.soon{color:var(--mute);font-size:14px;border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+.phone{justify-self:center;width:min(320px,80vw);border-radius:36px;border:8px solid #1d2a5c;overflow:hidden;box-shadow:0 30px 80px #0008;background:#000}
+.phone img{display:block;width:100%;height:auto}
+.band{background:linear-gradient(90deg,var(--rain),var(--cloud),var(--sun),var(--clear));height:10px}
+section{padding:64px 0}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 28px}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.feats article{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.feats h3{margin:0 0 6px;font-size:20px}.feats p{margin:0;color:var(--mute)}
+.shots{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.shots figure{margin:0;flex:0 0 min(260px,70vw);scroll-snap-align:start;text-align:center}
+.shots img{width:100%;height:auto;border-radius:22px;border:6px solid #1d2a5c}
+.shots figcaption{color:var(--mute);font-size:14px;margin-top:6px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details p{margin:0 0 14px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mute);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:16px}.feats{grid-template-columns:1fr}section{padding:44px 0}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><a class="brand" href="./"><img src="img/icon-180.png" alt="">脳天気</a><a href="en/">English</a></header>
+<div class="hero">
+ <div><h1>毎朝90秒で、<br>脳の天気予報。</h1><p class="lead">記憶・処理速度・推理の3つのミニ課題で、今日の頭の調子を「いつもの自分」と比べて天気で表示します。</p>
+ <div class="btns"><a class="btn" href="app/">ブラウザで試す</a><span class="soon">App Store・Google Play で近日公開</span></div></div>
+ <div class="phone"><img src="img/ja-home.jpg" alt="今日の予報" width="390" height="844"></div>
+</div>
+</div>
+<div class="band"></div>
+<section><div class="w"><div class="feats"><article><h3>3つのミニ課題、約90秒</h3><p>数字の記憶（ワーキングメモリ）、図形の照合（処理速度）、数列の推理（流動性推理）。知能検査でよく使われる3分野を、毎朝続けられる長さにしました。</p></article><article><h3>比べるのは「いつもの自分」</h3><p>他人とのランキングはありません。あなたの平均を100として、快晴・晴れ・くもり・雨で表示。5回観測すると、あなた専用の基準に切り替わります。</p></article><article><h3>今日の過ごし方がわかる</h3><p>「考える仕事は今日がチャンス」「大きな決断は明日へ」など、結果に合わせたヒントを毎日表示します。</p></article><article><h3>14日間の脳内天気図</h3><p>分野ごとの調子の波がひと目でわかります。睡眠や生活習慣を見直すきっかけに。</p></article></div></div></section>
+<section style="padding-top:0"><div class="w"><div class="shots"><figure><img src="img/ja-home.jpg" alt="今日の予報" width="390" height="844" loading="lazy"><figcaption>今日の予報</figcaption></figure><figure><img src="img/ja-tips.jpg" alt="今日の過ごし方" width="390" height="844" loading="lazy"><figcaption>今日の過ごし方</figcaption></figure><figure><img src="img/ja-map.jpg" alt="14日間の天気図" width="390" height="844" loading="lazy"><figcaption>14日間の天気図</figcaption></figure></div></div></section>
+<section style="padding-top:0"><div class="w" style="max-width:760px"><h2>よくある質問</h2><details><summary>IQがわかるのですか？</summary><p>いいえ。脳指数は過去のあなた自身の記録との比較で、公式のIQや医療上の診断ではありません。</p></details><details><summary>記録はどこに保存されますか？</summary><p>お使いの端末の中だけです。アカウント登録は不要で、記録が外部に送信されることはありません。</p></details><details><summary>料金はかかりますか？</summary><p>無料です。最初の3日間は広告なし、その後は結果の前に1日1回まで広告が表示されます。</p></details><details><summary>いつ測るのがいいですか？</summary><p>毎朝同じ時間帯がおすすめです。条件をそろえるほど、天気の変化が正確になります。</p></details></div></section>
+<footer><div class="w"><span>&copy; 2026 株式会社どっとぬる</span><nav><a href="privacy/">プライバシーポリシー</a><span>お問い合わせ: <a href="mailto:noutenki@dotnull.co.jp">noutenki@dotnull.co.jp</a></span></nav></div></footer>
+</body>
+</html>
