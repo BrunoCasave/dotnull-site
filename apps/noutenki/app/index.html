@@ -217,6 +217,7 @@ h1,h2,h3,.lbody>p,.tut p,button{text-wrap:balance}
         <div><span data-t="lang"></span><select id="lang" aria-label="Language"><option value="auto"></option></select></div>
         <div><span data-t="theme"></span><select id="theme" aria-label="Theme"><option value="auto"></option><option value="light"></option><option value="dark"></option></select></div>
         <div><span data-t="sound"></span><button class="tog" id="snd" aria-pressed="true"></button></div>
+        <div><span data-t="vibration"></span><button class="tog" id="vib" aria-pressed="true"></button></div>
         <div><span data-t="tutAgain"></span><button class="tog" id="tutbtn" data-t="show"></button></div>
         <div><span data-t="privacy"></span><a id="pp" href="https://dotnull.co.jp/apps/noutenki/privacy/" target="_blank" rel="noopener" data-t="open"></a></div>
         <div><span data-t="adsInfo"></span><span id="adinfo" class="note" style="margin:0"></span></div>
@@ -281,7 +282,7 @@ ja:{appName:'脳天気',ciLabel:'今日の脳指数（いつもの自分＝100�
  about2:'数値は公式のIQではなく、医療・診断目的のものでもありません。5回以上観測すると、直近14回のあなたの記録が基準になります。慣れで点数がじわじわ上がる分は、その伸びのペースを差し引いて判定するので、天気は「今日の調子」だけを映します。',
  about3:'おすすめは毎朝同じ時間帯の観測です。記録はこの端末の中にだけ保存され、外部には送信されません。',
  testsH:'課題',tests:[['記憶','数字を順番どおりに再生・5回'],['処理速度','図形列の同じ／違う・20秒'],['推理','数・文字・図形の並びの次・45秒']],
- setH:'設定',lang:'言語',auto:'端末に合わせる',theme:'表示',light:'ライト',dark:'ダーク',sound:'効果音',on:'オン',off:'オフ',tutAgain:'チュートリアル',show:'もう一度見る',privacy:'プライバシーポリシー',open:'開く',adsInfo:'広告',adPriv:'広告のプライバシー設定',change:'変更',
+ setH:'設定',lang:'言語',auto:'端末に合わせる',theme:'表示',light:'ライト',dark:'ダーク',sound:'効果音',vibration:'振動',on:'オン',off:'オフ',tutAgain:'チュートリアル',show:'もう一度見る',privacy:'プライバシーポリシー',open:'開く',adsInfo:'広告',adPriv:'広告のプライバシー設定',change:'変更',
  adFree:n=>`あと${n}日は広告なし`,adOn:'結果の前に1日1回',dataH:'データ',reset:'記録をすべて消す',resetC:'もう一度押すと消去します',
  tabToday:'今日',tabMap:'天気図',tabHelp:'設定',
  dom:{mem:'記憶',spd:'処理速度',rsn:'推理'},unit:{mem:'桁',spd:'問',rsn:'問'},wx:['雨','くもり','晴れ','快晴'],ix:'指数',
@@ -310,7 +311,7 @@ en:{appName:'Brain Weather',ciLabel:"Today's Brain Index (your usual = 100)",str
  about2:'The numbers are not an official IQ and are not for medical or diagnostic use. After 5 check-ins, your last 14 results become the baseline, and the steady gain from getting used to the tasks is subtracted, so the forecast reflects only how you are today.',
  about3:'Best done every morning at the same time. Your records stay on this device and are never sent anywhere.',
  testsH:'Tasks',tests:[['Memory','Recall digits in order, 5 rounds'],['Speed','Same or different shapes, 20 s'],['Reasoning','What comes next: numbers, letters, shapes, 45 s']],
- setH:'Settings',lang:'Language',auto:'Device default',theme:'Appearance',light:'Light',dark:'Dark',sound:'Sound effects',on:'On',off:'Off',tutAgain:'Tutorial',show:'Show again',privacy:'Privacy policy',open:'Open',adsInfo:'Ads',adPriv:'Ad privacy settings',change:'Change',
+ setH:'Settings',lang:'Language',auto:'Device default',theme:'Appearance',light:'Light',dark:'Dark',sound:'Sound effects',vibration:'Vibration',on:'On',off:'Off',tutAgain:'Tutorial',show:'Show again',privacy:'Privacy policy',open:'Open',adsInfo:'Ads',adPriv:'Ad privacy settings',change:'Change',
  adFree:n=>`Ad-free for ${n} more day${n>1?'s':''}`,adOn:'Once a day before results',dataH:'Data',reset:'Erase all records',resetC:'Tap again to erase',
  tabToday:'Today',tabMap:'Map',tabHelp:'Settings',
  dom:{mem:'Memory',spd:'Speed',rsn:'Reasoning'},unit:{mem:' digits',spd:' pts',rsn:' pts'},wx:['Rain','Cloudy','Sunny','Clear'],ix:'index',
@@ -339,7 +340,7 @@ ko:{appName:'뇌날씨',ciLabel:'오늘의 뇌지수 (평소의 나 = 100)',stre
  about2:'수치는 공식 IQ가 아니며 의료·진단 목적도 아닙니다. 5회 이상 측정하면 최근 14회의 기록이 기준이 됩니다. 익숙해져서 점수가 서서히 오르는 만큼은 그 상승 속도를 빼고 판정하므로, 날씨는 "오늘의 컨디션"만을 보여 줍니다.',
  about3:'매일 아침 같은 시간대에 측정하는 것을 추천합니다. 기록은 이 기기 안에만 저장되며 외부로 전송되지 않습니다.',
  testsH:'과제',tests:[['기억','숫자를 순서대로 재현 · 5회'],['처리 속도','도형 줄이 같은지 다른지 · 20초'],['추론','숫자·문자·도형의 다음 · 45초']],
- setH:'설정',lang:'언어',auto:'기기 설정',theme:'화면',light:'라이트',dark:'다크',sound:'효과음',on:'켬',off:'끔',tutAgain:'튜토리얼',show:'다시 보기',privacy:'개인정보 처리방침',open:'열기',adsInfo:'광고',adPriv:'광고 개인정보 설정',change:'변경',
+ setH:'설정',lang:'언어',auto:'기기 설정',theme:'화면',light:'라이트',dark:'다크',sound:'효과음',vibration:'진동',on:'켬',off:'끔',tutAgain:'튜토리얼',show:'다시 보기',privacy:'개인정보 처리방침',open:'열기',adsInfo:'광고',adPriv:'광고 개인정보 설정',change:'변경',
  adFree:n=>`앞으로 ${n}일은 광고 없음`,adOn:'결과 전에 하루 1회',dataH:'데이터',reset:'모든 기록 삭제',resetC:'한 번 더 누르면 삭제',
  tabToday:'오늘',tabMap:'날씨 지도',tabHelp:'설정',
  dom:{mem:'기억',spd:'처리 속도',rsn:'추론'},unit:{mem:'자리',spd:'문제',rsn:'문제'},wx:['비','흐림','맑음','쾌청'],ix:'지수',
@@ -368,7 +369,7 @@ ko:{appName:'뇌날씨',ciLabel:'오늘의 뇌지수 (평소의 나 = 100)',stre
  about2:'数值不是正式的IQ，也不用于医疗或诊断。测量5次以上后，最近14次的记录将成为基准。因熟练而慢慢上升的分数会按其上升速度扣除，所以天气只反映"今天的状态"。',
  about3:'建议每天早上在同一时段测量。记录只保存在这台设备中，不会发送到外部。',
  testsH:'任务',tests:[['记忆','按顺序复述数字 · 5轮'],['处理速度','判断图形列相同或不同 · 20秒'],['推理','数字、字母、图形的下一个 · 45秒']],
- setH:'设置',lang:'语言',auto:'跟随设备',theme:'显示',light:'浅色',dark:'深色',sound:'音效',on:'开',off:'关',tutAgain:'使用教程',show:'再看一次',privacy:'隐私政策',open:'打开',adsInfo:'广告',adPriv:'广告隐私设置',change:'更改',
+ setH:'设置',lang:'语言',auto:'跟随设备',theme:'显示',light:'浅色',dark:'深色',sound:'音效',vibration:'振动',on:'开',off:'关',tutAgain:'使用教程',show:'再看一次',privacy:'隐私政策',open:'打开',adsInfo:'广告',adPriv:'广告隐私设置',change:'更改',
  adFree:n=>`还有${n}天无广告`,adOn:'每天一次，在结果前',dataH:'数据',reset:'删除全部记录',resetC:'再点一次即删除',
  tabToday:'今天',tabMap:'天气图',tabHelp:'设置',
  dom:{mem:'记忆',spd:'处理速度',rsn:'推理'},unit:{mem:'位',spd:'题',rsn:'题'},wx:['雨','多云','晴','晴朗'],ix:'指数',
@@ -397,7 +398,7 @@ ko:{appName:'뇌날씨',ciLabel:'오늘의 뇌지수 (평소의 나 = 100)',stre
  about2:'數值不是正式的IQ，也不用於醫療或診斷。測量5次以上後，最近14次的紀錄將成為基準。因熟練而慢慢上升的分數會按其上升速度扣除，所以天氣只反映"今天的狀態"。',
  about3:'建議每天早上在同一時段測量。紀錄只儲存在這台裝置中，不會傳送到外部。',
  testsH:'任務',tests:[['記憶','按順序複述數字 · 5輪'],['處理速度','判斷圖形列相同或不同 · 20秒'],['推理','數字、字母、圖形的下一個 · 45秒']],
- setH:'設定',lang:'語言',auto:'跟隨裝置',theme:'顯示',light:'淺色',dark:'深色',sound:'音效',on:'開',off:'關',tutAgain:'使用教學',show:'再看一次',privacy:'隱私政策',open:'開啟',adsInfo:'廣告',adPriv:'廣告隱私設定',change:'更改',
+ setH:'設定',lang:'語言',auto:'跟隨裝置',theme:'顯示',light:'淺色',dark:'深色',sound:'音效',vibration:'震動',on:'開',off:'關',tutAgain:'使用教學',show:'再看一次',privacy:'隱私政策',open:'開啟',adsInfo:'廣告',adPriv:'廣告隱私設定',change:'更改',
  adFree:n=>`還有${n}天無廣告`,adOn:'每天一次，在結果前',dataH:'資料',reset:'刪除全部紀錄',resetC:'再點一次即刪除',
  tabToday:'今天',tabMap:'天氣圖',tabHelp:'設定',
  dom:{mem:'記憶',spd:'處理速度',rsn:'推理'},unit:{mem:'位',spd:'題',rsn:'題'},wx:['雨','多雲','晴','晴朗'],ix:'指數',
@@ -426,7 +427,7 @@ de:{appName:'Kopfwetter',ciLabel:'Heutiger Hirnindex (dein Normalwert = 100)',st
  about2:'Die Werte sind kein offizieller IQ und nicht für medizinische oder diagnostische Zwecke gedacht. Ab 5 Messungen bilden deine letzten 14 Ergebnisse den Maßstab. Der stetige Zuwachs durch Übung wird herausgerechnet, sodass das Wetter nur zeigt, wie es dir heute geht.',
  about3:'Am besten jeden Morgen zur gleichen Zeit messen. Deine Daten bleiben auf diesem Gerät und werden nirgendwohin gesendet.',
  testsH:'Aufgaben',tests:[['Gedächtnis','Ziffern in Reihenfolge wiedergeben, 5 Runden'],['Tempo','Formenreihen gleich oder verschieden, 20 s'],['Logik','Was kommt als Nächstes: Zahlen, Buchstaben, Formen, 45 s']],
- setH:'Einstellungen',lang:'Sprache',auto:'Wie Gerät',theme:'Darstellung',light:'Hell',dark:'Dunkel',sound:'Töne',on:'An',off:'Aus',tutAgain:'Einführung',show:'Erneut ansehen',privacy:'Datenschutzerklärung',open:'Öffnen',adsInfo:'Werbung',adPriv:'Datenschutz für Werbung',change:'Ändern',
+ setH:'Einstellungen',lang:'Sprache',auto:'Wie Gerät',theme:'Darstellung',light:'Hell',dark:'Dunkel',sound:'Töne',vibration:'Vibration',on:'An',off:'Aus',tutAgain:'Einführung',show:'Erneut ansehen',privacy:'Datenschutzerklärung',open:'Öffnen',adsInfo:'Werbung',adPriv:'Datenschutz für Werbung',change:'Ändern',
  adFree:n=>`Noch ${n} ${n>1?'Tage':'Tag'} werbefrei`,adOn:'Einmal täglich vor dem Ergebnis',dataH:'Daten',reset:'Alle Daten löschen',resetC:'Zum Löschen erneut tippen',
  tabToday:'Heute',tabMap:'Karte',tabHelp:'Einstellungen',
  dom:{mem:'Gedächtnis',spd:'Tempo',rsn:'Logik'},unit:{mem:' Ziffern',spd:' Pkt.',rsn:' Pkt.'},wx:['Regen','Bewölkt','Sonnig','Heiter'],ix:'Index',
@@ -455,7 +456,7 @@ es:{appName:'Clima Mental',ciLabel:'Índice cerebral de hoy (tu normal = 100)',s
  about2:'Los valores no son un CI oficial ni tienen uso médico o diagnóstico. A partir de 5 mediciones, tus últimos 14 resultados forman la referencia, y se descuenta la mejora constante que da la práctica, así que el pronóstico refleja solo cómo estás hoy.',
  about3:'Lo ideal es medir cada mañana a la misma hora. Tus datos se quedan en este dispositivo y nunca se envían a ningún sitio.',
  testsH:'Tareas',tests:[['Memoria','Repetir dígitos en orden, 5 rondas'],['Velocidad','Filas de formas iguales o distintas, 20 s'],['Razonamiento','Qué sigue: números, letras, formas, 45 s']],
- setH:'Ajustes',lang:'Idioma',auto:'Según el dispositivo',theme:'Apariencia',light:'Claro',dark:'Oscuro',sound:'Sonidos',on:'Sí',off:'No',tutAgain:'Tutorial',show:'Ver de nuevo',privacy:'Política de privacidad',open:'Abrir',adsInfo:'Anuncios',adPriv:'Privacidad de anuncios',change:'Cambiar',
+ setH:'Ajustes',lang:'Idioma',auto:'Según el dispositivo',theme:'Apariencia',light:'Claro',dark:'Oscuro',sound:'Sonidos',vibration:'Vibración',on:'Sí',off:'No',tutAgain:'Tutorial',show:'Ver de nuevo',privacy:'Política de privacidad',open:'Abrir',adsInfo:'Anuncios',adPriv:'Privacidad de anuncios',change:'Cambiar',
  adFree:n=>`Sin anuncios ${n} ${n>1?'días':'día'} más`,adOn:'Una vez al día antes del resultado',dataH:'Datos',reset:'Borrar todos los registros',resetC:'Toca otra vez para borrar',
  tabToday:'Hoy',tabMap:'Mapa',tabHelp:'Ajustes',
  dom:{mem:'Memoria',spd:'Velocidad',rsn:'Razonamiento'},unit:{mem:' dígitos',spd:' ptos',rsn:' ptos'},wx:['Lluvia','Nublado','Soleado','Despejado'],ix:'índice',
@@ -484,7 +485,7 @@ pt:{appName:'Clima Mental',ciLabel:'Índice cerebral de hoje (seu normal = 100)'
  about2:'Os valores não são um QI oficial e não têm uso médico ou diagnóstico. A partir de 5 medições, seus últimos 14 resultados viram a referência, e o ganho constante que vem da prática é descontado, então a previsão mostra só como você está hoje.',
  about3:'O ideal é medir toda manhã no mesmo horário. Seus dados ficam neste aparelho e nunca são enviados para lugar nenhum.',
  testsH:'Tarefas',tests:[['Memória','Repetir dígitos em ordem, 5 rodadas'],['Velocidade','Fileiras de formas iguais ou diferentes, 20 s'],['Raciocínio','O que vem depois: números, letras, formas, 45 s']],
- setH:'Ajustes',lang:'Idioma',auto:'Padrão do aparelho',theme:'Aparência',light:'Claro',dark:'Escuro',sound:'Sons',on:'Ligado',off:'Desligado',tutAgain:'Tutorial',show:'Ver de novo',privacy:'Política de privacidade',open:'Abrir',adsInfo:'Anúncios',adPriv:'Privacidade de anúncios',change:'Alterar',
+ setH:'Ajustes',lang:'Idioma',auto:'Padrão do aparelho',theme:'Aparência',light:'Claro',dark:'Escuro',sound:'Sons',vibration:'Vibração',on:'Ligado',off:'Desligado',tutAgain:'Tutorial',show:'Ver de novo',privacy:'Política de privacidade',open:'Abrir',adsInfo:'Anúncios',adPriv:'Privacidade de anúncios',change:'Alterar',
  adFree:n=>`Sem anúncios por mais ${n} ${n>1?'dias':'dia'}`,adOn:'Uma vez por dia antes do resultado',dataH:'Dados',reset:'Apagar todos os registros',resetC:'Toque de novo para apagar',
  tabToday:'Hoje',tabMap:'Mapa',tabHelp:'Ajustes',
  dom:{mem:'Memória',spd:'Velocidade',rsn:'Raciocínio'},unit:{mem:' dígitos',spd:' pts',rsn:' pts'},wx:['Chuva','Nublado','Ensolarado','Céu limpo'],ix:'índice',
@@ -513,7 +514,7 @@ ru:{appName:'Погода мозга',ciLabel:'Индекс мозга сего�
  about2:'Это не официальный IQ, и приложение не предназначено для медицинских или диагностических целей. После 5 замеров базой становятся ваши последние 14 результатов, а постепенный рост от привыкания к заданиям вычитается, поэтому прогноз отражает только ваше состояние сегодня.',
  about3:'Лучше всего проходить замер каждое утро в одно и то же время. Данные хранятся только на этом устройстве и никуда не отправляются.',
  testsH:'Задания',tests:[['Память','Повторить цифры по порядку, 5 раундов'],['Скорость','Ряды фигур: одинаковые или разные, 20 с'],['Логика','Что дальше: числа, буквы, фигуры, 45 с']],
- setH:'Настройки',lang:'Язык',auto:'Как на устройстве',theme:'Оформление',light:'Светлое',dark:'Тёмное',sound:'Звуки',on:'Вкл.',off:'Выкл.',tutAgain:'Обучение',show:'Показать снова',privacy:'Политика конфиденциальности',open:'Открыть',adsInfo:'Реклама',adPriv:'Конфиденциальность рекламы',change:'Изменить',
+ setH:'Настройки',lang:'Язык',auto:'Как на устройстве',theme:'Оформление',light:'Светлое',dark:'Тёмное',sound:'Звуки',vibration:'Вибрация',on:'Вкл.',off:'Выкл.',tutAgain:'Обучение',show:'Показать снова',privacy:'Политика конфиденциальности',open:'Открыть',adsInfo:'Реклама',adPriv:'Конфиденциальность рекламы',change:'Изменить',
  adFree:n=>`Без рекламы ещё ${n} ${RU(n,'день','дня','дней')}`,adOn:'Раз в день перед результатом',dataH:'Данные',reset:'Удалить все записи',resetC:'Нажмите ещё раз, чтобы удалить',
  tabToday:'Сегодня',tabMap:'Карта',tabHelp:'Настройки',
  dom:{mem:'Память',spd:'Скорость',rsn:'Логика'},unit:{mem:' цифр',spd:' б.',rsn:' б.'},wx:['Дождь','Облачно','Солнечно','Ясно'],ix:'индекс',
@@ -875,7 +876,7 @@ const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=()=>ymd(new Date());
 const rnd=n=>Math.floor(Math.random()*n);
 const CP=()=>window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()?Capacitor.Plugins:null;
-const buzz=ms=>{try{const H=CP()&&CP().Haptics;if(H)H.impact({style:ms>=30?'MEDIUM':'LIGHT'});else navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+const buzz=ms=>{if(!cfg.vibration)return;try{const H=CP()&&CP().Haptics;if(H)H.impact({style:ms>=30?'MEDIUM':'LIGHT'});else navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 
 function seed(){let s=7,r=()=>(s=s*16807%2147483647)/2147483647;const log=[];
   for(let i=13;i>=1;i--){const d=new Date();d.setDate(d.getDate()-i);const f=Math.sin(i/2)*.8;
@@ -886,7 +887,7 @@ function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
 let st=load();
 let cfg=(()=>{try{return JSON.parse(localStorage.getItem(KS))||{}}catch(e){return{}}})();
 if(!cfg.installed)cfg.installed=today();
-if(cfg.lang==null)cfg.lang='auto';if(cfg.theme==null)cfg.theme='auto';if(cfg.sound==null)cfg.sound=true;
+if(cfg.lang==null)cfg.lang='auto';if(cfg.theme==null)cfg.theme='auto';if(cfg.sound==null)cfg.sound=true;if(cfg.vibration==null)cfg.vibration=true;
 const saveCfg=()=>{try{localStorage.setItem(KS,JSON.stringify(cfg))}catch(e){}};saveCfg();
 /* device language -> one of LANGS; Chinese splits by script (Taiwan, Hong Kong, Macau and zh-Hant use Traditional) */
 const devLang=()=>{for(const raw of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'ja'])){const l=String(raw).toLowerCase();
@@ -996,6 +997,7 @@ function render(){
   const n=st.log.length,Li=n-1;
   $('date').textContent=L.date(new Date());
   $('snd').setAttribute('aria-pressed',cfg.sound);$('snd').textContent=cfg.sound?L.on:L.off;
+  $('vib').setAttribute('aria-pressed',cfg.vibration);$('vib').textContent=cfg.vibration?L.on:L.off;
   $('adinfo').textContent=adFreeLeft()?L.adFree(adFreeLeft()):L.adOn;
   if(!$('reset').dataset.c)$('reset').textContent=L.reset;
   $('samp').textContent=st.sample?L.sample:n<5?L.toBase(5-n):'';
@@ -1228,6 +1230,7 @@ mq.addEventListener?mq.addEventListener('change',applyTheme):mq.addListener(appl
 $('theme').onchange=e=>{cfg.theme=e.target.value;saveCfg();applyTheme()};
 $('lang').onchange=e=>{cfg.lang=e.target.value;saveCfg();applyLang()};
 $('snd').onclick=()=>{cfg.sound=!cfg.sound;saveCfg();render();SFX.blip()};
+$('vib').onclick=()=>{cfg.vibration=!cfg.vibration;saveCfg();render();if(cfg.vibration)buzz(10)};
 $('tutbtn').onclick=tutorial;
 $('adpriv').onclick=()=>window.NativeAds&&NativeAds.showPrivacyOptions&&NativeAds.showPrivacyOptions();
 // the native layer calls this once it knows whether the EU/UK consent form must stay reachable
