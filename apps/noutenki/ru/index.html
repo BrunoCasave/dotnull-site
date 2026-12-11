@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Погода мозга — прогноз для мозга за 90 секунд</title>
+<meta name="description" content="Три мини-задания за 90 секунд показывают, насколько ясная у вас голова сегодня по сравнению с обычным уровнем. Бесплатно, без регистрации.">
+<meta property="og:title" content="Погода мозга — прогноз для мозга за 90 секунд"><meta property="og:description" content="Три мини-задания за 90 секунд показывают, насколько ясная у вас голова сегодня по сравнению с обычным уровнем. Бесплатно, без регистрации."><meta property="og:image" content="https://dotnull.co.jp/apps/noutenki/img/icon-512.png"><meta property="og:type" content="website">
+<link rel="icon" href="../img/icon-180.png"><link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="alternate" hreflang="ja" href="https://dotnull.co.jp/apps/noutenki/"><link rel="alternate" hreflang="en" href="https://dotnull.co.jp/apps/noutenki/en/"><link rel="alternate" hreflang="ko" href="https://dotnull.co.jp/apps/noutenki/ko/"><link rel="alternate" hreflang="zh-Hans" href="https://dotnull.co.jp/apps/noutenki/zh-hans/"><link rel="alternate" hreflang="zh-Hant" href="https://dotnull.co.jp/apps/noutenki/zh-hant/"><link rel="alternate" hreflang="de" href="https://dotnull.co.jp/apps/noutenki/de/"><link rel="alternate" hreflang="es" href="https://dotnull.co.jp/apps/noutenki/es/"><link rel="alternate" hreflang="pt" href="https://dotnull.co.jp/apps/noutenki/pt/"><link rel="alternate" hreflang="ru" href="https://dotnull.co.jp/apps/noutenki/ru/"><link rel="alternate" hreflang="x-default" href="https://dotnull.co.jp/apps/noutenki/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1433;--panel:#121d45;--line:#26346b;--ink:#eef1ff;--mute:#a6b0da;--sun:#f7e463;--clear:#5cc8f5;--cloud:#bcc6d3;--rain:#5d6b88}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif}
+a{color:var(--sun)}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:9px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding:40px 0 64px}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.12;margin:0 0 18px;font-weight:700}
+.lead{color:var(--mute);font-size:18px;max-width:30em;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:14px;background:var(--sun);color:var(--bg);font-weight:700;text-decoration:none}
+.soon{color:var(--mute);font-size:14px;border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+.phone{justify-self:center;width:min(320px,80vw);border-radius:36px;border:8px solid #1d2a5c;overflow:hidden;box-shadow:0 30px 80px #0008;background:#000}
+.phone img{display:block;width:100%;height:auto}
+.band{background:linear-gradient(90deg,var(--rain),var(--cloud),var(--sun),var(--clear));height:10px}
+section{padding:64px 0}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 28px}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.feats article{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.feats h3{margin:0 0 6px;font-size:20px}.feats p{margin:0;color:var(--mute)}
+.shots{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.shots figure{margin:0;flex:0 0 min(260px,70vw);scroll-snap-align:start;text-align:center}
+.shots img{width:100%;height:auto;border-radius:22px;border:6px solid #1d2a5c}
+.shots figcaption{color:var(--mute);font-size:14px;margin-top:6px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details p{margin:0 0 14px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mute);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:16px}.feats{grid-template-columns:1fr}section{padding:44px 0}}
+body{font-family:"Red Hat Display",system-ui,"Segoe UI",Roboto,sans-serif}
+.langs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.langs a[aria-current]{color:var(--ink);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="w">
+<header><a class="brand" href="./"><img src="../img/icon-180.png" alt="">Погода мозга</a><a href="../en/">English</a></header>
+<div class="hero">
+ <div><h1>Прогноз для мозга<br>за 90 секунд.</h1><p class="lead">Три мини-задания на память, скорость и логику показывают, как работает ваша голова сегодня по сравнению с обычным уровнем, — в виде погоды от ясной до дождливой.</p>
+ <div class="btns"><a class="btn" href="../app/">Попробовать в браузере</a><span class="soon">Скоро в App Store и Google Play</span></div></div>
+ <div class="phone"><img src="../img/ru-home.jpg" alt="Прогноз на сегодня" width="390" height="844"></div>
+</div>
+</div>
+<div class="band"></div>
+<section><div class="w"><div class="feats"><article><h3>Три мини-задания, около 90 секунд</h3><p>Запоминание цифр (рабочая память), сравнение фигур (скорость обработки) и ряды чисел, букв и фигур (подвижный интеллект): три области из тестов интеллекта в формате на каждое утро.</p></article><article><h3>Сравнение с самим собой</h3><p>Никаких рейтингов с другими. Ваш средний уровень — 100, он показан как ясно, солнечно, облачно или дождь. После 5 замеров появится личная база.</p></article><article><h3>Советы на день</h3><p>Ежедневные советы вроде «Хороший день для размышлений» или «Большие решения — завтра» по вашему результату.</p></article><article><h3>Карта погоды мозга за 14 дней</h3><p>Колебания каждой области и влияние сна и привычек видны с первого взгляда.</p></article></div></div></section>
+<section style="padding-top:0"><div class="w"><div class="shots"><figure><img src="../img/ru-home.jpg" alt="Прогноз на сегодня" width="390" height="844" loading="lazy"><figcaption>Прогноз на сегодня</figcaption></figure><figure><img src="../img/ru-tips.jpg" alt="Советы на сегодня" width="390" height="844" loading="lazy"><figcaption>Советы на сегодня</figcaption></figure><figure><img src="../img/ru-map.jpg" alt="Карта за 14 дней" width="390" height="844" loading="lazy"><figcaption>Карта за 14 дней</figcaption></figure></div></div></section>
+<section style="padding-top:0"><div class="w" style="max-width:760px"><h2>Частые вопросы</h2><details><summary>Это измерение IQ?</summary><p>Нет. Индекс сравнивает вас с вашими прошлыми результатами. Это не официальный IQ и не медицинский диагноз.</p></details><details><summary>Где хранятся мои данные?</summary><p>Только на вашем устройстве. Регистрация не нужна, и нам ничего не отправляется.</p></details><details><summary>Это бесплатно?</summary><p>Да. Первые 3 дня без рекламы, дальше не больше одной рекламы в день перед результатом.</p></details><details><summary>Когда лучше проходить замер?</summary><p>Лучше всего каждое утро в одно и то же время. Чем стабильнее условия, тем полезнее прогноз.</p></details></div></section>
+<footer><div class="w"><nav class="langs"><a href=".././" lang="ja">日本語</a> <a href="../en/" lang="en">English</a> <a href="../ko/" lang="ko">한국어</a> <a href="../zh-hans/" lang="zh-Hans">简体中文</a> <a href="../zh-hant/" lang="zh-Hant">繁體中文</a> <a href="../de/" lang="de">Deutsch</a> <a href="../es/" lang="es">Español</a> <a href="../pt/" lang="pt">Português</a> <a href="../ru/" aria-current="page" lang="ru">Русский</a></nav><span>&copy; 2026 DOTNULL Co., Ltd.</span><nav><a href="../privacy/en/">Политика конфиденциальности</a><span>Связь: <a href="mailto:noutenki@dotnull.co.jp">noutenki@dotnull.co.jp</a></span></nav></div>
+</body>
+</html>

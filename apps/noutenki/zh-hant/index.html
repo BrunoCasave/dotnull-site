@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>腦天氣 - 每天早上90秒的大腦天氣預報</title>
+<meta name="description" content="三個90秒小任務，把今天的頭腦狀態與平時的自己比較，以天氣顯示。免費，無需註冊。">
+<meta property="og:title" content="腦天氣 - 每天早上90秒的大腦天氣預報"><meta property="og:description" content="三個90秒小任務，把今天的頭腦狀態與平時的自己比較，以天氣顯示。免費，無需註冊。"><meta property="og:image" content="https://dotnull.co.jp/apps/noutenki/img/icon-512.png"><meta property="og:type" content="website">
+<link rel="icon" href="../img/icon-180.png"><link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="alternate" hreflang="ja" href="https://dotnull.co.jp/apps/noutenki/"><link rel="alternate" hreflang="en" href="https://dotnull.co.jp/apps/noutenki/en/"><link rel="alternate" hreflang="ko" href="https://dotnull.co.jp/apps/noutenki/ko/"><link rel="alternate" hreflang="zh-Hans" href="https://dotnull.co.jp/apps/noutenki/zh-hans/"><link rel="alternate" hreflang="zh-Hant" href="https://dotnull.co.jp/apps/noutenki/zh-hant/"><link rel="alternate" hreflang="de" href="https://dotnull.co.jp/apps/noutenki/de/"><link rel="alternate" hreflang="es" href="https://dotnull.co.jp/apps/noutenki/es/"><link rel="alternate" hreflang="pt" href="https://dotnull.co.jp/apps/noutenki/pt/"><link rel="alternate" hreflang="ru" href="https://dotnull.co.jp/apps/noutenki/ru/"><link rel="alternate" hreflang="x-default" href="https://dotnull.co.jp/apps/noutenki/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1433;--panel:#121d45;--line:#26346b;--ink:#eef1ff;--mute:#a6b0da;--sun:#f7e463;--clear:#5cc8f5;--cloud:#bcc6d3;--rain:#5d6b88}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif}
+a{color:var(--sun)}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:9px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding:40px 0 64px}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.12;margin:0 0 18px;font-weight:700}
+.lead{color:var(--mute);font-size:18px;max-width:30em;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:14px;background:var(--sun);color:var(--bg);font-weight:700;text-decoration:none}
+.soon{color:var(--mute);font-size:14px;border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+.phone{justify-self:center;width:min(320px,80vw);border-radius:36px;border:8px solid #1d2a5c;overflow:hidden;box-shadow:0 30px 80px #0008;background:#000}
+.phone img{display:block;width:100%;height:auto}
+.band{background:linear-gradient(90deg,var(--rain),var(--cloud),var(--sun),var(--clear));height:10px}
+section{padding:64px 0}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 28px}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.feats article{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.feats h3{margin:0 0 6px;font-size:20px}.feats p{margin:0;color:var(--mute)}
+.shots{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.shots figure{margin:0;flex:0 0 min(260px,70vw);scroll-snap-align:start;text-align:center}
+.shots img{width:100%;height:auto;border-radius:22px;border:6px solid #1d2a5c}
+.shots figcaption{color:var(--mute);font-size:14px;margin-top:6px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details p{margin:0 0 14px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mute);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:16px}.feats{grid-template-columns:1fr}section{padding:44px 0}}
+body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+.langs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.langs a[aria-current]{color:var(--ink);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="w">
+<header><a class="brand" href="./"><img src="../img/icon-180.png" alt="">腦天氣</a><a href="../en/">English</a></header>
+<div class="hero">
+ <div><h1>每天早上90秒，<br>大腦天氣預報。</h1><p class="lead">用記憶、速度、推理三個小任務，把今天的頭腦狀態與平時的自己比較，以從晴朗到下雨的天氣來顯示。</p>
+ <div class="btns"><a class="btn" href="../app/">在瀏覽器中試用</a><span class="soon">即將登陸 App Store 和 Google Play</span></div></div>
+ <div class="phone"><img src="../img/zh-hant-home.jpg" alt="今日預報" width="390" height="844"></div>
+</div>
+</div>
+<div class="band"></div>
+<section><div class="w"><div class="feats"><article><h3>三個小任務，約90秒</h3><p>數字記憶（工作記憶）、圖形比對（處理速度）、數字・字母・圖形排列（流體推理）。把智力測驗中使用的三個領域，濃縮成每天早上都能堅持的長度。</p></article><article><h3>與平時的自己比較</h3><p>不與他人排名。以你的平均為100，用晴朗、晴、多雲、雨來顯示。測量5次後會建立你的專屬基準。</p></article><article><h3>今天怎麼過</h3><p>每天根據結果給出"今天適合動腦工作""重大決定留到明天"等建議。</p></article><article><h3>14天大腦天氣圖</h3><p>各領域狀態的起伏，以及睡眠和生活習慣的影響，一目瞭然。</p></article></div></div></section>
+<section style="padding-top:0"><div class="w"><div class="shots"><figure><img src="../img/zh-hant-home.jpg" alt="今日預報" width="390" height="844" loading="lazy"><figcaption>今日預報</figcaption></figure><figure><img src="../img/zh-hant-tips.jpg" alt="今天怎麼過" width="390" height="844" loading="lazy"><figcaption>今天怎麼過</figcaption></figure><figure><img src="../img/zh-hant-map.jpg" alt="14天天氣圖" width="390" height="844" loading="lazy"><figcaption>14天天氣圖</figcaption></figure></div></div></section>
+<section style="padding-top:0"><div class="w" style="max-width:760px"><h2>常見問題</h2><details><summary>它能測量IQ嗎？</summary><p>不能。腦指數是與你自己過去記錄的比較，不是正式的IQ，也不是醫療診斷。</p></details><details><summary>記錄儲存在哪裡？</summary><p>只儲存在你的裝置中。無需註冊賬號，也不會傳送給我們。</p></details><details><summary>免費嗎？</summary><p>是的。前3天無廣告，之後每天最多在結果前顯示一次廣告。</p></details><details><summary>什麼時候測量最好？</summary><p>每天早上同一時間最好。條件越一致，預報越有參考價值。</p></details></div></section>
+<footer><div class="w"><nav class="langs"><a href=".././" lang="ja">日本語</a> <a href="../en/" lang="en">English</a> <a href="../ko/" lang="ko">한국어</a> <a href="../zh-hans/" lang="zh-Hans">简体中文</a> <a href="../zh-hant/" aria-current="page" lang="zh-Hant">繁體中文</a> <a href="../de/" lang="de">Deutsch</a> <a href="../es/" lang="es">Español</a> <a href="../pt/" lang="pt">Português</a> <a href="../ru/" lang="ru">Русский</a></nav><span>&copy; 2026 DOTNULL Co., Ltd.</span><nav><a href="../privacy/en/">隱私政策</a><span>聯絡我們：<a href="mailto:noutenki@dotnull.co.jp">noutenki@dotnull.co.jp</a></span></nav></div>
+</body>
+</html>
