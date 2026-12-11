@@ -10,12 +10,12 @@
 <style>
 /* VOICE everyday: a 90-second morning ritual on the phone
    IDEA a TV weather report, but the forecast region is your own brain
-   COLOUR navy ground; scale rain #3b4fd8, cloud #4fc1c6, sun #f7e463, clear #e8452c
+   COLOUR navy ground; scale rain #5d6b88 (slate), cloud #bcc6d3 (grey), sun #f7e463 (yellow), clear #5cc8f5 (sky blue)
    TYPE the phone's own Japanese system font (Hiragino Sans on iPhone, Noto Sans CJK on Android), numerals in the same face
    LAYOUT one phone column (max 480px), scroll area + fixed bottom tab bar; tests, tutorial and ads take the full screen */
-:root{--jp:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;color-scheme:light;--bg:#eef5fc;--panel:#ffffff;--line:#d3e0ee;--ink:#13233f;--mute:#5a6a86;--nav:#ffffff;--shell:#d9e6f3;--top:#2a8be6;--topInk:#ffffff;--topMute:#e3f0ff;--heroBg:linear-gradient(180deg,#2a8be6 0,#4b9fec 78%,var(--bg) 100%);--heroInk:#ffffff;--heroMute:#eaf4ff;--pri:#1f78dc;--priInk:#ffffff;--accent:#1f78dc;--okf:#c8f0da;--ngf:#f9d0d6;--stripeA:#f6f9fd;--stripeB:#e9f0f8;--trendNow:#1f78dc;}
+:root{--jp:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;color-scheme:light;--bg:#eef5fc;--panel:#ffffff;--line:#d3e0ee;--ink:#13233f;--mute:#5a6a86;--nav:#ffffff;--shell:#d9e6f3;--top:#2a8be6;--topInk:#ffffff;--topMute:#e3f0ff;--heroBg:linear-gradient(180deg,#2a8be6 0,#4b9fec calc(100% - 18px),var(--bg) 100%);--heroInk:#ffffff;--heroMute:#eaf4ff;--pri:#1f78dc;--priInk:#ffffff;--accent:#1f78dc;--okf:#c8f0da;--ngf:#f9d0d6;--stripeA:#f6f9fd;--stripeB:#e9f0f8;--trendNow:#1f78dc;}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0b1433;--panel:#121d45;--line:#26346b;--ink:#eef1ff;--mute:#a6b0da;--nav:#0d1840;--shell:#060b20;--top:transparent;--topInk:#eef1ff;--topMute:#a6b0da;--heroBg:none;--heroInk:#eef1ff;--heroMute:#a6b0da;--pri:#f7e463;--priInk:#0b1433;--accent:#f7e463;--okf:#1d6b4d;--ngf:#7a1d2a;--stripeA:#101a42;--stripeB:#0e173c;--trendNow:#f7e463}
-:root{--rain:#3b4fd8;--cloud:#4fc1c6;--sun:#f7e463;--clear:#e8452c;--sa-b:env(safe-area-inset-bottom,0px);--sa-t:env(safe-area-inset-top,0px)}
+:root{--rain:#5d6b88;--cloud:#bcc6d3;--sun:#f7e463;--clear:#5cc8f5;--sa-b:env(safe-area-inset-bottom,0px);--sa-t:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{background:var(--shell);color:var(--ink);font:16px/1.6 var(--jp);overflow:hidden;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
@@ -65,13 +65,14 @@ h2{font-size:19px;margin:24px 0 10px;line-height:1.3}
 .legend i{flex:1}
 .lgt{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
 .trend{display:flex;gap:4px;align-items:flex-end;height:110px;border-bottom:1px solid var(--line);position:relative}
-.trend i{flex:1;max-width:28px;background:var(--cloud);border-radius:3px 3px 0 0;min-height:3px}
+.trend i{flex:1;max-width:28px;background:var(--clear);border-radius:3px 3px 0 0;min-height:3px}
 .trend .base{position:absolute;left:0;right:0;border-top:1px dashed var(--mute);opacity:.6}
 .rows{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .rows>div[hidden]{display:none}
 .rows>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line);font-size:15px}
 .rows>div:first-child{border-top:0}
 .rows span:last-child{white-space:nowrap}
+#testrows span:first-child{flex:none;white-space:nowrap}#testrows span:last-child{white-space:normal;text-align:right}
 .rows select{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:40px}
 .rows a{color:var(--accent)}
 .tog{min-height:40px;padding:4px 14px;font-size:14px}
@@ -137,7 +138,7 @@ input{font:inherit;font-size:32px;text-align:center;letter-spacing:.2em;width:10
 @media (prefers-reduced-motion:reduce){.ok,.ng,.rise,.pop,.live *,.confetti{animation:none!important}.confetti{display:none}}
 /* small phones: iPhone SE (375x667), 320px-wide Android */
 @media (max-height:700px){
-  .hero b{font-size:clamp(56px,20vw,80px)}.hero{padding:0 0 10px}
+  .hero b{font-size:clamp(56px,20vw,80px)}.hero{padding:0 0 22px}
   .cell{padding:8px 12px;grid-template-columns:48px minmax(0,1fr) auto}.cell svg{width:48px;height:48px}.cell .wx{font-size:20px}.cell .ix{font-size:24px}
   .pad button{min-height:48px;font-size:22px}.pad{gap:6px}
   input{font-size:26px;padding:6px}
@@ -152,6 +153,23 @@ input{font:inherit;font-size:32px;text-align:center;letter-spacing:.2em;width:10
   .two button{font-size:18px}
 }
 @media (min-width:520px){.app{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+html:lang(ko){--jp:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif}
+html:lang(zh-Hans){--jp:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif}
+html:lang(zh-Hant){--jp:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif}
+html:lang(en),html:lang(de),html:lang(es),html:lang(pt),html:lang(ru){--jp:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",system-ui,sans-serif}
+html:lang(ko) body{word-break:keep-all;overflow-wrap:anywhere}
+html:lang(de) body,html:lang(ru) body{-webkit-hyphens:auto;hyphens:auto}
+button,h1,h2,h3{-webkit-hyphens:manual;hyphens:manual}
+html:lang(ja) body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+body{text-wrap:pretty}
+.nb{display:inline-block;font-style:normal}
+.xi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;text-align:left}
+.xi h3{margin:0 0 6px;font-size:14px;color:var(--mute)}.xi p{margin:6px 0 4px}
+.xs{font-size:22px;font-weight:700;line-height:1.3}.xs.gseq{justify-content:flex-start}.xs .gq{width:34px;height:34px}
+.xs .ans{color:var(--accent);text-decoration:underline;text-underline-offset:4px}.xs.gseq .ans{border-radius:8px;outline:2px solid var(--accent);outline-offset:2px;display:inline-flex}
+.xd{font-size:13px;color:var(--mute)}.xa{font-size:14px;color:var(--mute)}.xa .gq{width:22px;height:22px;vertical-align:-5px}
+details.xp{margin-top:14px;text-align:left}details.xp summary{color:var(--accent);font-weight:700;cursor:pointer;padding:10px 2px;min-height:44px;text-align:center;list-style-position:inside}
+h1,h2,h3,.lbody>p,.tut p,button{text-wrap:balance}
 </style>
 </head>
 <body>
@@ -165,7 +183,7 @@ input{font:inherit;font-size:32px;text-align:center;letter-spacing:.2em;width:10
     <section class="view on" id="v-today">
       <div class="hero"><b class="num" id="ci">—</b><span data-t="ciLabel"></span><span class="sum" id="sum"></span></div>
       <div class="cells" id="cells"></div>
-      <div class="cta"><button class="pri" id="start"></button><div class="donebox" id="donebox" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--cloud)"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#0b1433" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b data-t="doneToday"></b><span data-t="doneNext"></span></div></div><details class="redo" id="redobox" hidden><summary data-t="redo"></summary><p class="note" data-t="redoNote"></p><button id="redo" style="width:100%" data-t="redoBtn"></button></details></div>
+      <div class="cta"><button class="pri" id="start"></button><div class="donebox" id="donebox" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--clear)"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#0b1433" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b data-t="doneToday"></b><span data-t="doneNext"></span></div></div><details class="redo" id="redobox" hidden><summary data-t="redo"></summary><p class="note" data-t="redoNote"></p><button id="redo" style="width:100%" data-t="redoBtn"></button></details></div>
       <p class="note" id="samp"></p>
       <div class="strk"><div><b class="num" id="s1">0</b><span data-t="streak"></span></div><div><b class="num" id="s2">0</b><span data-t="count"></span></div><div><b class="num" id="s3">—</b><span data-t="best"></span></div></div>
       <h2 data-t="advH"></h2>
@@ -191,11 +209,15 @@ input{font:inherit;font-size:32px;text-align:center;letter-spacing:.2em;width:10
       <p data-t="about3"></p>
       <h2 data-t="testsH"></h2>
       <div class="rows" id="testrows"></div>
+      <h2 data-t="exH"></h2>
+      <p class="note" data-t="exNote"></p>
+      <div id="examples"></div>
       <h2 data-t="setH"></h2>
       <div class="rows">
-        <div><span data-t="lang"></span><select id="lang" aria-label="Language"><option value="auto"></option><option value="ja">日本語</option><option value="en">English</option></select></div>
+        <div><span data-t="lang"></span><select id="lang" aria-label="Language"><option value="auto"></option></select></div>
         <div><span data-t="theme"></span><select id="theme" aria-label="Theme"><option value="auto"></option><option value="light"></option><option value="dark"></option></select></div>
         <div><span data-t="sound"></span><button class="tog" id="snd" aria-pressed="true"></button></div>
+        <div><span data-t="vibration"></span><button class="tog" id="vib" aria-pressed="true"></button></div>
         <div><span data-t="tutAgain"></span><button class="tog" id="tutbtn" data-t="show"></button></div>
         <div><span data-t="privacy"></span><a id="pp" href="https://dotnull.co.jp/apps/noutenki/privacy/" target="_blank" rel="noopener" data-t="open"></a></div>
         <div><span data-t="adsInfo"></span><span id="adinfo" class="note" style="margin:0"></span></div>
@@ -223,9 +245,36 @@ input{font:inherit;font-size:32px;text-align:center;letter-spacing:.2em;width:10
 <g id="appicon"><rect width="1024" height="1024" fill="url(#ibg)"/><g transform="translate(378 360)"><g fill="#f7e463"><rect x="-14" y="-250" width="28" height="70" rx="14"/><rect x="-14" y="-250" width="28" height="70" rx="14" transform="rotate(45)"/><rect x="-14" y="-250" width="28" height="70" rx="14" transform="rotate(90)"/><rect x="-14" y="-250" width="28" height="70" rx="14" transform="rotate(135)"/><rect x="-14" y="-250" width="28" height="70" rx="14" transform="rotate(-45)"/><rect x="-14" y="-250" width="28" height="70" rx="14" transform="rotate(-90)"/></g><circle r="150" fill="#f7e463"/></g><g fill="#fff"><circle cx="420" cy="600" r="150"/><circle cx="590" cy="500" r="180"/><circle cx="740" cy="620" r="140"/><rect x="270" y="600" width="610" height="170" rx="85"/></g><g fill="none" stroke="#c8d0f5" stroke-width="26" stroke-linecap="round"><path d="M590 340 C 560 420, 620 470, 590 560 S 600 700, 590 770"/><path d="M440 520 C 500 540, 500 610, 450 640"/><path d="M370 690 C 420 680, 470 700, 500 730"/><path d="M730 520 C 680 560, 700 610, 750 630"/><path d="M800 700 C 760 690, 710 700, 690 740"/></g></g>
 </defs></svg>
 
+<script>/* BudouX (c) Google LLC, Apache License 2.0, https://github.com/google/budoux : Japanese phrase segmentation */
+(()=>{var b={element_actions:{block:["ADDRESS","ARTICLE","ASIDE","BLOCKQUOTE","BODY","CAPTION","CENTER","COL","DD","DETAILS","DIALOG","DIR","DIV","DL","DT","FIELDSET","FIGCAPTION","FIGURE","FOOTER","FORM","H1","H2","H3","H4","H5","H6","HEADER","HGROUP","HTML","LEGEND","LI","MAIN","MARQUEE","MENU","NAV","OL","P","SECTION","SUMMARY","TABLE","TD","TH","TR","UL"],block_skip:["LISTING","PLAINTEXT","PRE","XMP"],skip:["AREA","BASE","BASEFONT","BUTTON","CANVAS","DATALIST","HEAD","IFRAME","INPUT","LINK","LISTING","MATH","META","NOEMBED","NOFRAMES","NOSCRIPT","OPTGROUP","OPTION","PARAM","PLAINTEXT","PRE","RP","RT","SCRIPT","SELECT","STYLE","SVG","TEMPLATE","TEXTAREA","TITLE","XMP"],nobreak:["ABBR","CODE","KBD","NOBR","SAMP","TIME","VAR"],break:["BR","HR"],break_opportunity:["WBR"]},void_elements:["AREA","BASE","BR","COL","EMBED","HR","IMG","INPUT","LINK","META","SOURCE","TRACK","WBR"],invisible_format_chars:["\u200B"],space_chars:["	",`
+`,"\v","\f","\r"," ","\x85","\xA0","\u1680","\u2000","\u2001","\u2002","\u2003","\u2004","\u2005","\u2006","\u2007","\u2008","\u2009","\u200A","\u2028","\u2029","\u202F","\u205F","\u3000","\uFEFF"]};var G=new Set(b.invisible_format_chars),F=/^\p{M}$/u,C="\u200D",k=new Set([8204,3635,3763,65438,65439]),x=T=>T>=127462&&T<=127487,K=(T,n,e)=>{var l,s;if(n[e-1]+T[e-1].length!==n[e])return!1;let d=T[e];if(d===C||T[e-1]===C)return!0;let u=(l=d.codePointAt(0))!==null&&l!==void 0?l:0;if(x(u)){let r=e-1;for(;r>=0&&x((s=T[r].codePointAt(0))!==null&&s!==void 0?s:0)&&n[r]+T[r].length===n[r+1];)r--;return(e-r)%2===0}return u<768?d===`
+`&&T[e-1]==="\r":u>=19968&&u<=40959?!1:u>=127995&&u<=127999||u>=917536&&u<=917631||k.has(u)?!0:F.test(d)},E=class{constructor(n){this.model=new Map(Object.entries(n).map(([e,l])=>[e,new Map(Object.entries(l))])),this.totalScore=[...this.model.values()].flatMap(e=>[...e.values()]).reduce((e,l)=>e+l,0)}parse(n){if(n==="")return[];let e=this.parseBoundaries(n),l=[],s=0;for(let d of e)l.push(n.slice(s,d)),s=d;return l.push(n.slice(s)),l}parseBoundaries(n){var e,l,s,d,u,r,c,f,v,A,R,I,h;let a=[];if(n==="")return a;let g=this.model.get("UW1"),O=this.model.get("UW2"),m=this.model.get("UW3"),S=this.model.get("UW4"),M=this.model.get("UW5"),N=this.model.get("UW6"),W=this.model.get("BW1"),_=this.model.get("BW2"),B=this.model.get("BW3"),p=this.model.get("TW1"),L=this.model.get("TW2"),U=this.model.get("TW3"),D=this.model.get("TW4"),o=[],P=[],w=0;for(let t of n){if(G.has(t)){w+=t.length;continue}o.push(t),P.push(w),w+=t.length}for(let t=1;t<o.length;t++){let i=-this.totalScore;t>2&&(i+=2*((e=g?.get(o[t-3]))!==null&&e!==void 0?e:0),i+=2*((l=p?.get(o[t-3]+o[t-2]+o[t-1]))!==null&&l!==void 0?l:0)),t>1&&(i+=2*((s=O?.get(o[t-2]))!==null&&s!==void 0?s:0),i+=2*((d=W?.get(o[t-2]+o[t-1]))!==null&&d!==void 0?d:0),i+=2*((u=L?.get(o[t-2]+o[t-1]+o[t]))!==null&&u!==void 0?u:0)),i+=2*((r=m?.get(o[t-1]))!==null&&r!==void 0?r:0),i+=2*((c=S?.get(o[t]))!==null&&c!==void 0?c:0),i+=2*((f=_?.get(o[t-1]+o[t]))!==null&&f!==void 0?f:0),t+1<o.length&&(i+=2*((v=M?.get(o[t+1]))!==null&&v!==void 0?v:0),i+=2*((A=B?.get(o[t]+o[t+1]))!==null&&A!==void 0?A:0),i+=2*((R=U?.get(o[t-1]+o[t]+o[t+1]))!==null&&R!==void 0?R:0)),t+2<o.length&&(i+=2*((I=N?.get(o[t+2]))!==null&&I!==void 0?I:0),i+=2*((h=D?.get(o[t]+o[t+1]+o[t+2]))!==null&&h!==void 0?h:0)),i>0&&!K(o,P,t)&&a.push(P[t])}return a}};var H={UW3:{"\u3002":2927,\u306E:1892,"\u3001":2284,\u3092:2561,\u306B:1845,\u304C:1948,\u306F:1984,\u3068:1587,\u3057:271,\u308B:1470,\u3082:1601,\u306A:1344,\u3067:1587,\u305F:1186,\u3044:987,\u304F:1291,\u3066:1232,\u3046:1103,\u3078:1295,\u3089:785,\u3084:1175,"\uFF1F":1825,"?":1907,\u3063:-328,\u3053:34,\u3050:1295,\u30FC:-115,\u3093:562,"\uFF0C":1899,\u3070:1101,"\uFF3D":1183,\u308A:562,\u304B:1027,"]":1526,"\uFF01":1800,\u304A:-586,\u305E:1144,\u307E:10,\u30C3:-550,"\uFF0E":1156,\u3064:651,\u7A7A:725,\u30B9:-380,\u3069:802,"\u2026":1480,\u30A4:-309,\u30F3:-195,"\u30FB":500,\u3060:610,\u65B9:471,"\u300C":-625,"\uFF09":1443,\u90E8:320,\u30D7:-346,\u3054:-383,\u3042:571,\u30D5:-463,"\u266A":1333,"\u300D":831,\u30E9:-86,"\u2606":1296,\u305A:901,\u96FB:-404,\u4EAC:-315,\u5927:-272,\u308D:670,\u30A2:-308,\u624B:-74,\u65E5:337,\u306C:884,"\uFF10":-345,\u3059:643,\u3005:969,\u4EE5:-306,\u7B11:1487,\u9593:425,"\uFF11":-440,\u89B3:-178,\u5EA6:591,"\u300E":-337,\u65B0:-237,"[":-315,\u7684:295,\u30AB:-103,\u30ED:-227,\u304D:224,\u5206:475,\u308C:234,\u3080:812,\u3058:416,\u54C1:43,\u3041:695,\u30B8:-61,\u305B:290,\u4ECA:372,\u3083:607,\u90FD:-78,\u5F8C:595,\u4E2D:373,\u3076:734,\u3048:465,"\u3011":474,\u30B7:-202,\u30C9:-178,\u5909:324,"\u301C":332,\u756A:217,\u7136:621,\u4E0D:-192,"\u2605":1042,\u5B50:-142,\u3088:187,\u3061:259,"\uFF3B":-239,\u30BF:-21,\u8AAC:81,\u767A:-151,\u6700:-149,\u6642:91,\u7D20:-150,\u5E74:180,\u6BB5:248,\u610F:-97,\u3073:18,\u4EE3:-109,\u5B66:-75,"\u3000":208,\u5473:281,\u6599:-83,\u30CB:-63,\u5149:-40,\u884C:-130,\u7528:-107,\uFF4F:-96,\u4F53:357,\u30C8:-7,\u591C:538,\u4F5C:-86,\u7686:419,\u4EBA:76,\u65A4:436,\u6708:111,\u9078:-77,"\uFF12":-60,"\u201D":364,\u805E:-63,"\uFF1A":131,\u524D:152,\u5916:74,\u6614:700,\u8D85:449,\u30EC:-25,\u9031:92,"\uFF15":-34,\u81EA:-23,\u6C34:60,"\uFF13":-31,\u8272:219,"\u300F":227,\u51FA:-24,\u80FD:-13,\u30D3:-19,\u307F:10,\u30C6:-13,\u958B:-14,\u30E2:-19,\u30D0:-11,\u6A5F:-8,\u306D:89,\u7A0B:52,\u984C:19},UW4:{"\u3002":-2922,\u306E:-1829,\u306B:-1800,\u304C:-1558,\u306F:-1613,"\u3001":-2880,\u308B:-2279,\u3067:-1294,\u3068:-1398,\u3066:-1523,\u3092:-1805,\u3063:-2001,\u304B:-1270,\u308A:-1900,\u3046:-1060,\u307E:-821,\u3057:-919,\u305F:-813,\u3044:-677,\u304A:416,\u306A:-905,\u3089:-2069,\u3060:-1191,\u3061:-984,\u3059:-719,\u308C:-1661,\u3093:-1845,\u304D:-881,\u305D:223,\u30FC:-1266,\u3084:-634,"\u300D":-2633,\u3042:80,\u3051:-1608,\u3082:-1204,\u305E:-1148,\u304F:-1282,\u3054:115,\u3055:-874,\u898B:362,"\uFF1F":-2258,\u3081:-1017,\u307F:-637,\u3088:-628,\u4EBA:194,"\u300C":1150,\u79C1:801,\u30C3:-648,\u3050:-767,\u30F3:-592,"[":1562,\u4E00:274,\u601D:305,\u308F:-782,"?":-1832,\u5408:-827,\u3058:-1103,"\uFF01":-2093,"\uFF0C":-1996,\u8A00:113,\u4F55:401,\u305B:-826,"\u300E":381,\u5834:131,\u884C:159,\u3048:-921,\u4ECA:499,"\u300F":-2280,\u6642:151,\u98DF:116,\u5E83:186,\u4EAC:116,"\u30FB":-730,\u308D:-1233,\u65E5:91,"\uFF0E":-1415,\u7A7A:437,\u3078:-656,\u3070:-1177,\u3064:-610,"\u2026":-1457,\u3079:-1266,"]":-968,"\uFF11":526,\u52B9:165,\u5927:150,\u30B5:81,\u30EB:-258,\u30EA:-278,\u30A8:110,\u3073:-776,\u7279:505,\u4F7F:548,\u5F53:94,\u306D:-1134,"\uFF08":1297,\u7159:1201,\u7DBA:1248,\u3086:-455,\u65B9:-170,\u305A:-945,\u6C17:102,\u3069:-493,\u3076:-833,\u643A:129,\u81EA:280,"\uFF12":320,"\uFF3B":923,\u3041:-815,\u3083:-1080,\u6700:278,"\uFF3D":-415,\u6765:55,\u5E2F:-257,\u3087:-821,\u30D5:-181,\u9593:-296,\u7B11:-1461,\u30B9:-53,"\uFF09":-1557,\u6709:269,\u65B0:130,\u3053:-225,\u30BF:-78,\u826F:26,\u304E:-912,\u7528:-291,\u305C:-824,\u3080:-488,"\u2606":-806,\u5236:351,\u7D9A:-263,\u30AB:102,"\u266A":-1027,\u80FD:-219,\u3056:-431,\u30E1:37,\u8868:152,"\uFF13":243,\u591A:356,\u624B:66,"\u301C":-835,\u30A4:-59,\u30E5:-196,\u516C:161,\u64CD:53,\u307B:-135,\u7121:211,\u66F8:273,\u7684:-273,"\uFF10":-120,\u30C7:120,\u6B21:54,\u3052:-452,\u53D6:-302,\u4E0D:302,\u30ED:-78,"(":401,\u53CB:77,\u50D5:301,\u3065:-538,"\u3010":369,"\u3000":-696,\u5C0F:245,\u5207:-192,\u56DE:-380,\u63DB:-240,\u4E8C:437,\u8FBC:-347,\u30D0:93,\u306C:-171,\u697D:174,\u672C:-25,\uFF4F:-170,\u6C34:124,\u307C:-350,\u8857:232,\u5C11:103,"\u201D":-928,\u54C1:-114,\u6A5F:-40,\u30AF:-35,\u30C8:-61,\u52D5:-15,\u5165:55,\u4EE3:-128,\u30EC:-40,\u30B3:41,\u6D77:165,"\u2605":-456,\u590F:213,\uFF33:-50,\u6771:408,\u5E74:-104,\u30CB:-67,\u5238:-249,\u7F8E:119,\u901A:-78,\u8A71:105,\u524D:-43,\u796D:328,\u53C2:226,\u8FD4:-112,\u805E:85,\u771F:-116,\u30D3:-60,\u3075:-117,\u56DB:193,\u4F4F:70,\u5168:49,\u5B9F:46,"\uFF3E":-199,\u3071:-126,\u3043:-128,\u5F7C:43,\u30B0:-22,\u9AD8:32,\u59FF:23,\u8AB0:136,\u30C9:-33,\u7ACB:-84,\u60C5:-16,\u5E97:24,\u81ED:348,\u5F0F:-76,\u614B:-24,\u5B89:54,\u3072:50,\u4F8B:76,\u4F5C:-21,\u808C:5,\u5FC3:8,\u65C5:11,\u79FB:-17,\u8DB3:19,\u9053:5,\u7269:-13,\u7518:11,\u4E09:5,\u5EA6:-5,\u9031:-2},UW5:{"\u3002":-674,"\u3001":-346,\u306A:-317,\u306F:-338,\u306B:-273,\u3046:172,\u3063:529,\u305D:-622,\u3068:-277,\u3067:-291,\u304D:368,\u3092:-234,\u308B:172,\u307E:-20,\u3059:-277,\u3048:248,\u3044:160,\u306E:-249,\u3079:878,\u30E9:186,\u3058:320,\u3053:50,\u52D5:712,\u308C:204,\u3082:-129,\u305F:4,"\u30FB":-282,\u3057:-123,\u304F:140,\u3081:184,\u3055:-135,"\u300D":-340,\u4F9B:204,\u30EB:-252,\u3042:-213,\u304B:69,\u5E2F:89,\u529B:138,\u3064:443,\u80FD:6,\u30C8:-131,\u30F3:-77,\u3078:-322,\u4E0A:-301,\u5668:-87,\u65E5:204,\u601D:-109,\u304C:-177,\u307C:484,\u3076:48,\u3056:179,\u308A:94,\u3093:407,\u3060:-93,\u3088:-152,\u3051:-58,"\uFF3D":-114,\u308F:266,\u305A:293,\u3061:227,\u56DE:299,\u5E74:381,"[":-131,"\uFF01":-144,"\uFF0E":-205,\u30B9:-67,\u5F53:218,\u90FD:26,\u3066:84,\u5229:347,\u30A4:76,\u5E83:-173,\u308D:-74,\u7684:-90,\u3073:271,\u30E5:-88,\u4E08:295,\u8449:122,\u5927:-67,\u3089:70,\u96FB:-48,\u666F:148,\u6240:11,"\uFF11":-88,\u8A00:-119,\u958B:103,\u3069:-42,\u5BFA:-105,\u672C:122,\u9769:-245,\u4F53:-384,\u304E:139,\u5238:-65,"\u2026":-60,\u4F5C:102,\u6709:-42,\u3080:173,\u306D:-53,\u7248:-43,\u5148:-252,\u8981:29,\u4E00:-30,\u30B0:-23,\u5408:23,\u3005:52,\u6539:-54,\u30D0:-33,"\uFF1F":-30,\u4F7F:-83,"\uFF12":-51,\u8EFD:28,\u884C:-34,\u671F:33,\u9762:21,\u30ED:10,\u660E:21,\u6CD5:-16,\u30E3:3,\u30C6:-3},UW2:{"\u3002":-529,\u306E:-310,\u3092:-850,"\u3001":-537,\u3057:117,\u306B:-356,\u304B:24,\u3082:-359,\u304C:-288,\u3068:-399,\u3063:90,\u3067:-342,\u308C:33,\u305D:-238,\u3088:-29,\u304A:-471,\u305E:-455,\u3066:-290,\u4EE5:1113,\u3059:189,\u307E:164,\u4EBA:186,\u3055:308,"\u300D":102,\u3064:-182,\u3060:162,\u3042:-130,\u3081:66,\u3046:-203,\u898B:-170,\u624B:459,\u304F:-253,\u5C11:316,\u306F:-346,\u5168:550,\u4E00:525,\u89E3:349,\u306A:-223,\u304D:-23,\u3051:99,\u3044:-42,\u7279:271,\u6CD5:547,\u3069:-153,\u826F:148,\u7D50:1019,\u98DF:125,\u3086:379,\u30E9:-135,\u6BCE:772,\u968F:940,\u3072:-1043,\u307B:259,\u30A4:-69,\u5883:-203,\u308A:-80,\u308B:-136,\u540C:395,\u8A00:-95,\u3093:82,\u3071:110,\u305F:-84,\u5834:96,\u53D6:-187,\u4F5C:-110,\u5B50:-5,\u308F:82,\u3084:-180,\u591A:241,\u5927:130,\u80FD:139,\u305C:424,"\uFF1F":-206,\u77E5:-114,\u8A71:3,\u76EE:-169,\u984C:123,\u30C7:-143,"\u300C":-94,\u30B5:-137,\u3050:-136,"\uFF3D":-170,\u3070:-94,\u3054:-83,\u306D:197,\u95A2:739,\u30FC:94,\u30B0:-101,\u65B0:-41,\uFF30:-392,"\uFF10":95,"\uFF11":83,"]":-133,\u843D:-328,"\uFF3E":278,\u672C:215,"?":-123,"\uFF12":-105,"\uFF0C":-126,\u5148:226,"\uFF3B":-21,\u30B8:-67,\u307F:-31,\u5473:113,\u548C:169,\u751F:118,\u4E57:-147,\u305B:16,\u7D20:-204,\u5BB6:48,\u7ACB:-218,\u30B7:-85,\u4E16:-73,\u6C34:124,"[":-2,"\u300E":-102,\u524D:49,\u3076:2,\u30B1:-95,\u96FB:95,\u6211:-207,\u6B8B:150,\u5238:-100,\u4ECA:12,\u767E:-106,\u8ECA:72,\u5897:-88,\u632F:-80,\u6848:109,\u7528:-31,\u30D7:-26,\u76F4:161,\u4E09:80,\u308D:-30,\u30D0:72,\u51B7:-23,\u7740:-15,\u65E9:94,\u7A7A:-11,\u5B9F:50,"\uFF15":-45,\u3052:42,\u4E26:27,\u8FFD:-48,\u9AD8:10,\u5909:-5,\u30D5:-2},UW1:{\u3044:-85,\u306B:-142,\u3067:-123,\u306A:-111,\u3064:209,"\u3002":-25,\u306F:-65,\u308A:-105,\u3068:36,\u304C:-106,\u3053:42,\u305D:48,\u3069:124,\u3046:21,\u3057:-28,\u898B:88,\u308B:-1,\u3060:-98,\u5927:155,\u3066:68,\u306E:6,\u4E0A:-86,\u304A:16,\u3093:94,\u5341:-92,\u305F:-31,\u304B:-72,\u6C34:46,\u77E5:39,\u3078:-23,\u30C3:196,\u59CB:130,\u30D7:-268,\u3063:87,\u4F5C:27,\u304F:44,"\uFF3B":-171,\u30BF:26,\u5C0F:264,\u308D:134,\u65B0:119,\u3082:10,"\uFF0E":-185,"\u300C":-111,"\u300E":-146,\u7A4D:-242,\u30A4:-100,\u3084:-90,\u884C:-39,\u4EAC:-118,\u30E1:167,\u30B9:-54,\u3061:80,\u30D0:110,"\uFF10":43,\u9593:106,\u64AE:-96,\u3048:-53,\u308C:36,\u4F55:93,\u58CA:-117,\u81EA:114,\u3056:280,\u3070:-43,"\u3001":-18,\u4EBA:-30,\u5C11:-46,\u3089:11,\u8C4A:68,\u6642:-42,\u57FA:-99,\u30FC:5,\u8A8D:-98,\u53D6:47,\u4F7F:-37,\u30B1:-28,"\u300D":-30,\u6A5F:18,\u66F8:-13,\u751F:-21,\u30AA:37,\u8272:13,\u3059:6,"]":-18,\u8A71:-6,\u9762:-14},UW6:{"\u3002":-92,\u306E:62,\u304C:120,\u306A:120,\u3055:360,\u3092:41,\u3057:188,\u3067:50,\u306F:97,\u3046:54,"\u3001":-16,\u3066:-15,\u3084:267,\u306B:103,\u308A:221,\u305B:-166,\u307F:265,\u3042:-69,\u308B:97,\u3044:115,\u3069:175,"\u300D":-95,\u3064:238,\u30FC:-64,\u3071:446,\u3068:23,\u3063:193,\u304A:-114,\u3082:39,\u30B0:138,\u6027:12,\u30D3:250,\u30B3:64,\u304B:132,\u307E:176,\u3081:252,\u5834:-184,\u4ED8:43,\u3051:-31,\u304F:87,\u4F9B:-338,\u4EBA:-34,\u753B:233,\u30AF:-139,\u30F3:-63,\u7684:123,\u30E5:118,\u3050:21,\u308F:139,\u3093:138,\u30BF:93,"\uFF10":306,"\u30FB":-83,\u308C:66,\u904A:-228,\u3070:123,\u7A7A:301,\u901A:-52,\u308D:102,\u65E5:98,\u305D:63,\u5BFA:186,\u30B9:15,\u5B66:-157,\u898B:-41,\u96FB:137,\u6700:-121,\u6C17:165,\u5730:163,\u3058:165,\u30EC:61,\u51FA:161,\u30A2:-32,\u8A00:-138,\u305A:-135,\u3087:-75,\u30B7:-43,\u3080:73,\u3053:12,\u3059:4,\u30AB:42,\u30EB:41,\u30D1:-70,\u5E83:-47,\u8FBC:58,\u8FD4:81,\u516C:-17,\u30D4:124,\u3089:10,"\uFF0C":19,\u3088:8,"\uFF1A":131,\u3083:-21,\u6C34:68,\u3060:-6,\uFF33:-5,\u5408:13,\u6765:-5,\u3061:2},BW2:{\u3068\u3053:-712,\u306A\u3044:-1317,\u3068\u3044:124,\u305B\u304F:2468,\u3068\u304A:-1191,\u3067\u3059:-1081,\u3066\u3044:-618,\u3078\u3088:1276,\u306E\u3067:-547,\u3067\u3042:-1441,\u3044\u3088:-1011,\u305F\u3068:361,\u306E\u307F:-1006,\u3046\u3054:674,\u305F\u3044:-932,\u306A\u3069:-902,\u3066\u304A:-1002,\u306B\u3082:-637,\u3067\u3082:-695,\u308B\u3088:-358,\u305F\u307E:-658,\u304F\u306A:-747,\u3044\u305F:-619,\u3066\u304F:-532,"\u3001\u3068":-465,\u3067\u304D:-833,\u306F\u3058:-954,\u306B\u306F:-393,\u3068\u3081:-230,\u5FB4\u30A8:986,\u672C\u30A4:1172,\u3067\u3057:-731,\u3046\u3069:-807,\u3082\u3064:-209,\u5E2F\u96FB:-292,\u3084\u3059:-668,\u306E\u304C:-426,\u3044\u307E:-361,\u3044\u5408:-356,\u306A\u304F:-294,\u3044\u3068:-335,\u304F\u3060:-596,\u306A\u304B:-196,\u3053\u305D:-491,\u3089\u3086:-545,\u3044\u3044:-388,\u3073\u4E0A:1040,\u3046\u3084:-351,\u3046\u6620:519,\u3068\u3082:-304,\u305F\u3061:-343,\u3044\u3082:369,\u3066\u304D:-729,\u3089\u306A:-116,\u306E\u3082:-453,\u3066\u307F:-738,\u306E\u306F:-396,\u308B\u3067:-56,\u306E\u524D:-649,\u3066\u3042:-945,\u304C\u3057:177,\u304F\u3057:-257,\u3044\u65E5:238,\u3069\u3053:-492,\u3082\u3042:-179,\u3046\u3053:-32,\u3082\u3057:-274,\u306E\u3044:111,\u308B\u3068:-178,\u3066\u3082:-267,\u306E\u304B:-205,\u3059\u3054:-657,\u306E\u3060:-210,\u3069\u3082:-366,\u304B\u306A:-244,\u304F\u6765:17,\u3082\u3046:-266,\u3068\u304B:-409,\u306A\u3041:-332,\u3044\u3064:-112,\u304B\u3057:-202,\u3068\u304D:-285,\u3044\u306A:-242,\u3066\u884C:-1103,\u3067\u306A:-514,\u305F\u3060:-399,\u306F\u3044:-245,\u305F\u3088:-193,\u306A\u5834:150,\u308B\u306A:-278,\u305D\u3053:-715,\u305F\u3082:140,\u306A\u3042:-878,\u306F\u305A:-388,\u3044\u3057:-363,\u3057\u3044:-183,\u304C\u3063:-241,\u3066\u305F:-150,\u3057\u305F:-145,\u3078\u3068:-138,\u306F\u3042:-236,\u3066\u3053:-72,\u3067\u306F:-200,\u306B\u3057:-106,\u3070\u306A:-91,\u308A\u3057:72,\u308B\u3057:-199,\u3089\u3044:-134,\u305F\u306A:-152,\u3068\u306F:-148,\u4FC2\u306A:503,\u305F\u3057:-199,\u3066\u6B32:-457,"\u3002\u3068":90,\u308B\u304B:-98,\u3066\u3084:-153,\u3064\u3076:-56,\u590F\u4F11:-51,\u308A\u306A:203,\u306E\u65B9:54,\u3044\u3067:-88,\u308A\u3082:-73,\u3046\u3044:-94,\u65E5\u672C:-151,\u3076\u3064:-71,\u306A\u304A:-215,\u306E\u3054:-494,\u305F\u3055:-47,\u3044\u72B6:46,\u4EBA\u3044:704,\u65E5\u548C:-112,"\u30FB\u30FB":-82,\u306A\u3057:-92,\u8B58\u3053:44,\u306E\u3088:-19,\u3044\u308F:-49,\u3068\u3046:-13,"\u300D\u3067":282,\u3064\u3044:-47,\u308C\u305F:-28,\u3068\u3068:-50,"\u3001\u306A":-60,"\uFF0E\uFF15":-245,\u306B\u304E:-78,"\uFF0E\uFF19":-208,\u3066\u6765:-192,\u3067\u3044:-18,"\u3002\u7B11":-155,\u304C\u306E:32,"\uFF0E\u307E":28,\u3093\u3069:-2},BW1:{\u3057\u3044:547,\u304B\u3089:721,\u306A\u3044:579,\u3093\u306B:-500,\u3044\u3046:262,\u3088\u3046:-377,\u3082\u306F:-1403,\u306F\u3084:94,\u308C\u305F:433,\u3053\u305D:1261,\u307E\u307E:1051,\u3053\u3068:-614,\u3057\u3066:-81,\u3064\u306A:-732,"\u300D\u3068":95,\u305D\u306E:-392,\u306E\u307F:1390,\u305F\u3044:337,\u767D\u3044:697,\u308B\u306E:-448,\u3066\u3082:250,\u5C11\u3057:730,\u307E\u3082:-1322,\u306E\u306F:361,\u3084\u304F:435,\u304B\u3082:-671,\u3068\u304B:674,\u305F\u3089:548,\u305F\u3068:-552,\u3063\u305F:71,\u306A\u305E:-998,\u3053\u306E:-461,\u5168\u90E8:388,\u3046\u305E:83,\u3067\u306F:-155,\u307E\u3068:-834,\u306B\u306F:135,\u3093\u3060:339,\u3067\u3082:242,\u3093\u306A:154,\u3046\u306A:174,\u3061\u304C:-364,\u3068\u304C:-596,\u6676\u306E:1360,\u305F\u306E:-464,\u304C\u3068:-435,\u4EE5\u4E0A:317,\u306A\u3089:638,\u6700\u8FD1:1078,\u308B\u3068:5,\u3093\u3067:-224,\u3060\u3093:115,\u3088\u308A:819,\u3082\u3046:666,\u3082\u306E:-266,"\u3002\u30FB":1203,\u3044\u3068:-155,\u304F\u308C:673,\u601D\u3044:-808,\u3046\u306B:-45,\u304A\u3067:-1153,\u3088\u304F:375,\u304B\u3057:522,\u306B\u3082:298,\u77E5\u3089:-164,\u9752\u3044:240,\u3081\u3066:80,\u308C\u3066:-174,\u624B\u9806:449,\u305E\u306A:-79,\u540C\u3058:340,\u3060\u3051:488,\u3044\u306E:-157,\u3059\u306E:-260,\u307E\u3060:262,\u304D\u305F:229,\u3059\u3044:44,\u3044\u3044:-136,\u4F7F\u3044:-566,\u307E\u308A:244,\u3051\u3069:436,\u6575\u306A:298,\u305F\u3060:416,\u306A\u3050:401,\u3057\u305F:131,\u306A\u304F:235,\u3068\u3046:60,"\u304C\u3001":407,\u308A\u3068:398,\u3044\u306A:-82,\u306A\u305C:1021,\u304F\u3066:333,\u4EBA\u304C:107,\u3068\u306B:-163,\u8A00\u3044:-426,\u308C\u304C:-307,\u8CB7\u3044:-598,\u554F\u3044:-314,\u306E\u9593:718,\u3068\u304D:826,\u821E\u3046:446,\u3044\u3067:-477,\u3059\u304C:-137,\u306A\u3069:488,\u306E\u304C:266,\u3093\u3066:222,\u3084\u3089:462,"\u305F\uFF0E":408,\u306E\u3067:98,\u3048\u3070:232,\u3066\u306F:-175,\u5229\u306A:188,\u7684\u306A:141,"\u306F\u3001":203,\u3071\u308A:323,\u3082\u3057:638,\u3068\u3067:199,\u3057\u305A:-349,\u53D6\u308A:-196,\u3053\u3046:-154,\u3046\u3084:-118,\u73FE\u5728:497,\u3068\u3082:-54,\u5927\u5909:106,\u307B\u307C:386,\u3044\u305F:107,\u5F85\u3061:-313,\u3068\u306E:97,\u306E\u5F8C:497,\u3053\u3053:402,\u3046\u304B:176,\u7A7A\u304D:-161,\u5B89\u306B:-537,"\u3001\u3068":79,\u3066\u3044:-110,\u4E00\u756A:64,\u4F7F\u3046:175,\u3068\u306F:-98,\u3042\u30FC:942,\u666E\u6BB5:309,\u3044\u3082:-343,\u308B\u306B:-86,\u304D\u306A:65,\u3046\u3068:-102,"\uFF28\uFF0E":-249,\u6A4B\u306B:51,"\u3001\u4ECA":327,\u3079\u304D:568,\u307E\u3042:213,\u3068\u3044:-36,"\u3067\u3001":72,"\u3044\u300D":167,"\u304B\u3001":-116,\u4E0A\u306B:30,"\u3044\u3001":-24,\u3064\u3076:-136,\u3066\u308B:88,\u3061\u3089:-147,\u3089\u306A:-208,"\uFF3E\uFF3E":103,\u3057\u304B:22,\u305F\u308A:71,\u305F\u3081:382,\u3076\u3093:332,\u306E\u3082:50,"\uFF01\uFF01":37,\u3081\u308B:-23,\u4F55\u304B:47,\u306A\u304B:72,\u6301\u3066:-230,\u662F\u975E:365,\u3053\u308D:190,\u4E16\u306E:-521,\u4F5C\u308A:-41,\u6CD5\u7684:79,"\u3068\u3001":22,\u3055\u308A:105,\u308F\u3051:395,\u6C17\u304C:36,\u3066\u305F:70,\u3044\u3057:44,"\uFF10\u5186":49,\u306D\u30FC:248,\u308A\u306F:-124,\u3059\u3089:60,\u3083\u3042:174,\u3048\u3066:-23,\u305B\u3093:37,\u3093\u304B:24,\u305C\u3072:58,\u843D\u3068:-51,\u3058\u308B:-27,\u304B\u304C:-30,\u6301\u3064:46,\u795E\u793E:71,\u306F\u3082:-8,\u4E09\u56DE:38,\u3060\u3057:52,\u307E\u308B:-16,\u60AA\u3044:14,\u308A\u306B:3},TW1:{\u3088\u3044\u3088:1544,\u3082\u306F\u3084:795,\u3042\u308A\u304C:-1018,\u3092\u3082\u3064:777,\u307E\u305F\u307E:1598,\u3053\u3093\u306B:-344,\u3067\u898B\u308B:-1324,\u3068\u3044\u3046:108,\u3093\u3069\u3093:730,\u304A\u3063\u3066:1407,\u3067\u304D\u308B:168,\u304C\u826F\u3044:319,\u307E\u3057\u305F:-543,\u3075\u3060\u3093:938,\u7518\u3048\u304C:-642,\u3060\u3093\u3069:-807,\u5341\u5206\u306B:-359,\u3066\u3044\u304F:418,\u3059\u304D\u3068:-1297,\u3088\u3046\u306A:446,"\u30FB\u30FB\u30FB":596,\u304B\u306A\u308A:1001,"\u3002\u5915\u65B9":541,\u3084\u306F\u308A:916,\u3053\u3068\u3082:-211,\u3057\u304B\u3057:451,\u306A\u304C\u3089:577,\u304B\u306A\u304B:402,\u305F\u3061\u306E:64,\u3082\u306A\u304F:117,\u56F0\u3063\u305F:555,\u3087\u3063\u3068:-146,\u3067\u304B\u3051:-197,\u3068\u3093\u3069:608,\u3084\u3059\u3044:84,\u306A\u3093\u3068:-462,\u6301\u3063\u3066:-346,\u3087\u3046\u3069:485,\u5165\u308C\u308B:242,\u3064\u306A\u3050:5,\u3063\u304B\u308A:415,\u3068\u601D\u3046:155,\u3066\u3044\u3066:219,\u3051\u308C\u3070:-49,\u306B\u4EBA\u304C:230,\u304B\u3063\u305F:-25,\u4EE5\u4E0A\u306B:82,"\u300E\u3044\u3044":-231,\u305D\u3057\u3066:195,\u3068\u3057\u3066:96,\u306A\u3063\u3066:-68,\u305F\u307E\u305F:-143,\u304F\u3089\u3044:79,\u3046\u3044\u3046:275,\u3059\u3054\u304F:215,\u306E\u304A\u3082:-181,\u304A\u3051\u3070:120,\u305D\u306E\u6642:612,"\u3001\u305D\u308C":409,\u59CB\u307E\u308B:32,\u308D\u3044\u308D:127,\u3063\u3071\u308A:2,"\u3057\u305F\uFF0E":157,"\u306A\u3044\u3001":-233,\u304F\u3066\u306F:-93,\u3061\u308D\u3093:170,\u3060\u3063\u3066:140,\u307E\u307E\u306B:78,\u30E1\u30FC\u30EB:8,\u3088\u3046\u306B:-49,\u3089\u3057\u304D:116,\u306B\u3057\u3066:-23,\u304F\u3055\u3093:55,\u3072\u3068\u3064:77,\u308D\u305D\u308D:62,\u3042\u307E\u308A:27,\u307E\u308B\u3067:24,\u8272\u304B\u3089:11,\u611F\u3058\u308B:-11,"\u3002\u305D\u3046":5,\u7528\u3059\u308B:3},TW2:{\u3044\u3068\u3053:-1284,\u3057\u3066\u304A:-716,\u3061\u304C\u3046:-836,\u3067\u306F\u306A:-796,\u5206\u306B\u3042:-1150,\u305D\u306E\u307E:-612,\u307E\u3082\u306A:-9,\u3046\u306B\u306A:-488,\u3069\u3093\u3069:-359,\u6C17\u306B\u5165:-1867,\u304B\u3082\u3057:-118,\u3093\u3067\u3044:-798,\u304B\u3089\u3057:360,\u307E\u308B\u3067:-346,\u3068\u304C\u3042:-599,\u304B\u3089\u306A:-431,\u305D\u3082\u305D:-986,\u3067\u306F\u3042:-863,\u3068\u3082\u3042:-408,\u305D\u306E\u5F8C:-610,\u3092\u3082\u3064:-128,\u308C\u308B\u3053:252,\u3067\u3082\u3042:-714,\u3068\u306B\u306A:-246,\u76EE\u306E\u524D:-321,\u3088\u3046\u3084:-147,\u3067\u3082\u306A:-444,\u3042\u308B\u3053:288,\u3057\u304B\u306A:346,\u3068\u304C\u3067:-255,\u3066\u3082\u3044:-496,\u3089\u3068\u8A00:-764,\u3082\u306E\u3059:-729,\u3063\u3066\u3053:-148,\u308B\u306B\u3064:-371,\u3044\u3066\u3042:-123,\u3044\u3044\u611F:-338,\u5973\u306E\u5B50:-760,\u5168\u304F\u306A:232,\u3057\u3066\u3044:-26,\u3046\u3068\u3057:-39,\u3068\u3044\u3046:-21,\u3088\u3046\u306A:-16,\u307E\u3067\u306B:-21,\u306A\u308B\u307B:-79,\u3057\u305F\u3053:-16,\u306B\u306F\u306A:14},BW3:{\u3053\u3068:458,\u3061\u306F:-231,\u3044\u3044:375,\u3082\u306E:1421,\u3044\u3046:246,\u305D\u306E:816,\u3057\u3066:200,\u306F\u3058:1178,\u3067\u304D:474,\u304A\u3067:249,\u3042\u308B:-150,\u306A\u308B:251,\u3068\u304D:1059,\u3053\u308C:1033,\u306A\u3063:-192,\u307E\u3068:958,\u307E\u307E:-89,\u3053\u306E:991,\u3046\u307E:1424,\u305D\u3046:-890,\u53D7\u3051:369,\u3068\u3044:-386,\u5206\u304B:603,\u4E0A\u304C:318,\u3061\u3087:864,\u5F53\u65E5:1141,\u304A\u308A:-485,\u5B50\u4F9B:149,\u305D\u3053:246,\u3086\u308B:-85,\u6A5F\u5668:-976,\u3055\u3093:-835,\u3053\u308D:-230,\u3082\u3089:1252,\u304B\u3063:-406,\u306A\u3093:99,\u305E\u3046:542,\u305F\u307E:487,\u3053\u305D:-411,\u3068\u3066:1133,\u304B\u306A:193,\u643A\u5E2F:21,\u3064\u306A:695,\u3064\u3076:237,\u3088\u308A:-513,\u305E\u306A:-144,"\u30FB\u30FB":-715,\u305F\u3081:592,\u3068\u3063:501,\u306A\u3089:-190,\u3082\u3046:1008,\u3067\u3082:555,\u77E5\u308B:21,\u30E1\u30FC:175,\u3057\u3044:-368,\u3055\u3044:-298,\u3068\u601D:-257,\u3059\u3050:706,\u3055\u3042:497,\u3088\u304F:478,\u304B\u304B:650,\u307E\u3082:371,\u3067\u3059:-221,\u304B\u3089:-298,\u3088\u3046:-124,\u307E\u3057:-213,\u3044\u308D:157,\u304B\u3051:750,\u3053\u307C:252,\u3064\u3044:269,\u3059\u304B:-215,\u96FB\u8A71:-67,\u3044\u3066:-133,\u307E\u3060:321,\u3068\u308A:661,\u307F\u305F:-370,\u305D\u308C:150,\u307E\u3041:611,\u304B\u3082:-203,\u3057\u305F:347,\u3044\u304B:338,\u3059\u3054:747,\u306A\u304B:80,\u59CB\u307E:48,\u3069\u3053:386,\u96E3\u3057:147,\u3068\u3064:-225,\u65E5\u304C:213,\u308F\u304B:333,\u306F\u307E:422,\u3042\u3068:559,\u304C\u3093:586,\u3060\u3051:-176,\u3082\u3093:187,\u305F\u3060:235,\u51FA\u6765:-367,\u3059\u304D:194,\u30A2\u30D7:49,\u3046\u3061:121,\u3051\u308C:-163,\u3060\u308D:-315,\u6700\u8FD1:238,\u5165\u308C:110,\u3082\u3068:410,\u3060\u3044:248,\u7269\u8A9E:89,\u304D\u308B:-225,\u554F\u984C:172,\u306A\u306B:252,\u307F\u3093:203,\u307E\u3059:-99,\u3082\u3063:276,\u5927\u4F1A:-130,\u5909\u3048:386,\u53CB\u4EBA:90,\u59CB\u3081:-143,"\u3067\u3001":198,\u3057\u3083:157,\u307E\u3067:-186,\u304D\u307E:-106,\u9803\u3067:-322,\u5165\u5834:127,\u3079\u304D:-92,\u66F8\u3044:196,\u9762\u767D:78,\u3060\u3057:136,\u306F\u308B:337,\u305A\u3063:184,\u307E\u305B:-89,\u3068\u3053:86,\u304B\u308F:88,\u624B\u306B:51,\u3054\u3068:-247,\u3064\u3051:111,\u4EE5\u4E0A:-58,\u3044\u305F:-43,\u306A\u3044:44,\u6B69\u304F:74,\u4F55\u3067:73,\u3044\u307E:71,\u305D\u304F:-365,\u8003\u3048:54,\u3046\u308C:109,\u3088\u3057:95,\u3053\u3060:47,\u3057\u304F:-76,\u3069\u3044:-31,\u306A\u304F:31,\u3044\u3064:15,\u306A\u3069:-52,\u3048\u3048:164,\u6301\u3063:63,\u306E\u3063:39,\u4F7F\u3063:24,\u3042\u3075:178,\u30EB\u30FC:27,\u306B\u304E:192,\u3061\u308D:-55,\u307F\u308D:185,\u3082\u3064:61,\u901A\u308A:-40,\u3042\u3066:48,\u3053\u3053:21,\u307B\u3069:-3,\u796D\u308A:28,\u305D\u3057:34,\u6E21\u308B:-9,\u307E\u3055:2,\u3082\u3044:-2,\u3042\u3063:2},TW4:{\u3042\u308A\u304C:1289,\u306A\u305E\u306A:1249,\u3088\u3046\u306A:-883,\u3082\u306F\u3084:1262,\u3068\u3053\u308D:1583,\u3061\u304C\u3046:1001,\u3088\u3046\u306B:-642,\u3044\u3088\u3044:590,"\u3042\u308B\u3002":-134,\u3069\u306E\u3088:2005,\u53EF\u80FD\u6027:1318,\u3068\u304A\u308A:898,\u3088\u3046\u3084:651,\u3053\u3068\u304C:-636,\u30D7\u30ED\u30B0:742,\u3044\u3063\u3071:955,\u304F\u3089\u3044:861,\u304B\u306A\u308A:937,\u3067\u304D\u305F:907,\u3053\u3068\u306B:-678,\u3042\u308A\u307E:-431,\u3053\u3068\u3067:163,\u3057\u3066\u4EBA:-716,\u3057\u304B\u3057:970,\u304A\u308A\u306B:-190,\u308F\u3051\u3067:-291,\u3053\u3068\u3082:-579,\u305D\u306E\u307E:346,\u3046\u3069\u3093:792,\u30B5\u30FC\u30D3:55,\u3044\u3051\u306A:-318,\u305D\u3046\u3067:-375,"\u3057\u305F\u3002":-399,\u3088\u3046\u3067:-381,\u3057\u3066\u304A:277,\u304A\u308A\u307E:759,\u304B\u3063\u305F:-236,\u3044\u308D\u3044:679,"\u3053\u3068\u3002":204,\u3044\u3063\u3066:-270,\u306A\u3044\u3068:196,\u3057\u305F\u304A:-228,\u306A\u3093\u3068:531,\u3053\u3068\u3092:122,\u3060\u3063\u305F:-479,\u3069\u3093\u3069:312,\u3053\u3068\u306F:-205,\u306F\u3058\u307E:30,\u3053\u308C\u306F:281,\u306A\u3093\u3066:-411,\u306A\u304B\u306A:209,\u5236\u5EA6\u306B:183,\u3042\u308B\u3044:-1252,\u3044\u304F\u3055:-192,\u3072\u3068\u3064:445,"\u306A\u3044\u3002":59,\u3044\u3048\u3070:260,\u3084\u3063\u3066:86,\u307F\u3093\u306A:13,\u30E1\u30FC\u30EB:26,\u3059\u304D\u3068:126,\u306A\u3093\u304B:131,\u3057\u3083\u3079:718,\u4EAC\u90FD\u306B:156,\u306A\u304F\u306A:65,\u3044\u304B\u306A:65,\u307E\u3063\u3066:-125,\u306F\u307E\u3063:109,\u3044\u307E\u3057:-114,\u3057\u306A\u3044:80,\u3088\u308A\u306F:-73,\u3068\u3053\u304C:262,\u304D\u308C\u3044:31,\u3055\u3089\u306B:88,\u3060\u3063\u3066:80,\u304A\u3044\u3057:27,\u304B\u308F\u3044:45,\u307F\u305F\u3044:-27,\u624B\u306B\u5165:16,\u306A\u3093\u3067:-6,\u3067\u304D\u308B:-2},TW3:{\u306E\u3088\u3046:-655,\u3068\u3044\u3046:390,\u3066\u3044\u308B:-712,\u306E\u307E\u307E:-57,\u306E\u672C\u306F:-861,\u3078\u3088\u3046:15,\u3068\u3057\u305F:-519,\u306B\u306A\u3063:-251,\u3066\u3057\u307E:-665,\u3089\u306A\u3044:-473,\u308B\u3053\u3068:-169,\u3082\u3057\u308C:-4,\u306E\u3088\u3044:292,\u308B\u65B9\u306F:-599,\u3068\u3053\u308D:-217,\u304F\u3057\u3066:-457,\u3068\u3057\u3066:113,\u3070\u3044\u3044:-593,\u3059\u3053\u3068:283,\u3066\u307B\u3057:-663,\u3067\u3042\u3063:-561,\u3066\u3044\u3046:437,"\u3001\u305D\u3057":-1771,\u3046\u3044\u3046:-260,\u3066\u3044\u304F:-117,\u3067\u3042\u308B:-325,\u3068\u8A00\u3063:-593,\u306F\u307E\u3063:-541,\u3068\u540C\u6642:-711,\u304C\u3042\u3063:360,"\u3001\u307E\u305F":-382,\u306F\u306A\u3044:-123,\u3066\u306A\u3044:-178,\u304F\u306A\u3063:-65,\u306B\u3057\u304B:-180,"\u3001\u3042\u308B":-184,\u5E2F\u96FB\u8A71:-2,\u3066\u304A\u304D:-278,\u3070\u306A\u3089:-32,\u306F\u3044\u3048:-118,\u3082\u3042\u308B:-71,\u305F\u3053\u3068:-34,\u306B\u3067\u3082:-167,\u3068\u3044\u3044:-216,\u306B\u306A\u3089:62,\u3068\u306A\u3063:19,\u305F\u305D\u3046:-64,\u3082\u3057\u304B:-234,\u3082\u307E\u305F:-44,\u308B\u305D\u3046:-27,\u304B\u3069\u3046:-22,\u308A\u3057\u305F:8,\u306B\u3057\u3066:-6,\u3082\u3044\u3044:-14,\u306E\u5148\u306B:-22}};window.BX=new E(H);})();
+/* Line breaks at phrase boundaries: every Japanese text node gets a zero-width space between phrases, and CSS
+   (word-break:keep-all) only breaks there, so words like 問題 or 課題 are never split across lines. */
+(function(){var P=window.BX,J=/[぀-ヿ㐀-鿿]/,Z=/​/g,SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,OPTION:1,SELECT:1,TITLE:1},
+INL={B:1,I:1,EM:1,STRONG:1,SPAN:1,A:1,SMALL:1,SUB:1,SUP:1},
+/* keep a modifier with the formal noun it describes: 次に来るもの, 消えたあと */
+FN=/^(もの|こと|あと|とき|ため|ところ|よう|ほう|はず|つもり)/,
+/* words BudouX splits in the middle: 順番ど|おり, 混乱しに|くい, いく|つか, こな|せる, 騒が|しい, 出が|ち */
+GL=[[/ど$/,/^おり/],[/[しに]$/,/^くい/],[/いく$/,/^つか/],[/こな$/,/^せ/],[/が$/,/^(しい|ち)/]];
+/* the phrase analysis runs over the whole block (so a <b> inside a sentence is split at the right place), then each text node gets its share */
+function blk(n){var e=n.parentNode;while(e&&e.nodeType===1&&INL[e.nodeName]&&e.parentNode&&e.parentNode.nodeType===1)e=e.parentNode;return e}
+function fixBlock(e){if(!e||e.nodeType!==1||SKIP[e.nodeName]||document.documentElement.lang!=='ja')return;var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,ns=[],ts=[];
+ while((n=w.nextNode())){var q=n.parentNode;if(SKIP[q.nodeName])continue;if(q!==e&&!INL[q.nodeName]&&blk(n)!==e)continue;ns.push(n);ts.push(n.data.replace(Z,''))}
+ var all=ts.join('');if(!J.test(all))return;var cut={},o=0,ph=P.parse(all).reduce(function(a,x){var l=a.length&&a[a.length-1];if(l&&(FN.test(x)||GL.some(function(g){return g[0].test(l)&&g[1].test(x)})))a[a.length-1]+=x;else a.push(x);return a},[]);for(var i=0;i<ph.length-1;i++){o+=ph[i].length;cut[o]=1}
+ o=0;for(i=0;i<ns.length;i++){var t=ts[i],r='';for(var k=0;k<t.length;k++){if(cut[o+k]&&(k>0||i>0))r+='​';r+=t[k]}o+=t.length;if(ns[i].data!==r)ns[i].data=r}}
+var queue=new Set(),pend=0;function q(e){if(e){queue.add(e);if(!pend){pend=1;Promise.resolve().then(flush)}}}
+function flush(){pend=0;var a=Array.from(queue);queue.clear();for(var i=0;i<a.length;i++)fixBlock(a[i])}
+function walk(r){if(r.nodeType===3)return q(blk(r));if(r.nodeType!==1||SKIP[r.nodeName])return;var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode()))q(blk(n))}
+new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')q(blk(m.target));else for(var j=0;j<m.addedNodes.length;j++)walk(m.addedNodes[j])}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+walk(document.body)})();
+</script>
 <script>
 {
 /* ================= i18n ================= */
+/* Russian plural: 1 день, 2 дня, 5 дней */
+const RU=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
+const LANGS=[['ja','日本語'],['en','English'],['ko','한국어'],['zh-Hans','简体中文'],['zh-Hant','繁體中文'],['de','Deutsch'],['es','Español'],['pt','Português'],['ru','Русский']];
 const T={
 ja:{appName:'脳天気',ciLabel:'今日の脳指数（いつもの自分＝100）',streak:'連続観測日数',count:'観測回数',best:'最高の脳指数',advH:'今日の過ごし方',
  mapH:'14日間の脳内天気図',lgLo:'雨（いつもより低い）',lgHi:'快晴（高い）',trendH:'脳指数の推移',trendNote:'点線が100（いつもの自分）',logH:'観測記録',
@@ -233,7 +282,7 @@ ja:{appName:'脳天気',ciLabel:'今日の脳指数（いつもの自分＝100�
  about2:'数値は公式のIQではなく、医療・診断目的のものでもありません。5回以上観測すると、直近14回のあなたの記録が基準になります。慣れで点数がじわじわ上がる分は、その伸びのペースを差し引いて判定するので、天気は「今日の調子」だけを映します。',
  about3:'おすすめは毎朝同じ時間帯の観測です。記録はこの端末の中にだけ保存され、外部には送信されません。',
  testsH:'課題',tests:[['記憶','数字を順番どおりに再生・5回'],['処理速度','図形列の同じ／違う・20秒'],['推理','数・文字・図形の並びの次・45秒']],
- setH:'設定',lang:'言語',auto:'端末に合わせる',theme:'表示',light:'ライト',dark:'ダーク',sound:'効果音',on:'オン',off:'オフ',tutAgain:'チュートリアル',show:'もう一度見る',privacy:'プライバシーポリシー',open:'開く',adsInfo:'広告',adPriv:'広告のプライバシー設定',change:'変更',
+ setH:'設定',lang:'言語',auto:'端末に合わせる',theme:'表示',light:'ライト',dark:'ダーク',sound:'効果音',vibration:'振動',on:'オン',off:'オフ',tutAgain:'チュートリアル',show:'もう一度見る',privacy:'プライバシーポリシー',open:'開く',adsInfo:'広告',adPriv:'広告のプライバシー設定',change:'変更',
  adFree:n=>`あと${n}日は広告なし`,adOn:'結果の前に1日1回',dataH:'データ',reset:'記録をすべて消す',resetC:'もう一度押すと消去します',
  tabToday:'今日',tabMap:'天気図',tabHelp:'設定',
  dom:{mem:'記憶',spd:'処理速度',rsn:'推理'},unit:{mem:'桁',spd:'問',rsn:'問'},wx:['雨','くもり','晴れ','快晴'],ix:'指数',
@@ -254,14 +303,15 @@ ja:{appName:'脳天気',ciLabel:'今日の脳指数（いつもの自分＝100�
  shareTxt:(ci,s)=>`今日の脳天気：脳指数${ci}・${s} #脳天気`,copied:'コピーしました',
  backQuit:'もう一度戻ると観測を中止します',
  tut:[['毎朝90秒で、脳の天気予報','3つのミニ課題で、今日の頭の調子を測ります。'],['いつもの自分と比べます','他人とは比べません。あなたの平均を100として、快晴から雨までの天気で表します。'],['続けるほど正確に','5回観測するとあなた専用の基準に。最初の3日間は広告なし。記録は端末の中だけに保存されます。']],
- next:'次へ',skip:'スキップ',go:'はじめる'},
+ next:'次へ',skip:'スキップ',go:'はじめる',
+ expBtn:n=>`間違えた推理の問題の解き方（${n}問）`,expAns:'答え',expYou:'あなたの答え',expDiff:'差',exH:'推理の例題',exNote:'推理の問題は30種類以上のルールから出ます。代表的な例です。',exK:['数の並び','文字の並び','図形の並び']},
 en:{appName:'Brain Weather',ciLabel:"Today's Brain Index (your usual = 100)",streak:'Day streak',count:'Check-ins',best:'Best index',advH:'Tips for today',
  mapH:'14-day brain weather map',lgLo:'Rain (below usual)',lgHi:'Clear (above)',trendH:'Brain Index trend',trendNote:'Dotted line = 100 (your usual)',logH:'Log',
  aboutH:'What is Brain Weather?',about1:'It turns three areas used in intelligence testing (working memory, processing speed, fluid reasoning) into a 90-second set of mini tasks, and shows how your mind compares with your usual self as a weather forecast.',
  about2:'The numbers are not an official IQ and are not for medical or diagnostic use. After 5 check-ins, your last 14 results become the baseline, and the steady gain from getting used to the tasks is subtracted, so the forecast reflects only how you are today.',
  about3:'Best done every morning at the same time. Your records stay on this device and are never sent anywhere.',
  testsH:'Tasks',tests:[['Memory','Recall digits in order, 5 rounds'],['Speed','Same or different shapes, 20 s'],['Reasoning','What comes next: numbers, letters, shapes, 45 s']],
- setH:'Settings',lang:'Language',auto:'Device default',theme:'Appearance',light:'Light',dark:'Dark',sound:'Sound effects',on:'On',off:'Off',tutAgain:'Tutorial',show:'Show again',privacy:'Privacy policy',open:'Open',adsInfo:'Ads',adPriv:'Ad privacy settings',change:'Change',
+ setH:'Settings',lang:'Language',auto:'Device default',theme:'Appearance',light:'Light',dark:'Dark',sound:'Sound effects',vibration:'Vibration',on:'On',off:'Off',tutAgain:'Tutorial',show:'Show again',privacy:'Privacy policy',open:'Open',adsInfo:'Ads',adPriv:'Ad privacy settings',change:'Change',
  adFree:n=>`Ad-free for ${n} more day${n>1?'s':''}`,adOn:'Once a day before results',dataH:'Data',reset:'Erase all records',resetC:'Tap again to erase',
  tabToday:'Today',tabMap:'Map',tabHelp:'Settings',
  dom:{mem:'Memory',spd:'Speed',rsn:'Reasoning'},unit:{mem:' digits',spd:' pts',rsn:' pts'},wx:['Rain','Cloudy','Sunny','Clear'],ix:'index',
@@ -282,7 +332,212 @@ en:{appName:'Brain Weather',ciLabel:"Today's Brain Index (your usual = 100)",str
  shareTxt:(ci,s)=>`Today's Brain Weather: index ${ci}, ${s} #BrainWeather`,copied:'Copied',
  backQuit:'Press back again to quit the check-in',
  tut:[['A 90-second brain forecast','Three mini tasks measure how sharp you are today.'],['Compared with your usual self','No ranking against others. Your average is 100, shown as weather from rain to clear skies.'],['More accurate every day','After 5 check-ins you get a personal baseline. No ads for the first 3 days. Records stay on your device.']],
- next:'Next',skip:'Skip',go:'Get started'}};
+ next:'Next',skip:'Skip',go:'Get started',
+ expBtn:n=>`How to solve the reasoning question${n>1?'s':''} you missed (${n})`,expAns:'Answer',expYou:'Your answer',expDiff:'Steps',exH:'Reasoning examples',exNote:'Reasoning questions come from 30+ rules. Here are typical ones.',exK:['Numbers','Letters','Shapes']},
+ko:{appName:'뇌날씨',ciLabel:'오늘의 뇌지수 (평소의 나 = 100)',streak:'연속 측정일',count:'측정 횟수',best:'최고 뇌지수',advH:'오늘의 하루 보내기',
+ mapH:'14일간의 뇌 날씨 지도',lgLo:'비 (평소보다 낮음)',lgHi:'쾌청 (높음)',trendH:'뇌지수 추이',trendNote:'점선이 100 (평소의 나)',logH:'측정 기록',
+ aboutH:'뇌날씨란?',about1:'지능검사에서 자주 쓰이는 세 영역(작업 기억·처리 속도·유동 추론)을 약 90초의 미니 과제로 만들어, 매일의 머리 컨디션을 "평소의 나"와 비교해 날씨로 보여 줍니다.',
+ about2:'수치는 공식 IQ가 아니며 의료·진단 목적도 아닙니다. 5회 이상 측정하면 최근 14회의 기록이 기준이 됩니다. 익숙해져서 점수가 서서히 오르는 만큼은 그 상승 속도를 빼고 판정하므로, 날씨는 "오늘의 컨디션"만을 보여 줍니다.',
+ about3:'매일 아침 같은 시간대에 측정하는 것을 추천합니다. 기록은 이 기기 안에만 저장되며 외부로 전송되지 않습니다.',
+ testsH:'과제',tests:[['기억','숫자를 순서대로 재현 · 5회'],['처리 속도','도형 줄이 같은지 다른지 · 20초'],['추론','숫자·문자·도형의 다음 · 45초']],
+ setH:'설정',lang:'언어',auto:'기기 설정',theme:'화면',light:'라이트',dark:'다크',sound:'효과음',vibration:'진동',on:'켬',off:'끔',tutAgain:'튜토리얼',show:'다시 보기',privacy:'개인정보 처리방침',open:'열기',adsInfo:'광고',adPriv:'광고 개인정보 설정',change:'변경',
+ adFree:n=>`앞으로 ${n}일은 광고 없음`,adOn:'결과 전에 하루 1회',dataH:'데이터',reset:'모든 기록 삭제',resetC:'한 번 더 누르면 삭제',
+ tabToday:'오늘',tabMap:'날씨 지도',tabHelp:'설정',
+ dom:{mem:'기억',spd:'처리 속도',rsn:'추론'},unit:{mem:'자리',spd:'문제',rsn:'문제'},wx:['비','흐림','맑음','쾌청'],ix:'지수',
+ date:d=>d.toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short'}),md:s=>`${+s.slice(5,7)}/${+s.slice(8)}`,hr:h=>` ${h}시`,
+ sample:'표시된 기록은 샘플입니다. 첫 측정을 하면 바뀝니다.',toBase:n=>`앞으로 ${n}회 측정하면 나만의 기준으로 바뀝니다.`,
+ none:'아직 측정 기록이 없습니다',first:'먼저 오늘의 측정부터 시작해 보세요.',nolog:'기록 없음',obsOf:s=>`${s} 측정 · `,
+ start:'오늘의 측정 시작 (약 90초)',doneToday:'오늘의 측정을 마쳤습니다',doneNext:'다음은 내일. 매일 같은 시간대에 측정하면 비교하기 쉬워집니다.',redo:'다시 측정하고 싶을 때',redoNote:'잠을 못 잤거나 주변이 시끄러웠던 경우 등에만. 새 결과로 오늘의 기록이 바뀝니다.',redoBtn:'오늘의 측정 다시 하기',
+ sum:{all:'전 지역 맑게 갠 하루',rain:'전 지역 비. 무리는 금물',part:n=>`${n}에 맑은 틈`,norm:'대체로 평년 수준'},
+ quit:'중지',begin:'시작',obs:'측정',
+ memT:'기억',memD:'숫자가 하나씩 표시됩니다. 사라지면 <b>같은 순서</b>로 입력하세요. 총 5회, 맞히면 자릿수가 늘어납니다.',
+ memH:(t,l)=>`1/3 기억 · ${t}/5회 (${l}자리)`,memAskH:t=>`1/3 기억 · ${t}/5회`,memly:'숫자를 기억하세요',memAsk:'순서대로 입력하세요',del:'지우기',ok:'확인',
+ spdT:'처리 속도',spdD:'위아래 두 줄의 도형이 <b>같은지 다른지</b> 20초 동안 최대한 많이 판단하세요. 틀리면 감점입니다.',spdH:'2/3 처리 속도',same:'같다',diff:'다르다',
+ rsnT:'추론',rsnD:'숫자·문자·도형의 나열을 보고 <b>다음에 올 것</b>을 4지선다에서 고르세요. 제한 시간 45초.',rsnH:'3/3 추론',
+ done:'완료',doneH:'데이터를 분석하는 중',doneN:'오늘의 뇌 날씨가 나왔습니다',see:'결과 보기',
+ gift:n=>`🎁 처음 3일간은 광고 없이 이용할 수 있습니다 (앞으로 ${n}일)`,
+ ad:'광고',adWait:n=>`${n}초 후 결과`,adGo:'결과 보기 ✕',adPh:'광고 영역',adPh2:'앱에서는 여기에<br>전면 광고가 표시됩니다',
+ res:'오늘의 예보',resCi:'오늘의 뇌지수',home:'홈으로',share:'공유',newBest:'최고 기록 경신!',
+ shareTxt:(ci,s)=>`오늘의 뇌날씨: 뇌지수 ${ci} · ${s} #뇌날씨`,copied:'복사했습니다',
+ backQuit:'한 번 더 누르면 측정을 중지합니다',
+ tut:[['매일 아침 90초, 뇌의 일기예보','세 가지 미니 과제로 오늘의 머리 컨디션을 측정합니다.'],['평소의 나와 비교합니다','다른 사람과 비교하지 않습니다. 나의 평균을 100으로 하여 쾌청부터 비까지 날씨로 보여 줍니다.'],['계속할수록 정확하게','5회 측정하면 나만의 기준이 생깁니다. 처음 3일간은 광고 없음. 기록은 기기 안에만 저장됩니다.']],
+ next:'다음',skip:'건너뛰기',go:'시작하기',
+ expBtn:n=>`틀린 추론 문제 풀이 보기 (${n}문제)`,expAns:'정답',expYou:'내 답',expDiff:'차이',exH:'추론 예제',exNote:'추론 문제는 30가지 이상의 규칙에서 출제됩니다. 대표적인 예입니다.',exK:['숫자 나열','문자 나열','도형 나열']},
+'zh-Hans':{appName:'脑天气',ciLabel:'今日脑指数（平时的自己＝100）',streak:'连续测量天数',count:'测量次数',best:'最高脑指数',advH:'今天怎么过',
+ mapH:'14天脑内天气图',lgLo:'雨（低于平时）',lgHi:'晴朗（高于平时）',trendH:'脑指数走势',trendNote:'虚线为100（平时的自己）',logH:'测量记录',
+ aboutH:'什么是脑天气',about1:'把智力测验中常用的三个领域（工作记忆、处理速度、流体推理）做成约90秒的小任务，把每天的头脑状态与"平时的自己"相比，用天气来表示。',
+ about2:'数值不是正式的IQ，也不用于医疗或诊断。测量5次以上后，最近14次的记录将成为基准。因熟练而慢慢上升的分数会按其上升速度扣除，所以天气只反映"今天的状态"。',
+ about3:'建议每天早上在同一时段测量。记录只保存在这台设备中，不会发送到外部。',
+ testsH:'任务',tests:[['记忆','按顺序复述数字 · 5轮'],['处理速度','判断图形列相同或不同 · 20秒'],['推理','数字、字母、图形的下一个 · 45秒']],
+ setH:'设置',lang:'语言',auto:'跟随设备',theme:'显示',light:'浅色',dark:'深色',sound:'音效',vibration:'振动',on:'开',off:'关',tutAgain:'使用教程',show:'再看一次',privacy:'隐私政策',open:'打开',adsInfo:'广告',adPriv:'广告隐私设置',change:'更改',
+ adFree:n=>`还有${n}天无广告`,adOn:'每天一次，在结果前',dataH:'数据',reset:'删除全部记录',resetC:'再点一次即删除',
+ tabToday:'今天',tabMap:'天气图',tabHelp:'设置',
+ dom:{mem:'记忆',spd:'处理速度',rsn:'推理'},unit:{mem:'位',spd:'题',rsn:'题'},wx:['雨','多云','晴','晴朗'],ix:'指数',
+ date:d=>d.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'short'}),md:s=>`${+s.slice(5,7)}/${+s.slice(8)}`,hr:h=>` ${h}点`,
+ sample:'当前显示的是示例记录，第一次测量后会被替换。',toBase:n=>`再测量${n}次，就会切换为你专属的基准。`,
+ none:'还没有测量记录',first:'先从今天的测量开始吧。',nolog:'无记录',obsOf:s=>`${s}的测量 · `,
+ start:'开始今天的测量（约90秒）',doneToday:'今天的测量已完成',doneNext:'明天见。每天在同一时段测量，比较会更准确。',redo:'想重新测量时',redoNote:'仅限没睡好、周围太吵等情况。新的结果会替换今天的记录。',redoBtn:'重新进行今天的测量',
+ sum:{all:'全域晴空万里',rain:'全域有雨，切勿勉强',part:n=>`${n}有晴天`,norm:'大致与平时持平'},
+ quit:'中止',begin:'开始',obs:'测量',
+ memT:'记忆',memD:'数字会一个一个地显示。消失后，请<b>按相同顺序</b>输入。共5轮，答对后位数会增加。',
+ memH:(t,l)=>`1/3 记忆 · 第${t}/5轮（${l}位）`,memAskH:t=>`1/3 记忆 · 第${t}/5轮`,memly:'记住这些数字',memAsk:'请按顺序输入',del:'删除',ok:'确定',
+ spdT:'处理速度',spdD:'在20秒内尽可能多地判断上下两行图形<b>相同</b>还是<b>不同</b>。答错会扣分。',spdH:'2/3 处理速度',same:'相同',diff:'不同',
+ rsnT:'推理',rsnD:'观察数字、字母或图形的排列，从4个选项中选出<b>下一个</b>。限时45秒。',rsnH:'3/3 推理',
+ done:'完成',doneH:'正在分析数据',doneN:'今天的脑天气出炉了',see:'查看结果',
+ gift:n=>`🎁 前3天可无广告使用（还剩${n}天）`,
+ ad:'广告',adWait:n=>`${n}秒后显示结果`,adGo:'查看结果 ✕',adPh:'广告位',adPh2:'在应用中，这里会显示<br>插页广告',
+ res:'今日预报',resCi:'今日脑指数',home:'返回首页',share:'分享',newBest:'刷新个人最佳！',
+ shareTxt:(ci,s)=>`今天的脑天气：脑指数${ci} · ${s} #脑天气`,copied:'已复制',
+ backQuit:'再按一次将中止测量',
+ tut:[['每天早上90秒，大脑天气预报','用三个小任务测量今天的头脑状态。'],['与平时的自己比较','不与他人比较。以你的平均为100，用从晴朗到下雨的天气来表示。'],['坚持越久越准确','测量5次后会建立你的专属基准。前3天无广告。记录只保存在设备中。']],
+ next:'下一步',skip:'跳过',go:'开始使用',
+ expBtn:n=>`查看答错的推理题解法（${n}题）`,expAns:'答案',expYou:'你的答案',expDiff:'差',exH:'推理例题',exNote:'推理题来自30多种规则，以下是典型例子。',exK:['数字排列','字母排列','图形排列']},
+'zh-Hant':{appName:'腦天氣',ciLabel:'今日腦指數（平時的自己＝100）',streak:'連續測量天數',count:'測量次數',best:'最高腦指數',advH:'今天怎麼過',
+ mapH:'14天腦內天氣圖',lgLo:'雨（低於平時）',lgHi:'晴朗（高於平時）',trendH:'腦指數走勢',trendNote:'虛線為100（平時的自己）',logH:'測量紀錄',
+ aboutH:'什麼是腦天氣',about1:'把智力測驗中常用的三個領域（工作記憶、處理速度、流體推理）做成約90秒的小任務，把每天的頭腦狀態與"平時的自己"相比，用天氣來表示。',
+ about2:'數值不是正式的IQ，也不用於醫療或診斷。測量5次以上後，最近14次的紀錄將成為基準。因熟練而慢慢上升的分數會按其上升速度扣除，所以天氣只反映"今天的狀態"。',
+ about3:'建議每天早上在同一時段測量。紀錄只儲存在這台裝置中，不會傳送到外部。',
+ testsH:'任務',tests:[['記憶','按順序複述數字 · 5輪'],['處理速度','判斷圖形列相同或不同 · 20秒'],['推理','數字、字母、圖形的下一個 · 45秒']],
+ setH:'設定',lang:'語言',auto:'跟隨裝置',theme:'顯示',light:'淺色',dark:'深色',sound:'音效',vibration:'震動',on:'開',off:'關',tutAgain:'使用教學',show:'再看一次',privacy:'隱私政策',open:'開啟',adsInfo:'廣告',adPriv:'廣告隱私設定',change:'更改',
+ adFree:n=>`還有${n}天無廣告`,adOn:'每天一次，在結果前',dataH:'資料',reset:'刪除全部紀錄',resetC:'再點一次即刪除',
+ tabToday:'今天',tabMap:'天氣圖',tabHelp:'設定',
+ dom:{mem:'記憶',spd:'處理速度',rsn:'推理'},unit:{mem:'位',spd:'題',rsn:'題'},wx:['雨','多雲','晴','晴朗'],ix:'指數',
+ date:d=>d.toLocaleDateString('zh-TW',{month:'long',day:'numeric',weekday:'short'}),md:s=>`${+s.slice(5,7)}/${+s.slice(8)}`,hr:h=>` ${h}點`,
+ sample:'目前顯示的是範例紀錄，第一次測量後會被替換。',toBase:n=>`再測量${n}次，就會切換為你專屬的基準。`,
+ none:'還沒有測量紀錄',first:'先從今天的測量開始吧。',nolog:'無紀錄',obsOf:s=>`${s}的測量 · `,
+ start:'開始今天的測量（約90秒）',doneToday:'今天的測量已完成',doneNext:'明天見。每天在同一時段測量，比較會更準確。',redo:'想重新測量時',redoNote:'僅限沒睡好、周圍太吵等情況。新的結果會替換今天的紀錄。',redoBtn:'重新進行今天的測量',
+ sum:{all:'全域晴空萬里',rain:'全域有雨，切勿勉強',part:n=>`${n}有晴天`,norm:'大致與平時持平'},
+ quit:'中止',begin:'開始',obs:'測量',
+ memT:'記憶',memD:'數字會一個一個地顯示。消失後，請<b>按相同順序</b>輸入。共5輪，答對後位數會增加。',
+ memH:(t,l)=>`1/3 記憶 · 第${t}/5輪（${l}位）`,memAskH:t=>`1/3 記憶 · 第${t}/5輪`,memly:'記住這些數字',memAsk:'請按順序輸入',del:'刪除',ok:'確定',
+ spdT:'處理速度',spdD:'在20秒內儘可能多地判斷上下兩行圖形<b>相同</b>還是<b>不同</b>。答錯會扣分。',spdH:'2/3 處理速度',same:'相同',diff:'不同',
+ rsnT:'推理',rsnD:'觀察數字、字母或圖形的排列，從4個選項中選出<b>下一個</b>。限時45秒。',rsnH:'3/3 推理',
+ done:'完成',doneH:'正在分析資料',doneN:'今天的腦天氣出爐了',see:'檢視結果',
+ gift:n=>`🎁 前3天可無廣告使用（還剩${n}天）`,
+ ad:'廣告',adWait:n=>`${n}秒後顯示結果`,adGo:'檢視結果 ✕',adPh:'廣告位',adPh2:'在應用中，這裡會顯示<br>插頁式廣告',
+ res:'今日預報',resCi:'今日腦指數',home:'返回首頁',share:'分享',newBest:'重新整理個人最佳！',
+ shareTxt:(ci,s)=>`今天的腦天氣：腦指數${ci} · ${s} #腦天氣`,copied:'已複製',
+ backQuit:'再按一次將中止測量',
+ tut:[['每天早上90秒，大腦天氣預報','用三個小任務測量今天的頭腦狀態。'],['與平時的自己比較','不與他人比較。以你的平均為100，用從晴朗到下雨的天氣來表示。'],['堅持越久越準確','測量5次後會建立你的專屬基準。前3天無廣告。紀錄只儲存在裝置中。']],
+ next:'下一步',skip:'跳過',go:'開始使用',
+ expBtn:n=>`查看答錯的推理題解法（${n}題）`,expAns:'答案',expYou:'你的答案',expDiff:'差',exH:'推理例題',exNote:'推理題來自30多種規則，以下是典型例子。',exK:['數字排列','字母排列','圖形排列']},
+de:{appName:'Kopfwetter',ciLabel:'Heutiger Hirnindex (dein Normalwert = 100)',streak:'Tage in Folge',count:'Messungen',best:'Bester Index',advH:'Tipps für heute',
+ mapH:'Hirnwetterkarte der letzten 14 Tage',lgLo:'Regen (unter normal)',lgHi:'Heiter (über normal)',trendH:'Verlauf des Hirnindex',trendNote:'Gestrichelte Linie = 100 (dein Normalwert)',logH:'Protokoll',
+ aboutH:'Was ist Kopfwetter?',about1:'Drei Bereiche, die in Intelligenztests häufig vorkommen (Arbeitsgedächtnis, Verarbeitungsgeschwindigkeit, fluides Denken), werden zu 90 Sekunden Mini-Aufgaben. Das Ergebnis wird mit deinem normalen Ich verglichen und als Wetter angezeigt.',
+ about2:'Die Werte sind kein offizieller IQ und nicht für medizinische oder diagnostische Zwecke gedacht. Ab 5 Messungen bilden deine letzten 14 Ergebnisse den Maßstab. Der stetige Zuwachs durch Übung wird herausgerechnet, sodass das Wetter nur zeigt, wie es dir heute geht.',
+ about3:'Am besten jeden Morgen zur gleichen Zeit messen. Deine Daten bleiben auf diesem Gerät und werden nirgendwohin gesendet.',
+ testsH:'Aufgaben',tests:[['Gedächtnis','Ziffern in Reihenfolge wiedergeben, 5 Runden'],['Tempo','Formenreihen gleich oder verschieden, 20 s'],['Logik','Was kommt als Nächstes: Zahlen, Buchstaben, Formen, 45 s']],
+ setH:'Einstellungen',lang:'Sprache',auto:'Wie Gerät',theme:'Darstellung',light:'Hell',dark:'Dunkel',sound:'Töne',vibration:'Vibration',on:'An',off:'Aus',tutAgain:'Einführung',show:'Erneut ansehen',privacy:'Datenschutzerklärung',open:'Öffnen',adsInfo:'Werbung',adPriv:'Datenschutz für Werbung',change:'Ändern',
+ adFree:n=>`Noch ${n} ${n>1?'Tage':'Tag'} werbefrei`,adOn:'Einmal täglich vor dem Ergebnis',dataH:'Daten',reset:'Alle Daten löschen',resetC:'Zum Löschen erneut tippen',
+ tabToday:'Heute',tabMap:'Karte',tabHelp:'Einstellungen',
+ dom:{mem:'Gedächtnis',spd:'Tempo',rsn:'Logik'},unit:{mem:' Ziffern',spd:' Pkt.',rsn:' Pkt.'},wx:['Regen','Bewölkt','Sonnig','Heiter'],ix:'Index',
+ date:d=>d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'}),md:s=>`${+s.slice(8)}.${+s.slice(5,7)}.`,hr:h=>` ${h} Uhr`,
+ sample:'Dies sind Beispieldaten. Deine erste Messung ersetzt sie.',toBase:n=>`Noch ${n} ${n>1?'Messungen':'Messung'}, dann gilt dein persönlicher Maßstab.`,
+ none:'Noch keine Messungen',first:'Starte mit der heutigen Messung.',nolog:'Keine Einträge',obsOf:s=>`Messung vom ${s} · `,
+ start:'Heutige Messung starten (90 s)',doneToday:'Heutige Messung erledigt',doneNext:'Bis morgen. Wer jeden Tag zur gleichen Zeit misst, kann fairer vergleichen.',redo:'Neu messen?',redoNote:'Nur bei schlechten Bedingungen (kein Schlaf, lauter Raum). Das neue Ergebnis ersetzt das heutige.',redoBtn:'Heutige Messung wiederholen',
+ sum:{all:'Überall strahlend heiter',rain:'Überall Regen. Lass es ruhig angehen',part:n=>`Sonnige Abschnitte bei ${n}`,norm:'Weitgehend wie üblich'},
+ quit:'Abbrechen',begin:'Start',obs:'Messung',
+ memT:'Gedächtnis',memD:'Ziffern erscheinen nacheinander. Wenn sie verschwinden, gib sie <b>in derselben Reihenfolge</b> ein. 5 Runden; bei richtiger Antwort wird die Zahl länger.',
+ memH:(t,l)=>`1/3 Gedächtnis · Runde ${t}/5 (${l} Ziffern)`,memAskH:t=>`1/3 Gedächtnis · Runde ${t}/5`,memly:'Merke dir die Ziffern',memAsk:'Gib die Ziffern der Reihe nach ein',del:'Löschen',ok:'OK',
+ spdT:'Tempo',spdD:'Entscheide, ob die beiden Formenreihen <b>gleich</b> oder <b>verschieden</b> sind – so viele wie möglich in 20 Sekunden. Fehler kosten einen Punkt.',spdH:'2/3 Tempo',same:'Gleich',diff:'Verschieden',
+ rsnT:'Logik',rsnD:'Sieh dir eine Reihe aus Zahlen, Buchstaben oder Formen an und wähle aus 4 Antworten, <b>was als Nächstes kommt</b>. 45 Sekunden.',rsnH:'3/3 Logik',
+ done:'Fertig',doneH:'Daten werden ausgewertet',doneN:'Dein Hirnwetter für heute ist da',see:'Ergebnis ansehen',
+ gift:n=>`🎁 Die ersten 3 Tage ohne Werbung (noch ${n} ${n>1?'Tage':'Tag'})`,
+ ad:'Werbung',adWait:n=>`Ergebnis in ${n} s`,adGo:'Ergebnis ansehen ✕',adPh:'Werbefläche',adPh2:'In der App erscheint hier<br>eine Vollbildanzeige',
+ res:'Heutige Vorhersage',resCi:'Heutiger Hirnindex',home:'Start',share:'Teilen',newBest:'Neuer Bestwert!',
+ shareTxt:(ci,s)=>`Mein Kopfwetter heute: Index ${ci}, ${s} #Kopfwetter`,copied:'Kopiert',
+ backQuit:'Nochmals zurück, um die Messung abzubrechen',
+ tut:[['90 Sekunden Hirnwetter am Morgen','Drei Mini-Aufgaben messen, wie fit dein Kopf heute ist.'],['Verglichen mit deinem normalen Ich','Kein Vergleich mit anderen. Dein Durchschnitt ist 100, angezeigt als Wetter von Regen bis heiter.'],['Je länger, desto genauer','Nach 5 Messungen hast du einen persönlichen Maßstab. Die ersten 3 Tage ohne Werbung. Deine Daten bleiben auf dem Gerät.']],
+ next:'Weiter',skip:'Überspringen',go:'Los geht’s',
+ expBtn:n=>`Lösungsweg für ${n>1?'die verpassten Logikaufgaben':'die verpasste Logikaufgabe'} (${n})`,expAns:'Lösung',expYou:'Deine Antwort',expDiff:'Abstände',exH:'Beispiele für Logikaufgaben',exNote:'Die Logikaufgaben stammen aus über 30 Regeln. Hier typische Beispiele.',exK:['Zahlen','Buchstaben','Formen']},
+es:{appName:'Clima Mental',ciLabel:'Índice cerebral de hoy (tu normal = 100)',streak:'Días seguidos',count:'Mediciones',best:'Mejor índice',advH:'Consejos para hoy',
+ mapH:'Mapa del clima mental de 14 días',lgLo:'Lluvia (por debajo de lo normal)',lgHi:'Despejado (por encima)',trendH:'Evolución del índice',trendNote:'Línea punteada = 100 (tu normal)',logH:'Registro',
+ aboutH:'¿Qué es Clima Mental?',about1:'Convierte tres áreas habituales en los tests de inteligencia (memoria de trabajo, velocidad de procesamiento y razonamiento fluido) en mini tareas de unos 90 segundos, y muestra cómo está tu mente comparada con tu yo de siempre, en forma de pronóstico del tiempo.',
+ about2:'Los valores no son un CI oficial ni tienen uso médico o diagnóstico. A partir de 5 mediciones, tus últimos 14 resultados forman la referencia, y se descuenta la mejora constante que da la práctica, así que el pronóstico refleja solo cómo estás hoy.',
+ about3:'Lo ideal es medir cada mañana a la misma hora. Tus datos se quedan en este dispositivo y nunca se envían a ningún sitio.',
+ testsH:'Tareas',tests:[['Memoria','Repetir dígitos en orden, 5 rondas'],['Velocidad','Filas de formas iguales o distintas, 20 s'],['Razonamiento','Qué sigue: números, letras, formas, 45 s']],
+ setH:'Ajustes',lang:'Idioma',auto:'Según el dispositivo',theme:'Apariencia',light:'Claro',dark:'Oscuro',sound:'Sonidos',vibration:'Vibración',on:'Sí',off:'No',tutAgain:'Tutorial',show:'Ver de nuevo',privacy:'Política de privacidad',open:'Abrir',adsInfo:'Anuncios',adPriv:'Privacidad de anuncios',change:'Cambiar',
+ adFree:n=>`Sin anuncios ${n} ${n>1?'días':'día'} más`,adOn:'Una vez al día antes del resultado',dataH:'Datos',reset:'Borrar todos los registros',resetC:'Toca otra vez para borrar',
+ tabToday:'Hoy',tabMap:'Mapa',tabHelp:'Ajustes',
+ dom:{mem:'Memoria',spd:'Velocidad',rsn:'Razonamiento'},unit:{mem:' dígitos',spd:' ptos',rsn:' ptos'},wx:['Lluvia','Nublado','Soleado','Despejado'],ix:'índice',
+ date:d=>d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}),md:s=>`${+s.slice(8)}/${+s.slice(5,7)}`,hr:h=>` ${h}:00`,
+ sample:'Estos son registros de ejemplo. Tu primera medición los reemplazará.',toBase:n=>`Te ${n>1?'faltan':'falta'} ${n} ${n>1?'mediciones':'medición'} para tener tu referencia personal.`,
+ none:'Aún no hay mediciones',first:'Empieza con la medición de hoy.',nolog:'Sin registros',obsOf:s=>`Medición del ${s} · `,
+ start:'Empezar la medición de hoy (90 s)',doneToday:'Medición de hoy completada',doneNext:'Hasta mañana. Medir cada día a la misma hora hace la comparación más justa.',redo:'¿Quieres repetirla?',redoNote:'Solo si las condiciones fueron malas (sin dormir, mucho ruido). El nuevo resultado reemplazará al de hoy.',redoBtn:'Repetir la medición de hoy',
+ sum:{all:'Cielo despejado en todas partes',rain:'Lluvia general. Tómatelo con calma',part:n=>`Claros en ${n}`,norm:'Más o menos lo normal'},
+ quit:'Salir',begin:'Empezar',obs:'Medición',
+ memT:'Memoria',memD:'Aparecerán dígitos uno a uno. Cuando desaparezcan, escríbelos <b>en el mismo orden</b>. 5 rondas; si aciertas, la serie se alarga.',
+ memH:(t,l)=>`1/3 Memoria · ronda ${t}/5 (${l} dígitos)`,memAskH:t=>`1/3 Memoria · ronda ${t}/5`,memly:'Recuerda los dígitos',memAsk:'Escribe los dígitos en orden',del:'Borrar',ok:'OK',
+ spdT:'Velocidad',spdD:'Decide si las dos filas de formas son <b>iguales</b> o <b>distintas</b>, tantas veces como puedas en 20 segundos. Cada error resta un punto.',spdH:'2/3 Velocidad',same:'Iguales',diff:'Distintas',
+ rsnT:'Razonamiento',rsnD:'Observa una serie de números, letras o formas y elige entre 4 opciones <b>lo que viene después</b>. 45 segundos.',rsnH:'3/3 Razonamiento',
+ done:'Listo',doneH:'Analizando tus datos',doneN:'Ya está tu clima mental de hoy',see:'Ver resultados',
+ gift:n=>`🎁 Sin anuncios los 3 primeros días (${n>1?'quedan':'queda'} ${n} ${n>1?'días':'día'})`,
+ ad:'Anuncio',adWait:n=>`Resultados en ${n} s`,adGo:'Ver resultados ✕',adPh:'Espacio publicitario',adPh2:'En la app, aquí aparece<br>un anuncio a pantalla completa',
+ res:'Pronóstico de hoy',resCi:'Índice cerebral de hoy',home:'Inicio',share:'Compartir',newBest:'¡Nuevo récord personal!',
+ shareTxt:(ci,s)=>`Mi clima mental de hoy: índice ${ci}, ${s} #ClimaMental`,copied:'Copiado',
+ backQuit:'Pulsa atrás otra vez para salir de la medición',
+ tut:[['90 segundos de pronóstico mental','Tres mini tareas miden lo despejada que está tu mente hoy.'],['Comparado con tu yo de siempre','Sin rankings con otras personas. Tu media es 100 y se muestra como el tiempo, de lluvia a despejado.'],['Más preciso cada día','Tras 5 mediciones tendrás una referencia personal. Sin anuncios los 3 primeros días. Tus datos se quedan en el dispositivo.']],
+ next:'Siguiente',skip:'Omitir',go:'Empezar',
+ expBtn:n=>`Cómo resolver ${n>1?'las preguntas':'la pregunta'} de razonamiento que fallaste (${n})`,expAns:'Respuesta',expYou:'Tu respuesta',expDiff:'Saltos',exH:'Ejemplos de razonamiento',exNote:'Las preguntas salen de más de 30 reglas. Estos son ejemplos típicos.',exK:['Números','Letras','Formas']},
+pt:{appName:'Clima Mental',ciLabel:'Índice cerebral de hoje (seu normal = 100)',streak:'Dias seguidos',count:'Medições',best:'Melhor índice',advH:'Dicas para hoje',
+ mapH:'Mapa do clima mental de 14 dias',lgLo:'Chuva (abaixo do normal)',lgHi:'Céu limpo (acima)',trendH:'Evolução do índice',trendNote:'Linha pontilhada = 100 (seu normal)',logH:'Registro',
+ aboutH:'O que é o Clima Mental?',about1:'Transforma três áreas comuns em testes de inteligência (memória de trabalho, velocidade de processamento e raciocínio fluido) em minitarefas de cerca de 90 segundos e mostra como está sua mente em comparação com você mesmo, em forma de previsão do tempo.',
+ about2:'Os valores não são um QI oficial e não têm uso médico ou diagnóstico. A partir de 5 medições, seus últimos 14 resultados viram a referência, e o ganho constante que vem da prática é descontado, então a previsão mostra só como você está hoje.',
+ about3:'O ideal é medir toda manhã no mesmo horário. Seus dados ficam neste aparelho e nunca são enviados para lugar nenhum.',
+ testsH:'Tarefas',tests:[['Memória','Repetir dígitos em ordem, 5 rodadas'],['Velocidade','Fileiras de formas iguais ou diferentes, 20 s'],['Raciocínio','O que vem depois: números, letras, formas, 45 s']],
+ setH:'Ajustes',lang:'Idioma',auto:'Padrão do aparelho',theme:'Aparência',light:'Claro',dark:'Escuro',sound:'Sons',vibration:'Vibração',on:'Ligado',off:'Desligado',tutAgain:'Tutorial',show:'Ver de novo',privacy:'Política de privacidade',open:'Abrir',adsInfo:'Anúncios',adPriv:'Privacidade de anúncios',change:'Alterar',
+ adFree:n=>`Sem anúncios por mais ${n} ${n>1?'dias':'dia'}`,adOn:'Uma vez por dia antes do resultado',dataH:'Dados',reset:'Apagar todos os registros',resetC:'Toque de novo para apagar',
+ tabToday:'Hoje',tabMap:'Mapa',tabHelp:'Ajustes',
+ dom:{mem:'Memória',spd:'Velocidade',rsn:'Raciocínio'},unit:{mem:' dígitos',spd:' pts',rsn:' pts'},wx:['Chuva','Nublado','Ensolarado','Céu limpo'],ix:'índice',
+ date:d=>d.toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'}),md:s=>`${+s.slice(8)}/${+s.slice(5,7)}`,hr:h=>` ${h}h`,
+ sample:'Estes são registros de exemplo. Sua primeira medição vai substituí-los.',toBase:n=>`${n>1?'Faltam':'Falta'} ${n} ${n>1?'medições':'medição'} para ter sua referência pessoal.`,
+ none:'Nenhuma medição ainda',first:'Comece pela medição de hoje.',nolog:'Sem registros',obsOf:s=>`Medição de ${s} · `,
+ start:'Começar a medição de hoje (90 s)',doneToday:'Medição de hoje concluída',doneNext:'Até amanhã. Medir todo dia no mesmo horário deixa a comparação mais justa.',redo:'Quer refazer?',redoNote:'Só se as condições foram ruins (sem dormir, muito barulho). O novo resultado substituirá o de hoje.',redoBtn:'Refazer a medição de hoje',
+ sum:{all:'Céu limpo em todas as áreas',rain:'Chuva geral. Vá com calma',part:n=>`Sol em ${n}`,norm:'Praticamente o normal'},
+ quit:'Sair',begin:'Começar',obs:'Medição',
+ memT:'Memória',memD:'Dígitos aparecem um de cada vez. Quando sumirem, digite-os <b>na mesma ordem</b>. 5 rodadas; se acertar, a sequência aumenta.',
+ memH:(t,l)=>`1/3 Memória · rodada ${t}/5 (${l} dígitos)`,memAskH:t=>`1/3 Memória · rodada ${t}/5`,memly:'Memorize os dígitos',memAsk:'Digite os dígitos em ordem',del:'Apagar',ok:'OK',
+ spdT:'Velocidade',spdD:'Decida se as duas fileiras de formas são <b>iguais</b> ou <b>diferentes</b>, o máximo de vezes que puder em 20 segundos. Cada erro tira um ponto.',spdH:'2/3 Velocidade',same:'Iguais',diff:'Diferentes',
+ rsnT:'Raciocínio',rsnD:'Veja uma sequência de números, letras ou formas e escolha entre 4 opções <b>o que vem depois</b>. 45 segundos.',rsnH:'3/3 Raciocínio',
+ done:'Pronto',doneH:'Analisando seus dados',doneN:'Seu clima mental de hoje está pronto',see:'Ver resultados',
+ gift:n=>`🎁 Sem anúncios nos 3 primeiros dias (${n>1?'faltam':'falta'} ${n} ${n>1?'dias':'dia'})`,
+ ad:'Anúncio',adWait:n=>`Resultados em ${n} s`,adGo:'Ver resultados ✕',adPh:'Espaço de anúncio',adPh2:'No app, aqui aparece<br>um anúncio em tela cheia',
+ res:'Previsão de hoje',resCi:'Índice cerebral de hoje',home:'Início',share:'Compartilhar',newBest:'Novo recorde pessoal!',
+ shareTxt:(ci,s)=>`Meu clima mental hoje: índice ${ci}, ${s} #ClimaMental`,copied:'Copiado',
+ backQuit:'Toque em voltar de novo para sair da medição',
+ tut:[['90 segundos de previsão mental','Três minitarefas medem como sua mente está hoje.'],['Comparado com você mesmo','Sem ranking com outras pessoas. Sua média é 100, mostrada como o tempo, de chuva a céu limpo.'],['Mais preciso a cada dia','Depois de 5 medições você ganha uma referência pessoal. Sem anúncios nos 3 primeiros dias. Seus dados ficam no aparelho.']],
+ next:'Próximo',skip:'Pular',go:'Começar',
+ expBtn:n=>`Como resolver ${n>1?'as questões':'a questão'} de raciocínio que você errou (${n})`,expAns:'Resposta',expYou:'Sua resposta',expDiff:'Saltos',exH:'Exemplos de raciocínio',exNote:'As questões vêm de mais de 30 regras. Estes são exemplos típicos.',exK:['Números','Letras','Formas']},
+ru:{appName:'Погода мозга',ciLabel:'Индекс мозга сегодня (ваш обычный уровень = 100)',streak:'Дней подряд',count:'Замеров',best:'Лучший индекс',advH:'Советы на сегодня',
+ mapH:'Карта погоды мозга за 14 дней',lgLo:'Дождь (ниже обычного)',lgHi:'Ясно (выше обычного)',trendH:'Динамика индекса',trendNote:'Пунктир = 100 (ваш обычный уровень)',logH:'Журнал',
+ aboutH:'Что такое «Погода мозга»?',about1:'Три области, которые часто используют в тестах интеллекта (рабочая память, скорость обработки, подвижный интеллект), превращены в мини-задания на 90 секунд. Результат сравнивается с вашим обычным уровнем и показывается как прогноз погоды.',
+ about2:'Это не официальный IQ, и приложение не предназначено для медицинских или диагностических целей. После 5 замеров базой становятся ваши последние 14 результатов, а постепенный рост от привыкания к заданиям вычитается, поэтому прогноз отражает только ваше состояние сегодня.',
+ about3:'Лучше всего проходить замер каждое утро в одно и то же время. Данные хранятся только на этом устройстве и никуда не отправляются.',
+ testsH:'Задания',tests:[['Память','Повторить цифры по порядку, 5 раундов'],['Скорость','Ряды фигур: одинаковые или разные, 20 с'],['Логика','Что дальше: числа, буквы, фигуры, 45 с']],
+ setH:'Настройки',lang:'Язык',auto:'Как на устройстве',theme:'Оформление',light:'Светлое',dark:'Тёмное',sound:'Звуки',vibration:'Вибрация',on:'Вкл.',off:'Выкл.',tutAgain:'Обучение',show:'Показать снова',privacy:'Политика конфиденциальности',open:'Открыть',adsInfo:'Реклама',adPriv:'Конфиденциальность рекламы',change:'Изменить',
+ adFree:n=>`Без рекламы ещё ${n} ${RU(n,'день','дня','дней')}`,adOn:'Раз в день перед результатом',dataH:'Данные',reset:'Удалить все записи',resetC:'Нажмите ещё раз, чтобы удалить',
+ tabToday:'Сегодня',tabMap:'Карта',tabHelp:'Настройки',
+ dom:{mem:'Память',spd:'Скорость',rsn:'Логика'},unit:{mem:' цифр',spd:' б.',rsn:' б.'},wx:['Дождь','Облачно','Солнечно','Ясно'],ix:'индекс',
+ date:d=>d.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'short'}),md:s=>`${s.slice(8)}.${s.slice(5,7)}`,hr:h=>` ${h}:00`,
+ sample:'Это примерные записи. Ваш первый замер их заменит.',toBase:n=>`Ещё ${n} ${RU(n,'замер','замера','замеров')} — и включится ваша личная база.`,
+ none:'Замеров пока нет',first:'Начните с сегодняшнего замера.',nolog:'Записей нет',obsOf:s=>`Замер ${s} · `,
+ start:'Начать замер (90 с)',doneToday:'Сегодняшний замер готов',doneNext:'До завтра. Если проходить замер в одно и то же время, сравнение будет честнее.',redo:'Нужно перепройти?',redoNote:'Только если условия были плохими (не выспались, шумно). Новый результат заменит сегодняшний.',redoBtn:'Перепройти сегодняшний замер',
+ sum:{all:'Ясно повсюду',rain:'Повсеместно дождь. Не перенапрягайтесь',part:n=>`Прояснения: ${n}`,norm:'В целом как обычно'},
+ quit:'Выйти',begin:'Начать',obs:'Замер',
+ memT:'Память',memD:'Цифры появляются по одной. Когда они исчезнут, введите их <b>в том же порядке</b>. 5 раундов; при верном ответе цифр становится больше.',
+ memH:(t,l)=>`1/3 Память · раунд ${t}/5 (${l} ${RU(l,'цифра','цифры','цифр')})`,memAskH:t=>`1/3 Память · раунд ${t}/5`,memly:'Запомните цифры',memAsk:'Введите цифры по порядку',del:'Стереть',ok:'ОК',
+ spdT:'Скорость',spdD:'Решите, <b>одинаковые</b> или <b>разные</b> два ряда фигур, — как можно больше раз за 20 секунд. За ошибку снимается балл.',spdH:'2/3 Скорость',same:'Одинаковые',diff:'Разные',
+ rsnT:'Логика',rsnD:'Посмотрите на ряд чисел, букв или фигур и выберите из 4 вариантов, <b>что будет дальше</b>. 45 секунд.',rsnH:'3/3 Логика',
+ done:'Готово',doneH:'Анализируем данные',doneN:'Погода мозга на сегодня готова',see:'Смотреть результат',
+ gift:n=>`🎁 Первые 3 дня без рекламы (осталось ${n} ${RU(n,'день','дня','дней')})`,
+ ad:'Реклама',adWait:n=>`Результат через ${n} с`,adGo:'Смотреть результат ✕',adPh:'Место для рекламы',adPh2:'В приложении здесь<br>показывается полноэкранная реклама',
+ res:'Прогноз на сегодня',resCi:'Индекс мозга сегодня',home:'На главную',share:'Поделиться',newBest:'Новый личный рекорд!',
+ shareTxt:(ci,s)=>`Погода мозга сегодня: индекс ${ci}, ${s} #ПогодаМозга`,copied:'Скопировано',
+ backQuit:'Нажмите «назад» ещё раз, чтобы выйти из замера',
+ tut:[['90 секунд прогноза для мозга','Три мини-задания покажут, насколько ясная у вас сегодня голова.'],['Сравнение с самим собой','Никаких рейтингов с другими. Ваш средний уровень — 100, он показан как погода от дождя до ясного неба.'],['Чем дольше, тем точнее','После 5 замеров появится личная база. Первые 3 дня без рекламы. Данные остаются на устройстве.']],
+ next:'Далее',skip:'Пропустить',go:'Начать',
+ expBtn:n=>`Как решать задания на логику с ошибками (${n})`,expAns:'Ответ',expYou:'Ваш ответ',expDiff:'Шаги',exH:'Примеры заданий на логику',exNote:'Задания строятся по более чем 30 правилам. Вот типичные примеры.',exK:['Числа','Буквы','Фигуры']}};
+
 
 /* ================= daily tips =================
    Each condition has several variants; the variant is picked by date so it stays the same all day and changes day to day. */
@@ -330,13 +585,290 @@ en:{
  weekend:[['A weekend for your brain','Hobbies and walks give your mind a change of scene.']],
  up:[['Up from yesterday','Your index rose since yesterday. What did you do differently?']],
  down:[['Down from yesterday','Sleep, food or stress? Go easy on yourself today.']],
- streak:n=>[`${n}-day streak!`,'The longer you keep going, the more accurate your baseline gets.']}};
+ streak:n=>[`${n}-day streak!`,'The longer you keep going, the more accurate your baseline gets.']},
+ko:{
+ combo:{
+  best:[['오늘은 뇌의 쾌청일','기억·속도·추론 모두 좋습니다. 가장 어려운 일이나 공부를 오늘로 가져오세요.'],['절호조 예보','평소 미뤄 두던 어려운 과제에 손을 댄다면 오늘입니다.'],['머리가 맑게 개는 하루','새로운 것을 배우기 시작하거나 기획을 정리하는 등 "공격"의 일정에 어울립니다.']],
+  rest:[['휴식일의 기미','전체적으로 낮습니다. 수면, 수분, 가벼운 산책으로 회복을 우선하세요.'],['오늘은 충전일','무리해서 버티기보다 일찍 쉬고 내일을 대비하는 편이 결과적으로 효율적입니다.'],['절전 모드로','할 일을 세 가지로 줄이고 나머지는 내일로 미루세요.']],
+  study:[['공부하기 좋은 날','기억력과 사고력이 모두 좋습니다. 자격증·외국어 공부를 진행할 기회.'],['인풋의 호기','책이나 자료를 읽고 이해하고 요점을 외우는 데 적합합니다.']],
+  routine:[['손을 움직이는 일에 적합','속도는 나지만 추론은 잠시 쉬는 중. 판단이 적은 작업을 처리하세요.'],['작업은 척척, 판단은 신중하게','빠르게 처리할 수 있는 날이지만, 망설여지는 판단은 누군가와 상의한 뒤에.']],
+  deep:[['깊이 생각하는 날','속도보다 깊이의 날. 시간을 들여 한 가지 문제에 몰두하세요.'],['천천히 꼼꼼하게','생각하는 힘은 충분합니다. 서두르지 말고 하나씩 확실히 진행하면 성과가 납니다.']],
+  focus:[['한 가지에 집중','기억력도 속도도 낮은 편. 멀티태스킹을 피하고 한 번에 하나만.'],['알림을 꺼 보세요','머릿속 메모장이 작은 날. 방해를 줄이기만 해도 편해집니다.']]},
+ rHi:[['생각하는 일은 오늘이 기회','기획·설계·어려운 판단 등 머리를 쓰는 과제를 먼저 처리하세요.'],['번뜩임이 나오기 쉬운 날','막혀 있던 문제를 오늘 다시 생각해 보면 실마리가 보일지도.'],['전략을 짜는 날','계획 재검토나 순서 정하기 등 전체를 내다보는 일이 어울립니다.']],
+ rLo:[['큰 결정은 내일로','추론이 평소보다 둔합니다. 중요한 판단이나 계약은 하룻밤 두는 것이 안전합니다.'],['체크리스트를 쓰세요','생각하기보다 절차를 따르는 편이 확실한 날. 평소의 방식에 기대세요.'],['망설여지면 물어보기','혼자 떠안지 말고 상의하며 진행하면 판단 실수를 막을 수 있습니다.']],
+ mHi:[['외우는 일에 적합한 날','외국어·암기·여러 작업의 병행도 오늘이라면 비교적 순조롭습니다.'],['사람 이름을 외울 기회','처음 만나는 사람과의 약속이나 새 정보를 익히는 작업에 적합합니다.'],['동시 진행도 해내는 날','여러 작업을 병행해도 헷갈리지 않는 컨디션입니다.']],
+ mLo:[['메모를 내 편으로','머릿속에 담을 수 있는 양이 적은 날. 지시나 일정은 바로 적고 동시 진행을 줄이세요.'],['리마인더 활용','잊어버리거나 깜빡하지 않게 주의. 일정에는 알람을 맞춰 두면 안심입니다.'],['한 번에 하나씩','작업을 잘게 나누고 끝나면 다음으로. 병행 작업은 줄이세요.']],
+ sHi:[['단순 작업을 한꺼번에','메일 답장·입력 작업·집안일 등 손이 많이 가는 일이 잘 진행됩니다.'],['템포 좋게 나아가는 날','쌓여 있는 작은 일들을 닥치는 대로 정리하세요.'],['반응이 빠른 날','대화나 회의에서도 리듬감 있게 주고받을 수 있겠습니다.']],
+ sLo:[['속도 승부는 피하세요','반응이 느린 편입니다. 마감 일보다 확인이나 검토를 천천히 꼼꼼하게.'],['운전이나 이동은 여유 있게','반응이 평소보다 느립니다. 서두르지 말고 시간 여유를 둔 일정으로.'],['일정을 꽉 채우지 않기','다음 일정까지 여백을 두면 조급함으로 인한 실수를 막을 수 있습니다.']],
+ norm:[['평소대로 운행','모든 영역이 평소대로. 평소의 페이스로 진행해도 괜찮습니다.'],['안정된 하루','큰 파도는 없습니다. 습관으로 하는 일을 꾸준히 이어 가기에 최적입니다.'],['평소대로 괜찮아요','특별한 대책은 필요 없습니다. 예정대로 진행하세요.'],['쌓아 가는 날','컨디션은 평년 수준. 작은 전진을 쌓는 날로 삼으세요.']],
+ morning:[['아침 중에 중요한 일을','머리가 가장 잘 돌아가는 때는 기상 후 2~4시간이라고 합니다.'],['아침 햇빛을 쬐세요','체내 시계가 맞춰져 밤의 수면과 다음 날 아침의 컨디션이 좋아집니다.']],
+ afternoon:[['점심 후 졸음 주의','오후 이른 시간에는 집중력이 떨어지기 쉬우니 가벼운 작업을 넣어 두면 좋습니다.']],
+ evening:[['밤의 측정은 조금 낮게 나오기 쉬움','하루의 피로가 나오는 시간대입니다. 비교하려면 매일 같은 시간에 측정하는 것을 추천합니다.'],['오늘 밤은 푹 주무세요','내일의 날씨는 오늘 밤의 수면으로 정해집니다.']],
+ weekend:[['주말은 뇌의 휴일로도','취미나 산책 등 평소와 다른 자극이 기분 전환이 됩니다.']],
+ up:[['어제보다 상승','뇌지수가 어제보다 올랐습니다. 어제의 하루를 떠올려 보세요.']],
+ down:[['어제보다 하락','수면·식사·스트레스에 짐작 가는 곳은 없나요? 무리는 금물입니다.']],
+ streak:n=>[`${n}일 연속 측정!`,'계속할수록 "평소의 나" 기준이 정확해집니다.']},
+'zh-Hans':{
+ combo:{
+  best:[['今天是大脑的晴朗日','记忆、速度、推理都状态良好。把最难的工作或学习放到今天吧。'],['状态绝佳的预报','如果要着手平时总往后拖的难题，就是今天。'],['头脑清晰的一天','适合开始学习新东西、整理企划等"主动出击"的安排。']],
+  rest:[['有休息日的迹象','整体偏低。优先通过睡眠、补水和轻松散步来恢复。'],['今天是充电日','与其硬撑，不如早点休息为明天做准备，结果反而更高效。'],['切换到节能模式','把要做的事缩减到三件，其余的留到明天。']],
+  study:[['最适合学习的一天','记忆力和思考力都在线。推进考证、语言学习的好机会。'],['输入的好时机','适合阅读书籍和资料、理解并记住要点。']],
+  routine:[['适合动手的工作','速度不错，但推理在休息。处理需要判断较少的工作吧。'],['做事利落，判断谨慎','能快速处理事情的一天，但拿不准的判断先找人商量。']],
+  deep:[['深入思考的一天','今天重深度而非速度。花时间专注于一个问题。'],['慢慢来，细心做','思考力足够。不急不躁、一步一步确实推进，就会有成果。']],
+  focus:[['专注于一件事','记忆和速度都偏弱。避免多任务，一次只做一件。'],['试着关掉通知','今天脑中的便签本偏小。只要减少打扰就会轻松很多。']]},
+ rHi:[['今天是动脑工作的好机会','先处理企划、设计、困难的判断等需要动脑的任务。'],['容易灵光一现的一天','把卡住的问题今天再想一遍，也许能找到突破口。'],['制定战略的一天','适合重新审视计划、安排流程等需要纵观全局的工作。']],
+ rLo:[['重大决定留到明天','推理比平时迟钝。重要的判断或合同放一晚再定更稳妥。'],['使用检查清单','今天按步骤来比自己琢磨更可靠。依靠平时的套路吧。'],['拿不准就问人','不要一个人扛着，边商量边推进可以避免判断失误。']],
+ mHi:[['适合记东西的一天','语言、背诵、多项任务并行，今天都相对顺利。'],['记住别人名字的好机会','适合与初次见面的人会面，或学习新信息的工作。'],['也能同时推进多件事','即使几项工作并行，也不容易混乱的状态。']],
+ mLo:[['让笔记成为帮手','脑中能存放的东西偏少。指示和安排马上写下来，减少同时进行的事。'],['善用提醒','小心遗忘和疏忽。给日程设好闹钟会更安心。'],['一次一件','把工作切成小块，做完一块再做下一块。少做并行任务。']],
+ sHi:[['一口气处理简单工作','回邮件、录入、家务等需要大量操作的事情会很顺利。'],['节奏明快的一天','把积压的小任务一件接一件地清掉吧。'],['反应很快的一天','聊天和开会时也能应对自如。']],
+ sLo:[['避免拼速度','反应偏慢。与其赶截止日期，不如慢慢地仔细确认和复查。'],['开车出行要留余地','反应比平时慢。不要着急，安排留有余地的日程。'],['不要把日程排得太满','在下一个安排之前留出空当，可以避免因慌张而出错。']],
+ norm:[['正常运转','各方面都和平时一样。按平常的节奏进行就好。'],['平稳的一天','没有大的起伏。最适合坚持日常习惯。'],['照常就好','不需要特别的对策。按计划进行吧。'],['积累的一天','状态与平时持平。把今天当作积累小进步的日子吧。']],
+ morning:[['趁早上做重要的事','据说起床后2到4小时是头脑最灵活的时候。'],['晒晒早晨的阳光','生物钟会被校准，晚上的睡眠和第二天早上的状态都会变好。']],
+ afternoon:[['午饭后小心犯困','下午早些时候注意力容易下降，安排一些轻松的工作会更好。']],
+ evening:[['晚上测量往往偏低','这是一天的疲劳显现的时段。想比较的话，建议每天在同一时间测量。'],['今晚好好睡一觉','明天的天气取决于今晚的睡眠。']],
+ weekend:[['周末也让大脑放个假','兴趣爱好、散步等与平时不同的刺激能帮你转换心情。']],
+ up:[['比昨天上升','脑指数比昨天高了。回想一下昨天是怎么过的吧。']],
+ down:[['比昨天下降','睡眠、饮食、压力，有没有想到什么原因？切勿勉强。']],
+ streak:n=>[`连续测量${n}天！`,'坚持越久，"平时的自己"这个基准就越准确。']},
+'zh-Hant':{
+ combo:{
+  best:[['今天是大腦的晴朗日','記憶、速度、推理都狀態良好。把最難的工作或學習放到今天吧。'],['狀態絕佳的預報','如果要著手平時總往後拖的難題，就是今天。'],['頭腦清晰的一天','適合開始學習新東西、整理企劃等"主動出擊"的安排。']],
+  rest:[['有休息日的跡象','整體偏低。優先透過睡眠、補水和輕鬆散步來恢復。'],['今天是充電日','與其硬撐，不如早點休息為明天做準備，結果反而更高效。'],['切換到節能模式','把要做的事縮減到三件，其餘的留到明天。']],
+  study:[['最適合學習的一天','記憶力和思考力都線上。推進考證、語言學習的好機會。'],['輸入的好時機','適合閱讀書籍和資料、理解並記住要點。']],
+  routine:[['適合動手的工作','速度不錯，但推理在休息。處理需要判斷較少的工作吧。'],['做事利落，判斷謹慎','能快速處理事情的一天，但拿不準的判斷先找人商量。']],
+  deep:[['深入思考的一天','今天重深度而非速度。花時間專注於一個問題。'],['慢慢來，細心做','思考力足夠。不急不躁、一步一步確實推進，就會有成果。']],
+  focus:[['專注於一件事','記憶和速度都偏弱。避免多工，一次只做一件。'],['試著關掉通知','今天腦中的便籤本偏小。只要減少打擾就會輕鬆很多。']]},
+ rHi:[['今天是動腦工作的好機會','先處理企劃、設計、困難的判斷等需要動腦的任務。'],['容易靈光一現的一天','把卡住的問題今天再想一遍，也許能找到突破口。'],['制定戰略的一天','適合重新審視計劃、安排流程等需要縱觀全域性的工作。']],
+ rLo:[['重大決定留到明天','推理比平時遲鈍。重要的判斷或合同放一晚再定更穩妥。'],['使用檢查清單','今天按步驟來比自己琢磨更可靠。依靠平時的套路吧。'],['拿不準就問人','不要一個人扛著，邊商量邊推進可以避免判斷失誤。']],
+ mHi:[['適合記東西的一天','語言、背誦、多項任務並行，今天都相對順利。'],['記住別人名字的好機會','適合與初次見面的人會面，或學習新資訊的工作。'],['也能同時推進多件事','即使幾項工作並行，也不容易混亂的狀態。']],
+ mLo:[['讓筆記成為幫手','腦中能存放的東西偏少。指示和安排馬上寫下來，減少同時進行的事。'],['善用提醒','小心遺忘和疏忽。給日程設好鬧鐘會更安心。'],['一次一件','把工作切成小塊，做完一塊再做下一塊。少做並行任務。']],
+ sHi:[['一口氣處理簡單工作','回郵件、錄入、家務等需要大量操作的事情會很順利。'],['節奏明快的一天','把積壓的小任務一件接一件地清掉吧。'],['反應很快的一天','聊天和開會時也能應對自如。']],
+ sLo:[['避免拼速度','反應偏慢。與其趕截止日期，不如慢慢地仔細確認和複查。'],['開車出行要留餘地','反應比平時慢。不要著急，安排留有餘地的日程。'],['不要把日程排得太滿','在下一個安排之前留出空當，可以避免因慌張而出錯。']],
+ norm:[['正常運轉','各方面都和平時一樣。按平常的節奏進行就好。'],['平穩的一天','沒有大的起伏。最適合堅持日常習慣。'],['照常就好','不需要特別的對策。按計劃進行吧。'],['積累的一天','狀態與平時持平。把今天當作積累小進步的日子吧。']],
+ morning:[['趁早上做重要的事','據說起床後2到4小時是頭腦最靈活的時候。'],['曬曬早晨的陽光','生物鐘會被校準，晚上的睡眠和第二天早上的狀態都會變好。']],
+ afternoon:[['午飯後小心犯困','下午早些時候注意力容易下降，安排一些輕鬆的工作會更好。']],
+ evening:[['晚上測量往往偏低','這是一天的疲勞顯現的時段。想比較的話，建議每天在同一時間測量。'],['今晚好好睡一覺','明天的天氣取決於今晚的睡眠。']],
+ weekend:[['週末也讓大腦放個假','興趣愛好、散步等與平時不同的刺激能幫你轉換心情。']],
+ up:[['比昨天上升','腦指數比昨天高了。回想一下昨天是怎麼過的吧。']],
+ down:[['比昨天下降','睡眠、飲食、壓力，有沒有想到什麼原因？切勿勉強。']],
+ streak:n=>[`連續測量${n}天！`,'堅持越久，"平時的自己"這個基準就越準確。']},
+de:{
+ combo:{
+  best:[['Ein heiterer Tag für den Kopf','Gedächtnis, Tempo und Logik sind alle stark. Leg deine schwierigste Arbeit oder Lerneinheit auf heute.'],['Bestwetter-Prognose','Wenn du eine Aufgabe vor dir herschiebst, ist heute der Tag dafür.'],['Den ganzen Tag hellwach','Gut, um etwas Neues anzufangen oder einen Plan auszuarbeiten.']],
+  rest:[['Sieht nach Ruhetag aus','Überall niedrig. Schlaf, Wasser und ein kurzer Spaziergang haben Vorrang.'],['Heute wird aufgeladen','Früh ausruhen bringt mehr als Durchhalten.'],['Energiesparmodus','Such dir drei Dinge für heute aus und verschiebe den Rest auf morgen.']],
+  study:[['Perfekt zum Lernen','Gedächtnis und Logik sind beide oben. Gut für Prüfungsvorbereitung und Sprachen.'],['Gut zum Aufnehmen','Lesen, Verstehen und Merken sollten heute leichter fallen.']],
+  routine:[['Tag für Handarbeit','Schnell, aber weniger analytisch. Erledige Aufgaben mit wenigen Entscheidungen.'],['Flinke Hände, vorsichtige Entscheidungen','Die Arbeit läuft, aber knifflige Fragen besser erst mit jemandem besprechen.']],
+  deep:[['Gründlich nachdenken','Heute zählt Tiefe statt Tempo. Nimm dir Zeit für ein einziges Problem.'],['Langsam und gründlich','Deine Logik ist gut. Schritt für Schritt führt heute zum Ziel.']],
+  focus:[['Eins nach dem anderen','Gedächtnis und Tempo sind schwächer. Verzichte auf Multitasking.'],['Benachrichtigungen aus','Dein innerer Notizblock ist heute klein. Weniger Störungen helfen sehr.']]},
+ rHi:[['Guter Tag zum Nachdenken','Planung, Konzepte und schwierige Entscheidungen zuerst angehen.'],['Ideen fliegen dir zu','Nimm dir ein festgefahrenes Problem noch einmal vor – vielleicht findest du einen Zugang.'],['Tag für Strategie','Gut, um Pläne zu überprüfen und das große Ganze zu sehen.']],
+ rLo:[['Große Entscheidungen vertagen','Die Logik ist langsamer als sonst. Wichtiges lieber eine Nacht überschlafen.'],['Checkliste nutzen','Heute ist Abarbeiten sicherer als Tüfteln. Verlass dich auf bewährte Abläufe.'],['Im Zweifel fragen','Wer sich abspricht, vermeidet Fehlentscheidungen.']],
+ mHi:[['Guter Tag zum Merken','Sprachen, Auswendiglernen und paralleles Arbeiten fallen heute leichter.'],['Namen merken','Ein guter Tag, um neue Leute zu treffen oder Neues zu lernen.'],['Multitasking klappt','Du kannst mehrere Dinge gleichzeitig im Blick behalten.']],
+ mLo:[['Notizen sind deine Freunde','Heute passt weniger in den Kopf. Schreib alles auf und mach eins nach dem anderen.'],['Erinnerungen stellen','Achte auf Vergessenes. Ein Wecker für Termine hilft.'],['In kleine Schritte teilen','Teile die Arbeit auf und schließe jeden Schritt ab, bevor du den nächsten beginnst.']],
+ sHi:[['Routine wegarbeiten','E-Mails, Dateneingabe und Haushalt gehen heute flott von der Hand.'],['Gutes Tempo heute','Arbeite den Stapel kleiner Aufgaben zügig ab.'],['Schnelle Reaktionen','Gespräche und Meetings sollten gut laufen.']],
+ sLo:[['Kein Wettlauf gegen die Uhr','Die Reaktionen sind langsamer. Lieber sorgfältig prüfen als hetzen.'],['Mehr Zeit für Wege einplanen','Du reagierst langsamer als sonst. Im Verkehr nicht drängeln.'],['Nicht zu viel einplanen','Lass Lücken zwischen Terminen, um hektische Fehler zu vermeiden.']],
+ norm:[['Alles wie gewohnt','Alles im normalen Bereich. Mach in deinem üblichen Tempo weiter.'],['Ein ruhiger Tag','Keine großen Ausschläge. Ideal, um bei deinen Gewohnheiten zu bleiben.'],['Nichts Besonderes nötig','Zieh deine Pläne wie gewohnt durch.'],['Ein Tag der kleinen Schritte','Etwa durchschnittlich. Bau Stück für Stück weiter.']],
+ morning:[['Wichtiges früh erledigen','Die meisten denken in den ersten Stunden nach dem Aufstehen am besten.'],['Morgenlicht tanken','Es stellt die innere Uhr für besseren Schlaf und einen besseren Morgen.']],
+ afternoon:[['Vorsicht, Mittagstief','Die Konzentration sinkt oft am frühen Nachmittag. Plane leichtere Aufgaben ein.']],
+ evening:[['Abends fallen Werte niedriger aus','Die Müdigkeit macht sich bemerkbar. Für faire Vergleiche jeden Tag zur gleichen Zeit messen.'],['Heute Nacht gut schlafen','Das Wetter von morgen hängt vom Schlaf heute Nacht ab.']],
+ weekend:[['Ein Wochenende für den Kopf','Hobbys und Spaziergänge sorgen für Abwechslung.']],
+ up:[['Besser als gestern','Dein Index ist seit gestern gestiegen. Was hast du gestern anders gemacht?']],
+ down:[['Schwächer als gestern','Schlaf, Essen oder Stress? Sei heute nachsichtig mit dir.']],
+ streak:n=>[`${n} Tage in Folge!`,'Je länger du dranbleibst, desto genauer wird dein Maßstab.']},
+es:{
+ combo:{
+  best:[['Un día despejado para tu mente','Memoria, velocidad y razonamiento están en forma. Deja para hoy tu trabajo o estudio más difícil.'],['Pronóstico inmejorable','Si tienes una tarea difícil que vas aplazando, hoy es el día.'],['Mente lúcida todo el día','Bueno para empezar algo nuevo o dar forma a un plan.']],
+  rest:[['Parece un día de descanso','Todo un poco bajo. Prioriza dormir, beber agua y dar un paseo corto.'],['Hoy toca recargar','Descansar pronto te rendirá más que forzarte.'],['Modo ahorro de energía','Elige tres cosas para hoy y deja el resto para mañana.']],
+  study:[['Gran día para estudiar','Memoria y razonamiento van bien. Avanza con exámenes o idiomas.'],['Buen momento para aprender','Leer, entender y recordar debería costarte menos hoy.']],
+  routine:[['Día para tareas prácticas','Vas rápido, pero el razonamiento descansa. Despacha tareas con pocas decisiones.'],['Manos rápidas, decisiones con calma','El trabajo fluye, pero consulta antes las decisiones dudosas.']],
+  deep:[['Piénsalo con calma','Hoy importa la profundidad más que la velocidad. Dedica tiempo a un solo problema.'],['Despacio y bien','Tu razonamiento está bien. Paso a paso, los resultados llegarán.']],
+  focus:[['Una cosa cada vez','Memoria y velocidad están más bajas. Evita la multitarea.'],['Silencia las notificaciones','Tu libreta mental es pequeña hoy. Menos interrupciones ayudan mucho.']]},
+ rHi:[['Gran día para pensar','Empieza por la planificación, el diseño y las decisiones difíciles.'],['Las ideas fluyen','Retoma un problema en el que estabas atascado; puede que encuentres la salida.'],['Día de estrategia','Bueno para revisar planes y ver el panorama completo.']],
+ rLo:[['Las grandes decisiones, mañana','El razonamiento va más lento de lo normal. Deja reposar las decisiones importantes una noche.'],['Usa una lista','Hoy es más seguro seguir pasos que improvisar. Apóyate en tus rutinas.'],['Si dudas, pregunta','Hablarlo con alguien ayuda a evitar errores de juicio.']],
+ mHi:[['Buen día para memorizar','Idiomas, memorizar y llevar varias tareas a la vez debería resultarte más fácil.'],['Recuerda nombres hoy','Buen día para conocer gente nueva o aprender datos nuevos.'],['La multitarea funciona','Puedes llevar varias cosas a la vez sin perder el hilo.']],
+ mLo:[['Apóyate en las notas','Hoy te cabe menos en la cabeza. Apunta las cosas y haz una cada vez.'],['Pon recordatorios','Cuidado con los olvidos. Las alarmas para tus citas te ayudarán.'],['Divide el trabajo','Parte el trabajo en pasos pequeños y termina cada uno antes del siguiente.']],
+ sHi:[['Acaba con la rutina','Correos, introducir datos y tareas de casa irán rápido.'],['Buen ritmo hoy','Despacha una tras otra la pila de tareas pequeñas.'],['Reacciones rápidas','Conversaciones y reuniones deberían fluir bien.']],
+ sLo:[['Evita correr contra el reloj','Reaccionas más lento. Mejor revisar con cuidado que hacer las cosas con prisa.'],['Sal con tiempo','Tus reacciones son más lentas de lo normal. No tengas prisa en la carretera.'],['No te sobrecargues','Deja huecos entre planes para evitar errores por las prisas.']],
+ norm:[['Todo en orden','Todo está en lo normal. Sigue a tu ritmo de siempre.'],['Un día estable','Sin grandes altibajos. Perfecto para mantener tus hábitos.'],['Nada especial que hacer','Sigue con tus planes como siempre.'],['Un día de pequeños pasos','Más o menos en la media. Sigue avanzando poco a poco.']],
+ morning:[['Lo importante, temprano','La mayoría piensa mejor en las primeras horas tras despertar.'],['Toma luz por la mañana','Ajusta tu reloj interno para dormir mejor y despertar mejor.']],
+ afternoon:[['Ojo con el bajón de después de comer','La concentración suele bajar a primera hora de la tarde. Planifica tareas más ligeras.']],
+ evening:[['Por la noche los valores salen más bajos','Se nota el cansancio. Para comparar con justicia, mide cada día a la misma hora.'],['Duerme bien esta noche','El pronóstico de mañana depende de tu sueño de esta noche.']],
+ weekend:[['Un fin de semana para tu mente','Aficiones y paseos dan a tu mente un cambio de aires.']],
+ up:[['Mejor que ayer','Tu índice ha subido desde ayer. ¿Qué hiciste distinto?']],
+ down:[['Peor que ayer','¿Sueño, comida o estrés? Sé amable contigo hoy.']],
+ streak:n=>[`¡${n} días seguidos!`,'Cuanto más sigas, más precisa será tu referencia.']},
+pt:{
+ combo:{
+  best:[['Um dia de céu limpo na mente','Memória, velocidade e raciocínio estão em alta. Deixe para hoje o trabalho ou estudo mais difícil.'],['Previsão excelente','Se você vem adiando uma tarefa difícil, hoje é o dia.'],['Mente afiada o dia todo','Bom para começar algo novo ou montar um plano.']],
+  rest:[['Parece dia de descanso','Tudo um pouco baixo. Priorize sono, água e uma caminhada curta.'],['Hoje é dia de recarregar','Descansar cedo vai render mais do que forçar.'],['Modo economia de energia','Escolha três coisas para hoje e deixe o resto para amanhã.']],
+  study:[['Ótimo dia para estudar','Memória e raciocínio estão bem. Avance nos estudos para provas ou idiomas.'],['Bom momento para absorver','Ler, entender e memorizar deve ser mais fácil hoje.']],
+  routine:[['Dia de tarefas práticas','Você está rápido, mas o raciocínio está de folga. Resolva tarefas com poucas decisões.'],['Mãos rápidas, decisões com cuidado','O trabalho flui, mas consulte alguém antes das decisões difíceis.']],
+  deep:[['Pense com calma','Hoje vale mais a profundidade do que a velocidade. Dedique tempo a um único problema.'],['Devagar e bem feito','Seu raciocínio está bom. Um passo de cada vez e o resultado vem.']],
+  focus:[['Uma coisa de cada vez','Memória e velocidade estão mais baixas. Evite fazer várias coisas ao mesmo tempo.'],['Silencie as notificações','Seu bloco de notas mental está pequeno hoje. Menos interrupções ajudam muito.']]},
+ rHi:[['Ótimo dia para pensar','Comece por planejamento, projetos e decisões difíceis.'],['As ideias vêm fácil','Volte a um problema em que você travou; talvez encontre uma saída.'],['Dia de estratégia','Bom para revisar planos e enxergar o quadro geral.']],
+ rLo:[['Decisões grandes, só amanhã','O raciocínio está mais lento que o normal. Deixe as escolhas importantes para depois de uma noite de sono.'],['Use uma lista','Hoje é mais seguro seguir passos do que improvisar. Confie nas suas rotinas.'],['Na dúvida, pergunte','Conversar com alguém ajuda a evitar erros de julgamento.']],
+ mHi:[['Bom dia para memorizar','Idiomas, decorar e fazer várias tarefas ao mesmo tempo devem ficar mais fáceis.'],['Guarde nomes hoje','Bom dia para conhecer pessoas novas ou aprender coisas novas.'],['Multitarefa funciona','Dá para tocar várias coisas ao mesmo tempo sem se perder.']],
+ mLo:[['Conte com as anotações','Cabe menos coisa na cabeça hoje. Anote tudo e faça uma coisa por vez.'],['Use lembretes','Cuidado com esquecimentos. Alarmes para compromissos ajudam.'],['Divida o trabalho','Quebre o trabalho em passos pequenos e termine cada um antes do próximo.']],
+ sHi:[['Acelere a rotina','E-mails, digitação e tarefas de casa vão andar rápido.'],['Bom ritmo hoje','Resolva a pilha de tarefas pequenas uma atrás da outra.'],['Reações rápidas','Conversas e reuniões devem fluir bem.']],
+ sLo:[['Evite correr contra o relógio','As reações estão mais lentas. Prefira revisar com cuidado a fazer com pressa.'],['Saia com folga','Suas reações estão mais lentas que o normal. Sem pressa no trânsito.'],['Não lote a agenda','Deixe intervalos entre compromissos para evitar erros por pressa.']],
+ norm:[['Tudo normal','Tudo dentro do normal. Siga no seu ritmo de sempre.'],['Um dia estável','Sem grandes oscilações. Perfeito para manter seus hábitos.'],['Nada de especial','Siga com seus planos como de costume.'],['Dia de pequenos passos','Mais ou menos na média. Continue avançando aos poucos.']],
+ morning:[['O importante, cedo','A maioria das pessoas pensa melhor nas primeiras horas depois de acordar.'],['Pegue luz pela manhã','Ajusta o relógio biológico para dormir melhor e acordar melhor.']],
+ afternoon:[['Cuidado com a moleza pós-almoço','A concentração costuma cair no início da tarde. Planeje tarefas mais leves.']],
+ evening:[['À noite os valores saem mais baixos','O cansaço aparece. Para comparar de forma justa, meça todo dia no mesmo horário.'],['Durma bem hoje','A previsão de amanhã depende do seu sono desta noite.']],
+ weekend:[['Um fim de semana para a mente','Hobbies e caminhadas dão uma mudança de ares para a cabeça.']],
+ up:[['Melhor que ontem','Seu índice subiu desde ontem. O que você fez de diferente?']],
+ down:[['Pior que ontem','Sono, alimentação ou estresse? Pegue leve com você hoje.']],
+ streak:n=>[`${n} dias seguidos!`,'Quanto mais você continuar, mais precisa fica sua referência.']},
+ru:{
+ combo:{
+  best:[['Ясный день для мозга','Память, скорость и логика в отличной форме. Оставьте на сегодня самую сложную работу или учёбу.'],['Лучший прогноз','Если вы откладываете трудную задачу, сегодня её время.'],['Ясная голова весь день','Хорошо подходит, чтобы начать что-то новое или собрать план.']],
+  rest:[['Похоже на день отдыха','Всё немного ниже обычного. В приоритете сон, вода и короткая прогулка.'],['Сегодня — подзарядка','Отдохнуть пораньше выгоднее, чем держаться через силу.'],['Режим энергосбережения','Выберите три дела на сегодня, остальное перенесите на завтра.']],
+  study:[['Отличный день для учёбы','Память и логика на высоте. Хорошо для подготовки к экзаменам и языков.'],['Хорошо для новой информации','Читать, понимать и запоминать сегодня должно быть легче.']],
+  routine:[['День для практических дел','Скорость есть, а логика отдыхает. Делайте задачи, где мало решений.'],['Быстрые руки, осторожные решения','Работа идёт, но сложные вопросы лучше сначала с кем-то обсудить.']],
+  deep:[['Подумайте как следует','Сегодня важнее глубина, а не скорость. Уделите время одной задаче.'],['Медленно и аккуратно','С логикой всё хорошо. Шаг за шагом — и результат будет.']],
+  focus:[['По одному делу за раз','Память и скорость ниже. Откажитесь от многозадачности.'],['Отключите уведомления','Внутренний блокнот сегодня маленький. Меньше отвлечений — заметно легче.']]},
+ rHi:[['Хороший день для размышлений','Сначала беритесь за планирование, проекты и трудные решения.'],['Идеи приходят легко','Вернитесь к задаче, на которой застряли, — возможно, найдётся решение.'],['День стратегии','Хорошо подходит, чтобы пересмотреть планы и увидеть общую картину.']],
+ rLo:[['Большие решения — завтра','Логика медленнее обычного. С важным выбором лучше переспать.'],['Используйте чек-лист','Сегодня надёжнее следовать шагам, чем придумывать. Опирайтесь на привычный порядок.'],['Сомневаетесь — спросите','Обсуждение с кем-то помогает избежать ошибок.']],
+ mHi:[['Хороший день для запоминания','Языки, заучивание и несколько дел сразу сегодня даются легче.'],['Запоминайте имена','Хороший день для новых знакомств и новых знаний.'],['Многозадачность работает','Можно вести несколько дел сразу и не путаться.']],
+ mLo:[['Опирайтесь на заметки','В голове сегодня помещается меньше. Записывайте и делайте по одному делу.'],['Ставьте напоминания','Осторожнее с забывчивостью. Будильники на встречи помогут.'],['Разбейте на шаги','Делите работу на маленькие шаги и заканчивайте каждый перед следующим.']],
+ sHi:[['Разберитесь с рутиной','Почта, ввод данных и домашние дела пойдут быстро.'],['Хороший темп','Закрывайте мелкие задачи одну за другой.'],['Быстрая реакция','Разговоры и встречи должны идти легко.']],
+ sLo:[['Не гонитесь за временем','Реакция медленнее. Лучше спокойно проверить, чем спешить.'],['Выезжайте с запасом','Реакция медленнее обычного. Не торопитесь в дороге.'],['Не перегружайте день','Оставляйте промежутки между делами, чтобы не ошибаться в спешке.']],
+ norm:[['Всё как обычно','Все показатели в норме. Продолжайте в привычном темпе.'],['Ровный день','Больших колебаний нет. Идеально, чтобы держаться привычек.'],['Ничего особенного не нужно','Действуйте по плану, как обычно.'],['День маленьких шагов','Примерно средний уровень. Двигайтесь понемногу.']],
+ morning:[['Важное — с утра','Большинство людей лучше всего думают в первые часы после пробуждения.'],['Поймайте утренний свет','Он настраивает внутренние часы для лучшего сна и бодрого утра.']],
+ afternoon:[['Осторожно, послеобеденный спад','В начале дня после обеда внимание часто падает. Запланируйте задачи полегче.']],
+ evening:[['Вечером результаты ниже','Сказывается усталость. Для честного сравнения проходите замер в одно и то же время.'],['Выспитесь сегодня','Завтрашний прогноз зависит от сегодняшнего сна.']],
+ weekend:[['Выходные для мозга','Хобби и прогулки дают голове смену обстановки.']],
+ up:[['Лучше, чем вчера','Индекс вырос со вчерашнего дня. Что вы делали иначе?']],
+ down:[['Хуже, чем вчера','Сон, еда или стресс? Будьте к себе мягче сегодня.']],
+ streak:n=>[`${n} ${RU(n,'день','дня','дней')} подряд!`,'Чем дольше вы продолжаете, тем точнее ваша база.']}};
+
+
+/* ================= how-to explanations for reasoning puzzles =================
+   One sentence per rule, in the order of RN (numbers), RL (letters) and RG (shapes). Parameters come from the rule. */
+const cw=(st,a,b)=>st>0?a:b; // clockwise / counter-clockwise word
+const EXP={
+ja:{n:[d=>`毎回 ${d} ずつ増えています。`,d=>`毎回 ${d} ずつ減っています。`,r=>`毎回 ${r} 倍になっています。`,()=>'毎回半分（÷2）になっています。',
+ (p,q)=>`「+${p}」と「+${q}」を交互にくり返しています。`,(p,q)=>`「+${p}」と「−${q}」を交互にくり返しています。`,
+ c=>`1, 4, 9, 16…（同じ数を2回掛けた数）${c?`に ${c} を足した数`:''}です。`,c=>`1, 8, 27, 64…（同じ数を3回掛けた数）${c?`に ${c} を足した数`:''}です。`,
+ d=>`増え方が ${d}, ${2*d}, ${3*d}… と ${d} ずつ大きくなっています。`,()=>'前の2つを足すと次の数になります。',k=>`増え方が ${k}, ${2*k}, ${4*k}… と毎回2倍になっています。`,
+ c=>`前の数を2倍して ${c} を足しています。`,c=>`前の数を2倍して ${c} を引いています。`,c=>`1×2, 2×3, 3×4…${c?`に ${c} を足した数`:''}です。`,
+ ()=>'素数（1とその数でしか割り切れない数）が順に並んでいます。',(p,q)=>`2つの並びが交互に入っています。1・3・5番目は ${p} ずつ増え、2・4番目は ${q} ずつ減っています。`,
+ ()=>'前の3つを足すと次の数になります。',()=>'増え方が 1, 4, 9, 16… になっています。',()=>'×2、×3、×4… と掛ける数が1ずつ増えています。',
+ d=>`「×2」と「+${d}」を交互にくり返しています。`,d=>`2つの並びが交互に入っています。1・3・5番目は ${d} ずつ増え、2・4番目は毎回2倍です。`,
+ c=>`前の2つを足して、さらに ${c} を足すと次の数になります。`,d=>`増え方が ${d}, ${3*d}, ${9*d}… と毎回3倍になっています。`],
+ l:[k=>`アルファベットを ${k} 文字ずつ進んでいます。`,k=>`アルファベットを ${k} 文字ずつ戻っています。`,()=>'進む文字数が 1, 2, 3, 4… と1つずつ増えています。',
+ (p,q)=>`「${p} 文字進む」と「${q} 文字進む」を交互にくり返しています。`,()=>'2つの並びが交互に入っています。1・3・5番目はAから1文字ずつ進み、2・4番目はZから1文字ずつ戻っています。'],
+ g:[st=>`矢印が毎回${cw(st,'右回り','左回り')}に ${Math.abs(st)}° 回っています。`,up=>`点の数が毎回1つずつ${up?'増え':'減っ'}ています。`,
+ ()=>'3種類の図形が順にくり返し、塗りつぶしと白抜きが交互に変わっています。',st=>`矢印が毎回${cw(st,'右回り','左回り')}に 90° 回り、塗りつぶしと白抜きが交互に変わっています。`]},
+en:{n:[d=>`It goes up by ${d} each time.`,d=>`It goes down by ${d} each time.`,r=>`Each number is ${r} times the one before.`,()=>'Each number is half of the one before.',
+ (p,q)=>`It alternates +${p} and +${q}.`,(p,q)=>`It alternates +${p} and −${q}.`,
+ c=>`These are square numbers (1, 4, 9, 16…)${c?` plus ${c}`:''}.`,c=>`These are cube numbers (1, 8, 27, 64…)${c?` plus ${c}`:''}.`,
+ d=>`The step grows by ${d} each time: ${d}, ${2*d}, ${3*d}…`,()=>'Each number is the sum of the two before it.',k=>`The step doubles each time: ${k}, ${2*k}, ${4*k}…`,
+ c=>`Double the previous number, then add ${c}.`,c=>`Double the previous number, then subtract ${c}.`,c=>`These are 1×2, 2×3, 3×4…${c?` plus ${c}`:''}.`,
+ ()=>'These are prime numbers in order (divisible only by 1 and themselves).',(p,q)=>`Two series are interleaved: the 1st, 3rd and 5th go up by ${p}, the 2nd and 4th go down by ${q}.`,
+ ()=>'Each number is the sum of the three before it.',()=>'The steps are 1, 4, 9, 16…',()=>'Multiply by 2, then 3, then 4, and so on.',
+ d=>`It alternates ×2 and +${d}.`,d=>`Two series are interleaved: the 1st, 3rd and 5th go up by ${d}, the 2nd and 4th double each time.`,
+ c=>`Add the two numbers before it, then add ${c}.`,d=>`The step triples each time: ${d}, ${3*d}, ${9*d}…`],
+ l:[k=>`It moves ${k} letter${k>1?'s':''} forward in the alphabet each time.`,k=>`It moves ${k} letter${k>1?'s':''} back in the alphabet each time.`,()=>'The jump grows by one each time: 1, 2, 3, 4…',
+ (p,q)=>`It alternates jumps of ${p} and ${q} letters.`,()=>'Two series are interleaved: one moves forward from A, the other moves back from Z.'],
+ g:[st=>`The arrow turns ${Math.abs(st)}° ${cw(st,'clockwise','counter-clockwise')} each time.`,up=>`One dot is ${up?'added':'removed'} each time.`,
+ ()=>'Three shapes repeat in order while filled and outlined alternate.',st=>`The arrow turns 90° ${cw(st,'clockwise','counter-clockwise')} each time while filled and outlined alternate.`]},
+ko:{n:[d=>`매번 ${d}씩 늘어납니다.`,d=>`매번 ${d}씩 줄어듭니다.`,r=>`매번 ${r}배가 됩니다.`,()=>'매번 절반(÷2)이 됩니다.',
+ (p,q)=>`+${p}, +${q} 순서로 번갈아 반복합니다.`,(p,q)=>`+${p}, −${q} 순서로 번갈아 반복합니다.`,
+ c=>`제곱수(1, 4, 9, 16…)${c?`에 ${c}을(를) 더한 수`:''}입니다.`,c=>`세제곱수(1, 8, 27, 64…)${c?`에 ${c}을(를) 더한 수`:''}입니다.`,
+ d=>`늘어나는 폭이 ${d}, ${2*d}, ${3*d}…로 ${d}씩 커집니다.`,()=>'앞의 두 수를 더하면 다음 수가 됩니다.',k=>`늘어나는 폭이 ${k}, ${2*k}, ${4*k}…로 매번 2배가 됩니다.`,
+ c=>`앞의 수를 2배 하고 ${c}을(를) 더합니다.`,c=>`앞의 수를 2배 하고 ${c}을(를) 뺍니다.`,c=>`1×2, 2×3, 3×4…${c?`에 ${c}을(를) 더한 수`:''}입니다.`,
+ ()=>'소수(1과 자기 자신으로만 나누어지는 수)가 차례로 나열되어 있습니다.',(p,q)=>`두 수열이 번갈아 들어 있습니다. 1·3·5번째는 ${p}씩 늘고, 2·4번째는 ${q}씩 줄어듭니다.`,
+ ()=>'앞의 세 수를 더하면 다음 수가 됩니다.',()=>'늘어나는 폭이 1, 4, 9, 16…입니다.',()=>'×2, ×3, ×4…로 곱하는 수가 1씩 커집니다.',
+ d=>`×2, +${d} 순서로 번갈아 반복합니다.`,d=>`두 수열이 번갈아 들어 있습니다. 1·3·5번째는 ${d}씩 늘고, 2·4번째는 매번 2배가 됩니다.`,
+ c=>`앞의 두 수를 더하고 ${c}을(를) 더 더하면 다음 수가 됩니다.`,d=>`늘어나는 폭이 ${d}, ${3*d}, ${9*d}…로 매번 3배가 됩니다.`],
+ l:[k=>`알파벳을 ${k}글자씩 앞으로 갑니다.`,k=>`알파벳을 ${k}글자씩 뒤로 갑니다.`,()=>'건너뛰는 글자 수가 1, 2, 3, 4…로 하나씩 늘어납니다.',
+ (p,q)=>`${p}글자 이동과 ${q}글자 이동을 번갈아 반복합니다.`,()=>'두 줄이 번갈아 들어 있습니다. 1·3·5번째는 A부터 앞으로, 2·4번째는 Z부터 뒤로 갑니다.'],
+ g:[st=>`화살표가 매번 ${cw(st,'시계 방향','반시계 방향')}으로 ${Math.abs(st)}° 돕니다.`,up=>`점이 매번 하나씩 ${up?'늘어납':'줄어듭'}니다.`,
+ ()=>'세 가지 도형이 차례로 반복되고, 채움과 비움이 번갈아 바뀝니다.',st=>`화살표가 매번 ${cw(st,'시계 방향','반시계 방향')}으로 90° 돌고, 채움과 비움이 번갈아 바뀝니다.`]},
+'zh-Hans':{n:[d=>`每次增加${d}。`,d=>`每次减少${d}。`,r=>`每次乘以${r}。`,()=>'每次变为一半（÷2）。',
+ (p,q)=>`交替重复"+${p}"和"+${q}"。`,(p,q)=>`交替重复"+${p}"和"−${q}"。`,
+ c=>`是平方数（1、4、9、16…）${c?`加上${c}`:''}。`,c=>`是立方数（1、8、27、64…）${c?`加上${c}`:''}。`,
+ d=>`增量依次为${d}、${2*d}、${3*d}…，每次多${d}。`,()=>'前两个数相加得到下一个数。',k=>`增量依次为${k}、${2*k}、${4*k}…，每次翻倍。`,
+ c=>`把前一个数乘以2，再加${c}。`,c=>`把前一个数乘以2，再减${c}。`,c=>`是1×2、2×3、3×4…${c?`再加上${c}`:''}。`,
+ ()=>'依次排列的是质数（只能被1和它本身整除的数）。',(p,q)=>`两组数列交替出现：第1、3、5个每次加${p}，第2、4个每次减${q}。`,
+ ()=>'前三个数相加得到下一个数。',()=>'增量依次为1、4、9、16…。',()=>'依次乘以2、3、4…，乘数每次加1。',
+ d=>`交替重复"×2"和"+${d}"。`,d=>`两组数列交替出现：第1、3、5个每次加${d}，第2、4个每次翻倍。`,
+ c=>`前两个数相加，再加${c}，得到下一个数。`,d=>`增量依次为${d}、${3*d}、${9*d}…，每次乘以3。`],
+ l:[k=>`字母每次向后移${k}位。`,k=>`字母每次向前移${k}位。`,()=>'移动的位数依次为1、2、3、4…，每次多1。',
+ (p,q)=>`交替移动${p}位和${q}位。`,()=>'两组字母交替出现：第1、3、5个从A开始向后，第2、4个从Z开始向前。'],
+ g:[st=>`箭头每次${cw(st,'顺时针','逆时针')}旋转${Math.abs(st)}°。`,up=>`点的数量每次${up?'增加':'减少'}1个。`,
+ ()=>'三种图形依次重复，同时实心和空心交替变化。',st=>`箭头每次${cw(st,'顺时针','逆时针')}旋转90°，同时实心和空心交替变化。`]},
+'zh-Hant':{n:[d=>`每次增加${d}。`,d=>`每次減少${d}。`,r=>`每次乘以${r}。`,()=>'每次變為一半（÷2）。',
+ (p,q)=>`交替重複"+${p}"和"+${q}"。`,(p,q)=>`交替重複"+${p}"和"−${q}"。`,
+ c=>`是平方數（1、4、9、16…）${c?`加上${c}`:''}。`,c=>`是立方數（1、8、27、64…）${c?`加上${c}`:''}。`,
+ d=>`增量依次為${d}、${2*d}、${3*d}…，每次多${d}。`,()=>'前兩個數相加得到下一個數。',k=>`增量依次為${k}、${2*k}、${4*k}…，每次翻倍。`,
+ c=>`把前一個數乘以2，再加${c}。`,c=>`把前一個數乘以2，再減${c}。`,c=>`是1×2、2×3、3×4…${c?`再加上${c}`:''}。`,
+ ()=>'依次排列的是質數（只能被1和它本身整除的數）。',(p,q)=>`兩組數列交替出現：第1、3、5個每次加${p}，第2、4個每次減${q}。`,
+ ()=>'前三個數相加得到下一個數。',()=>'增量依次為1、4、9、16…。',()=>'依次乘以2、3、4…，乘數每次加1。',
+ d=>`交替重複"×2"和"+${d}"。`,d=>`兩組數列交替出現：第1、3、5個每次加${d}，第2、4個每次翻倍。`,
+ c=>`前兩個數相加，再加${c}，得到下一個數。`,d=>`增量依次為${d}、${3*d}、${9*d}…，每次乘以3。`],
+ l:[k=>`字母每次向後移${k}位。`,k=>`字母每次向前移${k}位。`,()=>'移動的位數依次為1、2、3、4…，每次多1。',
+ (p,q)=>`交替移動${p}位和${q}位。`,()=>'兩組字母交替出現：第1、3、5個從A開始向後，第2、4個從Z開始向前。'],
+ g:[st=>`箭頭每次${cw(st,'順時針','逆時針')}旋轉${Math.abs(st)}°。`,up=>`點的數量每次${up?'增加':'減少'}1個。`,
+ ()=>'三種圖形依次重複，同時實心和空心交替變化。',st=>`箭頭每次${cw(st,'順時針','逆時針')}旋轉90°，同時實心和空心交替變化。`]},
+de:{n:[d=>`Es steigt jedes Mal um ${d}.`,d=>`Es sinkt jedes Mal um ${d}.`,r=>`Jede Zahl ist das ${r}-Fache der vorigen.`,()=>'Jede Zahl ist die Hälfte der vorigen.',
+ (p,q)=>`Abwechselnd +${p} und +${q}.`,(p,q)=>`Abwechselnd +${p} und −${q}.`,
+ c=>`Das sind Quadratzahlen (1, 4, 9, 16 …)${c?` plus ${c}`:''}.`,c=>`Das sind Kubikzahlen (1, 8, 27, 64 …)${c?` plus ${c}`:''}.`,
+ d=>`Der Abstand wächst jedes Mal um ${d}: ${d}, ${2*d}, ${3*d} …`,()=>'Jede Zahl ist die Summe der beiden vorigen.',k=>`Der Abstand verdoppelt sich jedes Mal: ${k}, ${2*k}, ${4*k} …`,
+ c=>`Die vorige Zahl verdoppeln, dann ${c} addieren.`,c=>`Die vorige Zahl verdoppeln, dann ${c} abziehen.`,c=>`Das sind 1×2, 2×3, 3×4 …${c?` plus ${c}`:''}.`,
+ ()=>'Das sind Primzahlen der Reihe nach (nur durch 1 und sich selbst teilbar).',(p,q)=>`Zwei Reihen wechseln sich ab: Die 1., 3. und 5. Zahl steigen um ${p}, die 2. und 4. sinken um ${q}.`,
+ ()=>'Jede Zahl ist die Summe der drei vorigen.',()=>'Die Abstände sind 1, 4, 9, 16 …',()=>'Mal 2, dann mal 3, dann mal 4 und so weiter.',
+ d=>`Abwechselnd ×2 und +${d}.`,d=>`Zwei Reihen wechseln sich ab: Die 1., 3. und 5. Zahl steigen um ${d}, die 2. und 4. verdoppeln sich.`,
+ c=>`Die beiden vorigen Zahlen addieren, dann noch ${c} dazu.`,d=>`Der Abstand verdreifacht sich jedes Mal: ${d}, ${3*d}, ${9*d} …`],
+ l:[k=>`Es geht jedes Mal ${k} Buchstabe${k>1?'n':''} im Alphabet weiter.`,k=>`Es geht jedes Mal ${k} Buchstabe${k>1?'n':''} im Alphabet zurück.`,()=>'Der Sprung wird jedes Mal um eins größer: 1, 2, 3, 4 …',
+ (p,q)=>`Abwechselnd ${p} und ${q} Buchstaben weiter.`,()=>'Zwei Reihen wechseln sich ab: eine geht von A vorwärts, die andere von Z rückwärts.'],
+ g:[st=>`Der Pfeil dreht sich jedes Mal um ${Math.abs(st)}° ${cw(st,'im Uhrzeigersinn','gegen den Uhrzeigersinn')}.`,up=>`Jedes Mal kommt ein Punkt ${up?'dazu':'weg'}.`,
+ ()=>'Drei Formen wiederholen sich der Reihe nach, gefüllt und leer wechseln sich ab.',st=>`Der Pfeil dreht sich jedes Mal um 90° ${cw(st,'im Uhrzeigersinn','gegen den Uhrzeigersinn')}, gefüllt und leer wechseln sich ab.`]},
+es:{n:[d=>`Sube ${d} cada vez.`,d=>`Baja ${d} cada vez.`,r=>`Cada número es ${r} veces el anterior.`,()=>'Cada número es la mitad del anterior.',
+ (p,q)=>`Alterna +${p} y +${q}.`,(p,q)=>`Alterna +${p} y −${q}.`,
+ c=>`Son cuadrados (1, 4, 9, 16…)${c?` más ${c}`:''}.`,c=>`Son cubos (1, 8, 27, 64…)${c?` más ${c}`:''}.`,
+ d=>`El salto crece ${d} cada vez: ${d}, ${2*d}, ${3*d}…`,()=>'Cada número es la suma de los dos anteriores.',k=>`El salto se duplica cada vez: ${k}, ${2*k}, ${4*k}…`,
+ c=>`Duplica el número anterior y suma ${c}.`,c=>`Duplica el número anterior y resta ${c}.`,c=>`Son 1×2, 2×3, 3×4…${c?` más ${c}`:''}.`,
+ ()=>'Son números primos en orden (solo divisibles entre 1 y sí mismos).',(p,q)=>`Hay dos series intercaladas: el 1.º, 3.º y 5.º suben ${p}; el 2.º y 4.º bajan ${q}.`,
+ ()=>'Cada número es la suma de los tres anteriores.',()=>'Los saltos son 1, 4, 9, 16…',()=>'Multiplica por 2, luego por 3, luego por 4, y así sucesivamente.',
+ d=>`Alterna ×2 y +${d}.`,d=>`Hay dos series intercaladas: el 1.º, 3.º y 5.º suben ${d}; el 2.º y 4.º se duplican.`,
+ c=>`Suma los dos anteriores y añade ${c}.`,d=>`El salto se triplica cada vez: ${d}, ${3*d}, ${9*d}…`],
+ l:[k=>`Avanza ${k} letra${k>1?'s':''} en el alfabeto cada vez.`,k=>`Retrocede ${k} letra${k>1?'s':''} en el alfabeto cada vez.`,()=>'El salto crece de uno en uno: 1, 2, 3, 4…',
+ (p,q)=>`Alterna saltos de ${p} y ${q} letras.`,()=>'Hay dos series intercaladas: una avanza desde la A y la otra retrocede desde la Z.'],
+ g:[st=>`La flecha gira ${Math.abs(st)}° ${cw(st,'en sentido horario','en sentido antihorario')} cada vez.`,up=>`Cada vez hay un punto ${up?'más':'menos'}.`,
+ ()=>'Tres formas se repiten en orden y se alternan rellena y vacía.',st=>`La flecha gira 90° ${cw(st,'en sentido horario','en sentido antihorario')} cada vez y se alternan rellena y vacía.`]},
+pt:{n:[d=>`Sobe ${d} a cada vez.`,d=>`Desce ${d} a cada vez.`,r=>`Cada número é ${r} vezes o anterior.`,()=>'Cada número é a metade do anterior.',
+ (p,q)=>`Alterna +${p} e +${q}.`,(p,q)=>`Alterna +${p} e −${q}.`,
+ c=>`São quadrados (1, 4, 9, 16…)${c?` mais ${c}`:''}.`,c=>`São cubos (1, 8, 27, 64…)${c?` mais ${c}`:''}.`,
+ d=>`O salto cresce ${d} a cada vez: ${d}, ${2*d}, ${3*d}…`,()=>'Cada número é a soma dos dois anteriores.',k=>`O salto dobra a cada vez: ${k}, ${2*k}, ${4*k}…`,
+ c=>`Dobre o número anterior e some ${c}.`,c=>`Dobre o número anterior e subtraia ${c}.`,c=>`São 1×2, 2×3, 3×4…${c?` mais ${c}`:''}.`,
+ ()=>'São números primos em ordem (divisíveis só por 1 e por eles mesmos).',(p,q)=>`Há duas sequências intercaladas: o 1º, 3º e 5º sobem ${p}; o 2º e 4º descem ${q}.`,
+ ()=>'Cada número é a soma dos três anteriores.',()=>'Os saltos são 1, 4, 9, 16…',()=>'Multiplique por 2, depois por 3, depois por 4, e assim por diante.',
+ d=>`Alterna ×2 e +${d}.`,d=>`Há duas sequências intercaladas: o 1º, 3º e 5º sobem ${d}; o 2º e 4º dobram.`,
+ c=>`Some os dois anteriores e acrescente ${c}.`,d=>`O salto triplica a cada vez: ${d}, ${3*d}, ${9*d}…`],
+ l:[k=>`Avança ${k} letra${k>1?'s':''} no alfabeto a cada vez.`,k=>`Volta ${k} letra${k>1?'s':''} no alfabeto a cada vez.`,()=>'O salto cresce de um em um: 1, 2, 3, 4…',
+ (p,q)=>`Alterna saltos de ${p} e ${q} letras.`,()=>'Há duas sequências intercaladas: uma avança a partir do A e a outra volta a partir do Z.'],
+ g:[st=>`A seta gira ${Math.abs(st)}° no sentido ${cw(st,'horário','anti-horário')} a cada vez.`,up=>`A cada vez há um ponto a ${up?'mais':'menos'}.`,
+ ()=>'Três formas se repetem em ordem, alternando cheia e vazada.',st=>`A seta gira 90° no sentido ${cw(st,'horário','anti-horário')} a cada vez, alternando cheia e vazada.`]},
+ru:{n:[d=>`Каждый раз прибавляется ${d}.`,d=>`Каждый раз вычитается ${d}.`,r=>`Каждое число в ${r} раза больше предыдущего.`,()=>'Каждое число вдвое меньше предыдущего.',
+ (p,q)=>`Чередуются +${p} и +${q}.`,(p,q)=>`Чередуются +${p} и −${q}.`,
+ c=>`Это квадраты чисел (1, 4, 9, 16…)${c?` плюс ${c}`:''}.`,c=>`Это кубы чисел (1, 8, 27, 64…)${c?` плюс ${c}`:''}.`,
+ d=>`Шаг каждый раз растёт на ${d}: ${d}, ${2*d}, ${3*d}…`,()=>'Каждое число — сумма двух предыдущих.',k=>`Шаг каждый раз удваивается: ${k}, ${2*k}, ${4*k}…`,
+ c=>`Предыдущее число умножают на 2 и прибавляют ${c}.`,c=>`Предыдущее число умножают на 2 и вычитают ${c}.`,c=>`Это 1×2, 2×3, 3×4…${c?` плюс ${c}`:''}.`,
+ ()=>'Это простые числа по порядку (делятся только на 1 и на себя).',(p,q)=>`Чередуются два ряда: 1-е, 3-е и 5-е числа растут на ${p}, 2-е и 4-е уменьшаются на ${q}.`,
+ ()=>'Каждое число — сумма трёх предыдущих.',()=>'Шаги: 1, 4, 9, 16…',()=>'Умножают на 2, затем на 3, затем на 4 и так далее.',
+ d=>`Чередуются ×2 и +${d}.`,d=>`Чередуются два ряда: 1-е, 3-е и 5-е числа растут на ${d}, 2-е и 4-е удваиваются.`,
+ c=>`Сложите два предыдущих числа и прибавьте ${c}.`,d=>`Шаг каждый раз утраивается: ${d}, ${3*d}, ${9*d}…`],
+ l:[k=>`Каждый раз сдвиг на ${k} ${RU(k,'букву','буквы','букв')} вперёд по алфавиту.`,k=>`Каждый раз сдвиг на ${k} ${RU(k,'букву','буквы','букв')} назад по алфавиту.`,()=>'Сдвиг каждый раз растёт на один: 1, 2, 3, 4…',
+ (p,q)=>`Чередуются сдвиги на ${p} и на ${q} ${RU(q,'букву','буквы','букв')}.`,()=>'Чередуются два ряда: один идёт вперёд от A, другой назад от Z.'],
+ g:[st=>`Стрелка каждый раз поворачивается на ${Math.abs(st)}° ${cw(st,'по часовой стрелке','против часовой стрелки')}.`,up=>`Каждый раз точек становится на одну ${up?'больше':'меньше'}.`,
+ ()=>'Три фигуры повторяются по порядку, закрашенная и пустая чередуются.',st=>`Стрелка каждый раз поворачивается на 90° ${cw(st,'по часовой стрелке','против часовой стрелки')}, закрашенная и пустая чередуются.`]}};
 
 /* ================= state ================= */
 const K='brainwx.v1',KS='brainwx.settings';
 const DK=['mem','spd','rsn'];
 const POP={mem:{m:6,s:1.2},spd:{m:14,s:4},rsn:{m:6,s:2.2}};
-const WX=[{c:'var(--rain)',k:'rain',dark:1},{c:'var(--cloud)',k:'cloud'},{c:'var(--sun)',k:'sun'},{c:'var(--clear)',k:'clear',dark:1}];
+const WX=[{c:'var(--rain)',k:'rain',dark:1},{c:'var(--cloud)',k:'cloud'},{c:'var(--sun)',k:'sun'},{c:'var(--clear)',k:'clear'}];
 const AD_SEC=5,AD_FREE_DAYS=3;
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
@@ -344,7 +876,7 @@ const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=()=>ymd(new Date());
 const rnd=n=>Math.floor(Math.random()*n);
 const CP=()=>window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()?Capacitor.Plugins:null;
-const buzz=ms=>{try{const H=CP()&&CP().Haptics;if(H)H.impact({style:ms>=30?'MEDIUM':'LIGHT'});else navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+const buzz=ms=>{if(!cfg.vibration)return;try{const H=CP()&&CP().Haptics;if(H)H.impact({style:ms>=30?'MEDIUM':'LIGHT'});else navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 
 function seed(){let s=7,r=()=>(s=s*16807%2147483647)/2147483647;const log=[];
   for(let i=13;i>=1;i--){const d=new Date();d.setDate(d.getDate()-i);const f=Math.sin(i/2)*.8;
@@ -355,9 +887,12 @@ function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
 let st=load();
 let cfg=(()=>{try{return JSON.parse(localStorage.getItem(KS))||{}}catch(e){return{}}})();
 if(!cfg.installed)cfg.installed=today();
-if(cfg.lang==null)cfg.lang='auto';if(cfg.theme==null)cfg.theme='auto';if(cfg.sound==null)cfg.sound=true;
+if(cfg.lang==null)cfg.lang='auto';if(cfg.theme==null)cfg.theme='auto';if(cfg.sound==null)cfg.sound=true;if(cfg.vibration==null)cfg.vibration=true;
 const saveCfg=()=>{try{localStorage.setItem(KS,JSON.stringify(cfg))}catch(e){}};saveCfg();
-const lang=()=>cfg.lang!=='auto'?cfg.lang:((navigator.language||'ja').toLowerCase().startsWith('ja')?'ja':'en');
+/* device language -> one of LANGS; Chinese splits by script (Taiwan, Hong Kong, Macau and zh-Hant use Traditional) */
+const devLang=()=>{for(const raw of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'ja'])){const l=String(raw).toLowerCase();
+  if(l.startsWith('zh'))return /hant|tw|hk|mo/.test(l)?'zh-Hant':'zh-Hans';const b=l.split('-')[0];if(LANGS.some(x=>x[0]===b))return b}return 'en'};
+const lang=()=>cfg.lang!=='auto'&&T[cfg.lang]?cfg.lang:devLang();
 let L=T[lang()];
 
 /* ================= ads policy ================= */
@@ -416,10 +951,10 @@ function icon(k){
   const sun=c=>`<g class="spin"><circle cx="44" cy="40" r="17" fill="${c}"/>`+[...Array(8)].map((_,i)=>`<rect x="42" y="8" width="4" height="10" rx="2" fill="${c}" transform="rotate(${i*45} 44 40)"/>`).join('')+'</g>';
   const cloud=(x,y,f,cl='')=>`<g transform="translate(${x} ${y})"><g class="${cl}"><ellipse cx="30" cy="40" rx="30" ry="14" fill="${f}"/><circle cx="22" cy="30" r="14" fill="${f}"/><circle cx="40" cy="24" r="18" fill="${f}"/></g></g>`;
   const sh='rgba(11,20,51,.25)';
-  if(k==='clear')return `<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="rgba(255,255,255,.12)"/><g transform="translate(4 8)">${sun('#fff8c9')}</g></svg>`;
-  if(k==='sun')return `<svg viewBox="0 0 96 96" aria-hidden="true"><g transform="translate(-4 -4)">${sun('#e8452c')}</g>${cloud(30,34,sh,'drift')}${cloud(28,30,'#fff','drift')}</svg>`;
+  if(k==='clear')return `<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="rgba(255,255,255,.12)"/><g transform="translate(4 8)">${sun('#ffe14d')}</g></svg>`;
+  if(k==='sun')return `<svg viewBox="0 0 96 96" aria-hidden="true"><g transform="translate(-4 -4)">${sun('#f28a1c')}</g>${cloud(30,34,sh,'drift')}${cloud(28,30,'#fff','drift')}</svg>`;
   if(k==='cloud')return `<svg viewBox="0 0 96 96" aria-hidden="true">${cloud(20,12,'rgba(255,255,255,.55)','drift')}${cloud(10,28,sh)}${cloud(8,24,'#fff')}</svg>`;
-  return `<svg viewBox="0 0 96 96" aria-hidden="true">${cloud(16,8,'#c8d0f5')}${[24,40,56,72].map((x,i)=>`<g class="drop" style="animation-delay:${i*.25}s"><rect x="${x}" y="${66+i%2*6}" width="4" height="14" rx="2" fill="#9fb0ff" transform="rotate(15 ${x} 70)"/></g>`).join('')}</svg>`;
+  return `<svg viewBox="0 0 96 96" aria-hidden="true">${cloud(16,8,'#c8d0f5')}${[24,40,56,72].map((x,i)=>`<g class="drop" style="animation-delay:${i*.25}s"><rect x="${x}" y="${66+i%2*6}" width="4" height="14" rx="2" fill="#d6e4ff" transform="rotate(15 ${x} 70)"/></g>`).join('')}</svg>`;
 }
 function cellsHTML(e,zs){return DK.map((k,i)=>{const w=wx(zs[i]);
   return `<div class="cell${w.dark?' dark':''}" style="background:${w.c}">${icon(w.k)}<div class="dom">${L.dom[k]} ・ <span class="num">${e[k]}</span>${L.unit[k]}</div><div class="wx">${L.wx[wxi(zs[i])]}</div><div class="ix num">${idx(zs[i])}<small>${L.ix}</small></div></div>`}).join('')}
@@ -453,15 +988,16 @@ function streak(){const ds=new Set(st.log.map(e=>e.d));let n=0;const d=new Date(
 /* ================= render ================= */
 function applyLang(){L=T[lang()];document.documentElement.lang=lang();document.title=L.appName;
   document.querySelectorAll('[data-t]').forEach(el=>{const v=L[el.dataset.t];if(typeof v==='string')el.textContent=v});
-  $('lang').options[0].textContent=L.auto;$('lang').value=cfg.lang;
+  const ls=$('lang');if(ls.options.length<2)LANGS.forEach(([v,n])=>ls.add(new Option(n,v)));ls.options[0].textContent=L.auto;ls.value=cfg.lang;
   const th=$('theme');th.options[0].textContent=L.auto;th.options[1].textContent=L.light;th.options[2].textContent=L.dark;th.value=cfg.theme;
-  $('testrows').innerHTML=L.tests.map(t=>`<div><span>${t[0]}</span><span>${t[1]}</span></div>`).join('');
-  $('pp').href='https://dotnull.co.jp/apps/noutenki/privacy/'+(lang()==='en'?'en/':'');
+  renderExamples();$('testrows').innerHTML=L.tests.map(t=>`<div><span>${t[0]}</span><span>${t[1]}</span></div>`).join('');
+  $('pp').href='https://dotnull.co.jp/apps/noutenki/privacy/'+(lang()==='ja'?'':'en/');
   lab.setAttribute('aria-label',L.obs);render()}
 function render(){
   const n=st.log.length,Li=n-1;
   $('date').textContent=L.date(new Date());
   $('snd').setAttribute('aria-pressed',cfg.sound);$('snd').textContent=cfg.sound?L.on:L.off;
+  $('vib').setAttribute('aria-pressed',cfg.vibration);$('vib').textContent=cfg.vibration?L.on:L.off;
   $('adinfo').textContent=adFreeLeft()?L.adFree(adFreeLeft()):L.adOn;
   if(!$('reset').dataset.c)$('reset').textContent=L.reset;
   $('samp').textContent=st.sample?L.sample:n<5?L.toBase(5-n):'';
@@ -470,7 +1006,7 @@ function render(){
   if(!n){$('start').hidden=false;$('donebox').hidden=true;$('redobox').hidden=true;$('ci').textContent='—';$('sum').textContent=L.none;$('cells').innerHTML='';$('adv').innerHTML=`<li>${L.first}</li>`;$('map').innerHTML='';$('trend').innerHTML='';$('rows').innerHTML=`<div><span>${L.nolog}</span></div>`;$('s3').textContent='—';return}
   const last=st.log[Li],zs=DK.map(k=>zOf(Li,k)),done=last.d===today();
   $('ci').textContent=ciOf(Li);
-  $('sum').textContent=(done?'':L.obsOf(L.md(last.d)))+summary(zs);
+  $('sum').innerHTML=(done?'':`<i class="nb">${L.obsOf(L.md(last.d))}</i>`)+`<i class="nb">${summary(zs)}</i>`;
   $('cells').innerHTML=cellsHTML(last,zs);
   const fin=done&&!st.sample;$('start').hidden=fin;$('donebox').hidden=!fin;$('redobox').hidden=!fin;
   $('adv').innerHTML=advice(zs,Li).map(a=>`<li><b>${a[0]}</b>${a[1]}</li>`).join('');
@@ -565,47 +1101,47 @@ function runSpd(){let ok=0,ng=0,cur;
    numbers (23 rules, 4 of them combine two rules), letters (5 rules), shapes (4 rules, 2 combine rotation/cycle with fill).
    Every answer is computed from its rule. Distractors are near-misses of the answer, so guessing by size or look does not work. */
 const RN=[ // number rules: each returns [first five, answer]
- ()=>{const a=1+rnd(20),d=2+rnd(8);return[[0,1,2,3,4].map(i=>a+i*d),a+5*d]},                       // +d
- ()=>{const d=2+rnd(8),a=d*6+1+rnd(30);return[[0,1,2,3,4].map(i=>a-i*d),a-5*d]},                     // -d
- ()=>{const a=1+rnd(4),r=2+rnd(2);return[[0,1,2,3,4].map(i=>a*r**i),a*r**5]},                         // ×r
- ()=>{const a=2*(1+rnd(5));return[[16,8,4,2,1].map(k=>a*k),a/2]},                                    // ÷2
- ()=>{const p=1+rnd(5),q=6+rnd(6);const s=[1+rnd(9)];for(let i=1;i<6;i++)s.push(s[i-1]+(i%2?p:q));return[s.slice(0,5),s[5]]}, // +p,+q
- ()=>{const p=5+rnd(6),q=1+rnd(4);const s=[2+rnd(9)];for(let i=1;i<6;i++)s.push(s[i-1]+(i%2?p:-q));return[s.slice(0,5),s[5]]}, // +p,-q
- ()=>{const c=rnd(6);return[[1,2,3,4,5].map(n=>n*n+c),36+c]},                                       // squares
- ()=>{const c=rnd(3);return[[1,2,3,4,5].map(n=>n**3+c),216+c]},                                     // cubes
- ()=>{const a=1+rnd(9),d=1+rnd(4);return[[0,1,2,3,4].map(i=>a+d*i*(i+1)/2),a+d*15]},                 // steps d,2d,3d
- ()=>{const s=[1+rnd(3),2+rnd(3)];while(s.length<6)s.push(s.at(-1)+s.at(-2));return[s.slice(0,5),s[5]]}, // sum of two before
- ()=>{const a=1+rnd(9),k=1+rnd(3);return[[0,1,3,7,15].map(v=>a+k*v),a+k*31]},                       // steps double
- ()=>{const c=1+rnd(3),s=[1+rnd(4)];while(s.length<6)s.push(s.at(-1)*2+c);return[s.slice(0,5),s[5]]}, // ×2+c
- ()=>{const c=1+rnd(2),s=[c+2+rnd(4)];while(s.length<6)s.push(s.at(-1)*2-c);return[s.slice(0,5),s[5]]}, // ×2-c
- ()=>{const c=rnd(4);return[[1,2,3,4,5].map(n=>n*(n+1)+c),42+c]},                                     // n(n+1)
- ()=>{const P=[2,3,5,7,11,13,17,19,23,29,31,37],o=rnd(5);return[P.slice(o,o+5),P[o+5]]},            // primes
- ()=>{const a=1+rnd(9),p=2+rnd(5),b=20+rnd(20),q=1+rnd(4);return[[a,b,a+p,b-q,a+2*p],b-2*q]},        // two series interleaved
- ()=>{const s=[1,1,2].map(v=>v*(1+rnd(2)));while(s.length<7)s.push(s.at(-1)+s.at(-2)+s.at(-3));return[s.slice(1,6),s[6]]}, // sum of three before
- ()=>{const a=1+rnd(9);return[[0,1,5,14,30].map(v=>a+v),a+55]},                                       // steps 1,4,9,16
- ()=>{const s=[1+rnd(2)];for(let i=2;i<=6;i++)s.push(s.at(-1)*i);return[s.slice(0,5),s[5]]},          // ×2,×3,×4…
- ()=>{const d=1+rnd(5),s=[1+rnd(5)];for(let i=1;i<6;i++)s.push(i%2?s.at(-1)*2:s.at(-1)+d);return[s.slice(0,5),s[5]]}, // combo: ×2 and +d alternate
- ()=>{const a=1+rnd(5),d=2+rnd(4),b=1+rnd(3);return[[a,b,a+d,b*2,a+2*d],b*4]},                       // combo: +d series and ×2 series interleaved
- ()=>{const c=1+rnd(2),s=[1+rnd(3),2+rnd(3)];while(s.length<6)s.push(s.at(-1)+s.at(-2)+c);return[s.slice(0,5),s[5]]}, // combo: sum of two + c
- ()=>{const a=1+rnd(5),d=1+rnd(2),s=[a];for(let i=0;i<5;i++)s.push(s.at(-1)+d*3**i);return[s.slice(0,5),s[5]]}, // combo: steps ×3
+ ()=>{const a=1+rnd(20),d=2+rnd(8);return[[0,1,2,3,4].map(i=>a+i*d),a+5*d,[d]]},                       // +d
+ ()=>{const d=2+rnd(8),a=d*6+1+rnd(30);return[[0,1,2,3,4].map(i=>a-i*d),a-5*d,[d]]},                     // -d
+ ()=>{const a=1+rnd(4),r=2+rnd(2);return[[0,1,2,3,4].map(i=>a*r**i),a*r**5,[r]]},                         // ×r
+ ()=>{const a=2*(1+rnd(5));return[[16,8,4,2,1].map(k=>a*k),a/2,[]]},                                    // ÷2
+ ()=>{const p=1+rnd(5),q=6+rnd(6);const s=[1+rnd(9)];for(let i=1;i<6;i++)s.push(s[i-1]+(i%2?p:q));return[s.slice(0,5),s[5],[p,q]]}, // +p,+q
+ ()=>{const p=5+rnd(6),q=1+rnd(4);const s=[2+rnd(9)];for(let i=1;i<6;i++)s.push(s[i-1]+(i%2?p:-q));return[s.slice(0,5),s[5],[p,q]]}, // +p,-q
+ ()=>{const c=rnd(6);return[[1,2,3,4,5].map(n=>n*n+c),36+c,[c]]},                                       // squares
+ ()=>{const c=rnd(3);return[[1,2,3,4,5].map(n=>n**3+c),216+c,[c]]},                                     // cubes
+ ()=>{const a=1+rnd(9),d=1+rnd(4);return[[0,1,2,3,4].map(i=>a+d*i*(i+1)/2),a+d*15,[d]]},                 // steps d,2d,3d
+ ()=>{const s=[1+rnd(3),2+rnd(3)];while(s.length<6)s.push(s.at(-1)+s.at(-2));return[s.slice(0,5),s[5],[]]}, // sum of two before
+ ()=>{const a=1+rnd(9),k=1+rnd(3);return[[0,1,3,7,15].map(v=>a+k*v),a+k*31,[k]]},                       // steps double
+ ()=>{const c=1+rnd(3),s=[1+rnd(4)];while(s.length<6)s.push(s.at(-1)*2+c);return[s.slice(0,5),s[5],[c]]}, // ×2+c
+ ()=>{const c=1+rnd(2),s=[c+2+rnd(4)];while(s.length<6)s.push(s.at(-1)*2-c);return[s.slice(0,5),s[5],[c]]}, // ×2-c
+ ()=>{const c=rnd(4);return[[1,2,3,4,5].map(n=>n*(n+1)+c),42+c,[c]]},                                     // n(n+1)
+ ()=>{const P=[2,3,5,7,11,13,17,19,23,29,31,37],o=rnd(5);return[P.slice(o,o+5),P[o+5],[]]},            // primes
+ ()=>{const a=1+rnd(9),p=2+rnd(5),b=20+rnd(20),q=1+rnd(4);return[[a,b,a+p,b-q,a+2*p],b-2*q,[p,q]]},        // two series interleaved
+ ()=>{const s=[1,1,2].map(v=>v*(1+rnd(2)));while(s.length<7)s.push(s.at(-1)+s.at(-2)+s.at(-3));return[s.slice(1,6),s[6],[]]}, // sum of three before
+ ()=>{const a=1+rnd(9);return[[0,1,5,14,30].map(v=>a+v),a+55,[]]},                                       // steps 1,4,9,16
+ ()=>{const s=[1+rnd(2)];for(let i=2;i<=6;i++)s.push(s.at(-1)*i);return[s.slice(0,5),s[5],[]]},          // ×2,×3,×4…
+ ()=>{const d=1+rnd(5),s=[1+rnd(5)];for(let i=1;i<6;i++)s.push(i%2?s.at(-1)*2:s.at(-1)+d);return[s.slice(0,5),s[5],[d]]}, // combo: ×2 and +d alternate
+ ()=>{const a=1+rnd(5),d=2+rnd(4),b=1+rnd(3);return[[a,b,a+d,b*2,a+2*d],b*4,[d]]},                       // combo: +d series and ×2 series interleaved
+ ()=>{const c=1+rnd(2),s=[1+rnd(3),2+rnd(3)];while(s.length<6)s.push(s.at(-1)+s.at(-2)+c);return[s.slice(0,5),s[5],[c]]}, // combo: sum of two + c
+ ()=>{const a=1+rnd(5),d=1+rnd(2),s=[a];for(let i=0;i<5;i++)s.push(s.at(-1)+d*3**i);return[s.slice(0,5),s[5],[d]]}, // combo: steps ×3
 ];
 const ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const RL=[ // letter rules on indices 0-25
- ()=>{const k=1+rnd(4),a=rnd(26-6*k);return[[0,1,2,3,4].map(i=>a+i*k),a+5*k,k]},
- ()=>{const k=1+rnd(3),a=25-rnd(26-6*k);return[[0,1,2,3,4].map(i=>a-i*k),a-5*k,k]},
- ()=>{const a=rnd(10);return[[0,1,3,6,10].map(v=>a+v),a+15,5]},
- ()=>{const p=1+rnd(2),q=3+rnd(2),a=rnd(26-3*(p+q)),s=[a];for(let i=1;i<6;i++)s.push(s.at(-1)+(i%2?p:q));return[s.slice(0,5),s[5],q]},
- ()=>{const a=rnd(6),b=25-rnd(6);return[[a,b,a+1,b-1,a+2],b-2,1]},
+ ()=>{const k=1+rnd(4),a=rnd(26-6*k);return[[0,1,2,3,4].map(i=>a+i*k),a+5*k,k,[k]]},
+ ()=>{const k=1+rnd(3),a=25-rnd(26-6*k);return[[0,1,2,3,4].map(i=>a-i*k),a-5*k,k,[k]]},
+ ()=>{const a=rnd(10);return[[0,1,3,6,10].map(v=>a+v),a+15,5,[]]},
+ ()=>{const p=1+rnd(2),q=3+rnd(2),a=rnd(26-3*(p+q)),s=[a];for(let i=1;i<6;i++)s.push(s.at(-1)+(i%2?p:q));return[s.slice(0,5),s[5],q,[p,q]]},
+ ()=>{const a=rnd(6),b=25-rnd(6);return[[a,b,a+1,b-1,a+2],b-2,1,[]]},
 ];
 const RG=[ // shape rules; an item is a key string drawn by gItem()
  ()=>{const st=(1+rnd(2))*45*(rnd(2)?1:-1),a0=rnd(8)*45,f=rnd(2),k=i=>`r:${((a0+i*st)%360+360)%360}:${f}`;
-   return[[0,1,2,3,4].map(k),k(5),[k(6),k(4),k(5).replace(/:\d$/,':'+(1-f))]]},
+   return[[0,1,2,3,4].map(k),k(5),[k(6),k(4),k(5).replace(/:\d$/,':'+(1-f))],[st]]},
  ()=>{const up=rnd(2),d=1,a=up?1+rnd(3):9,k=i=>`d:${up?a+i*d:a-i*d}`;const n=up?a+5*d:a-5*d;
-   return[[0,1,2,3,4].map(k),`d:${n}`,[`d:${n+1}`,`d:${n-1}`,`d:${n+(up?2:-2)}`].filter(x=>{const v=+x.slice(2);return v>0&&v<=9})]},
+   return[[0,1,2,3,4].map(k),`d:${n}`,[`d:${n+1}`,`d:${n-1}`,`d:${n+(up?2:-2)}`].filter(x=>{const v=+x.slice(2);return v>0&&v<=9}),[up]]},
  ()=>{const P=[0,1,2,4].sort(()=>Math.random()-.5).slice(0,3),f0=rnd(2),k=(i,f=(f0+i)%2)=>`c:${P[i%3]}:${f}`;
-   return[[0,1,2,3,4].map(i=>k(i)),k(5),[k(5,1-(f0+5)%2),k(4),k(3)]]},        // combo: 3-shape cycle + fill alternates
+   return[[0,1,2,3,4].map(i=>k(i)),k(5),[k(5,1-(f0+5)%2),k(4),k(3)],[]]},        // combo: 3-shape cycle + fill alternates
  ()=>{const st=90*(rnd(2)?1:-1),a0=rnd(4)*90,k=(i,f=i%2)=>`r:${((a0+i*st)%360+360)%360}:${f}`;
-   return[[0,1,2,3,4].map(i=>k(i)),k(5),[k(5,0),k(4),k(6,1)]]},              // combo: rotation + fill alternates
+   return[[0,1,2,3,4].map(i=>k(i)),k(5),[k(5,0),k(4),k(6,1)],[st]]},              // combo: rotation + fill alternates
 ];
 const ARROW='<path d="M20 3 L34 19 H25 V37 H15 V19 H6 Z"/>';
 function gItem(key){const [t,a,b]=key.split(':');const fill=b==='1';
@@ -614,27 +1150,27 @@ function gItem(key){const [t,a,b]=key.split(':');const fill=b==='1';
   if(t==='c')return wrap(SHAPES[+a]);
   const n=+a,pos=[[20,20],[8,8],[32,32],[32,8],[8,32],[8,20],[32,20],[20,8],[20,32]];
   return `<svg class="gq" viewBox="0 0 40 40" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="37" rx="6" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><g fill="currentColor">${pos.slice(0,n).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4"/>`).join('')}</g></svg>`}
-let lastRule='';
+let lastRule='',rsnMiss=[];
 function series(){let kind,ri;
   do{const r=Math.random();kind=r<.6?'n':r<.8?'l':'g';ri=rnd((kind==='n'?RN:kind==='l'?RL:RG).length)}while(kind+ri===lastRule);
   lastRule=kind+ri;
-  if(kind==='n'){const[s,ans]=RN[ri]();const step=Math.abs(s[4]-s[3])||1,set=new Set([ans]),off=[1,-1,2,-2,step,-step,s[4]-s[3]];let g=0;
+  if(kind==='n'){const[s,ans,x]=RN[ri]();const step=Math.abs(s[4]-s[3])||1,set=new Set([ans]),off=[1,-1,2,-2,step,-step,s[4]-s[3]];let g=0;
     while(set.size<4&&g++<200){const v=ans+off[rnd(off.length)]*(1+rnd(2));if(v>0&&Number.isInteger(v))set.add(v)}
     while(set.size<4)set.add(ans+set.size*3);
-    return{kind,s:s.map(String),ans:String(ans),opts:[...set].map(String).sort(()=>Math.random()-.5)}}
-  if(kind==='l'){const[s,ans,k]=RL[ri]();const set=new Set([ans]);let g=0;
+    return{kind,ri,x,s:s.map(String),ans:String(ans),opts:[...set].map(String).sort(()=>Math.random()-.5)}}
+  if(kind==='l'){const[s,ans,k,x]=RL[ri]();const set=new Set([ans]);let g=0;
     for(const o of [1,-1,k,-k,2,-2,3,-3].sort(()=>Math.random()-.5)){const v=ans+o;if(set.size<4&&v>=0&&v<26)set.add(v)}
     while(set.size<4&&g++<50)set.add(rnd(26));
-    return{kind,s:s.map(i=>ABC[i]),ans:ABC[ans],opts:[...set].map(i=>ABC[i]).sort(()=>Math.random()-.5)}}
-  const[s,ans,near]=RG[ri]();const set=new Set([ans]);for(const x of near)if(set.size<4)set.add(x);
+    return{kind,ri,x,s:s.map(i=>ABC[i]),ans:ABC[ans],opts:[...set].map(i=>ABC[i]).sort(()=>Math.random()-.5)}}
+  const[s,ans,near,x]=RG[ri]();const set=new Set([ans]);for(const x of near)if(set.size<4)set.add(x);
   let g=0;while(set.size<4&&g++<50){const t=ans.split(':');set.add(t[0]==='d'?`d:${1+rnd(9)}`:t[0]==='r'?`r:${rnd(8)*45}:${rnd(2)}`:`c:${[0,1,2,4][rnd(4)]}:${rnd(2)}`)}
-  return{kind,s,ans,opts:[...set].sort(()=>Math.random()-.5)}}
+  return{kind,ri,x,s,ans,opts:[...set].sort(()=>Math.random()-.5)}}
 function runRsn(){let ok=0,q;
   const show=v=>q.kind==='g'?gItem(v):v;
   const make=()=>{q=series();$('sq').className='seq num'+(q.kind==='g'?' gseq':'');
     $('sq').innerHTML=q.kind==='g'?q.s.map(gItem).join('')+'<span class="gqm">?</span>':q.s.join(', ')+', ?';
     $('op').innerHTML=q.opts.map((v,i)=>`<button class="num${q.kind==='g'?' gopt':''}" style="font-size:26px;min-height:64px" data-i="${i}" aria-label="${i+1}">${show(v)}</button>`).join('')};
-  const pick=v=>{const good=v===q.ans;if(good)ok++;flash(lab,good);make()};
+  const pick=v=>{const good=v===q.ans;if(good)ok++;else if(rsnMiss.length<5)rsnMiss.push({...q,picked:v});flash(lab,good);make()};
   screen(L.rsnH,'<div class="bar"><i id="tb"></i></div><div class="seq num" id="sq"></div>','<div class="two" id="op"></div>');
   $('op').onclick=e=>{const b=e.target.closest('button');if(b)pick(q.opts[+b.dataset.i])};
   keyH=e=>{const i='1234'.indexOf(e.key);if(i>=0)pick(q.opts[i])};
@@ -659,21 +1195,36 @@ function placeholderAd(){return new Promise(done=>{let left=AD_SEC;
     if(left>0)b.textContent=L.adWait(left);else{clearInterval(timer);b.disabled=false;b.textContent=L.adGo;b.onclick=done}},1000)})}
 
 function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=document.createElement('div');c.className='confetti';
-  const cols=['#f7e463','#e8452c','#4fc1c6','#eef1ff'];c.innerHTML=[...Array(40)].map(()=>`<i style="left:${rnd(100)}%;background:${cols[rnd(4)]};animation-delay:${Math.random()*.6}s;animation-duration:${1.2+Math.random()}s"></i>`).join('');
+  const cols=['#f7e463','#5cc8f5','#f28a1c','#eef1ff'];c.innerHTML=[...Array(40)].map(()=>`<i style="left:${rnd(100)}%;background:${cols[rnd(4)]};animation-delay:${Math.random()*.6}s;animation-duration:${1.2+Math.random()}s"></i>`).join('');
   $('app').appendChild(c);setTimeout(()=>c.remove(),3000)}
 
 function showResult(){mode='result';const Li=st.log.length-1,e=st.log[Li],zs=DK.map(k=>zOf(Li,k)),target=ciOf(Li),sm=summary(zs);
   const w=wxi(zs.reduce((a,b)=>a+b,0)/3),isBest=prevBest&&target>prevBest;
-  screen(L.res,`<div class="rise"><b class="num" style="font-size:clamp(72px,26vw,112px);line-height:1;display:block" id="cnt">0</b><p class="note" style="margin-top:0">${L.resCi}</p>${isBest?`<p class="pop" style="color:var(--accent);font-weight:700;margin:0">★ ${L.newBest}</p>`.replace('★',glyph(4).replace('<svg','<svg width="18" height="18" style="vertical-align:-3px"').replace(/currentColor/g,'#f5b400')):''}<p style="font-size:20px;font-weight:700;margin:4px 0 14px">${sm}</p></div><div class="cells rise live" style="text-align:left;animation-delay:.2s">${cellsHTML(e,zs)}</div>`,
-    `<div class="two"><button id="shr">${L.share}</button><button class="pri" id="fin" style="font-size:18px;min-height:56px">${L.home}</button></div>`,false);
+  screen(L.res,`<div class="rise"><b class="num" style="font-size:clamp(72px,26vw,112px);line-height:1;display:block" id="cnt">0</b><p class="note" style="margin-top:0">${L.resCi}</p>${isBest?`<p class="pop" style="color:var(--accent);font-weight:700;margin:0">★ ${L.newBest}</p>`.replace('★',glyph(4).replace('<svg','<svg width="18" height="18" style="vertical-align:-3px"').replace(/currentColor/g,'#f5b400')):''}<p style="font-size:20px;font-weight:700;margin:4px 0 14px">${sm}</p></div><div class="cells rise live" style="text-align:left;animation-delay:.2s">${cellsHTML(e,zs)}</div>${rsnMiss.length?`<details class="xp" id="xp"><summary>${L.expBtn(rsnMiss.length)}</summary>${rsnMiss.map(m=>expItem(m,m.picked)).join('')}</details>`:''}`,
+    `<div class="two"><button id="shr" style="font-size:18px;min-height:56px">${L.share}</button><button class="pri" id="fin" style="font-size:18px;min-height:56px">${L.home}</button></div>`,false);
   const t0=performance.now(),el=$('cnt');
   const step=t=>{const p=Math.min(1,(t-t0)/800);el.textContent=Math.round(target*(1-(1-p)**3));if(p<1&&$('cnt'))requestAnimationFrame(step)};
   matchMedia('(prefers-reduced-motion:reduce)').matches?el.textContent=target:requestAnimationFrame(step);
   buzz(30);setTimeout(()=>SFX.result(w),300);if(isBest||w===3)setTimeout(confetti,500);
   $('shr').onclick=async()=>{const txt=L.shareTxt(target,sm);const copy=async()=>{try{await navigator.clipboard.writeText(txt);toast(L.copied)}catch(e){toast(txt)}};try{const SH=CP()&&CP().Share;if(SH)await SH.share({text:txt,url:'https://dotnull.co.jp/apps/noutenki/'});else if(navigator.share)await navigator.share({text:txt});else await copy()}catch(err){if(err&&err.name!=='AbortError')await copy()}};
-  $('fin').onclick=()=>{close();setTab('today',false)}}
+  const xp=$('xp');if(xp)xp.ontoggle=()=>{const b=lab.querySelector('.lbody');b.style.justifyContent=xp.open?'flex-start':'';if(xp.open)xp.scrollIntoView({behavior:'smooth',block:'start'})};
+  $('fin').onclick=()=>{close();setTab('today',false);if(w>=2||isBest)askReview()}}
 
-const begin=()=>{res={};openLayer('test');SFX.blip();
+/* store rating: the OS's own dialog, after a good result once there are 5+ real check-ins; at most every 60 days, 3 times in all (the OS may show it less) */
+function askReview(){const R=CP()&&CP().InAppReview;if(!R||st.sample||st.log.length<5||(cfg.rvN||0)>=3)return;
+  if(cfg.rvAt&&Date.now()-new Date(cfg.rvAt).getTime()<60*864e5)return;
+  cfg.rvAt=today();cfg.rvN=(cfg.rvN||0)+1;saveCfg();setTimeout(()=>{try{R.requestReview().catch(()=>{})}catch(e){}},700)}
+
+/* a solved puzzle: the series with the answer filled in, the steps between numbers, the rule in words, and the answer */
+function expItem(q,you,head){const g=q.kind==='g',show=v=>g?gItem(v):`<b>${v}</b>`;
+  const seq=g?q.s.map(gItem).join('')+`<span class="ans">${gItem(q.ans)}</span>`:`${q.s.join(', ')}, <span class="ans">${q.ans}</span>`;
+  let diff='';if(q.kind==='n'){const a=[...q.s,q.ans].map(Number);diff=`<div class="xd num">${L.expDiff}: ${a.slice(1).map((v,i)=>{const d=v-a[i];return(d>=0?'+':'−')+Math.abs(d)}).join('  ')}</div>`}
+  return `<div class="xi">${head?`<h3>${head}</h3>`:''}<div class="xs num${g?' gseq':''}">${seq}</div>${diff}<p>${EXP[lang()][q.kind][q.ri](...q.x)}</p><div class="xa">${L.expAns}: ${show(q.ans)}${you!=null?` ・ ${L.expYou}: ${show(you)}`:''}</div></div>`}
+const EXAMPLES=[{kind:'n',ri:4,x:[3,2],s:['2','5','7','10','12'],ans:'15'},{kind:'l',ri:0,x:[2],s:['A','C','E','G','I'],ans:'K'},
+  {kind:'g',ri:3,x:[90],s:[0,1,2,3,4].map(i=>`r:${i*90%360}:${i%2}`),ans:'r:90:1'}];
+function renderExamples(){$('examples').innerHTML=EXAMPLES.map((q,i)=>expItem(q,null,L.exK[i])).join('')}
+
+const begin=()=>{res={};rsnMiss=[];openLayer('test');SFX.blip();
   intro(1,L.memT,L.memD,'<p class="num" style="font-size:40px;margin:6px 0;letter-spacing:.3em">3 → 8 → 1</p>',runMem)};
 $('start').onclick=begin;$('redo').onclick=()=>{$('redobox').open=false;begin()};
 $('reset').onclick=()=>{const b=$('reset');if(b.dataset.c){st={log:[],sample:false};save();delete b.dataset.c;render()}else{b.dataset.c=1;b.textContent=L.resetC;setTimeout(()=>{if(b.dataset.c){delete b.dataset.c;b.textContent=L.reset}},4000)}};
@@ -684,6 +1235,7 @@ mq.addEventListener?mq.addEventListener('change',applyTheme):mq.addListener(appl
 $('theme').onchange=e=>{cfg.theme=e.target.value;saveCfg();applyTheme()};
 $('lang').onchange=e=>{cfg.lang=e.target.value;saveCfg();applyLang()};
 $('snd').onclick=()=>{cfg.sound=!cfg.sound;saveCfg();render();SFX.blip()};
+$('vib').onclick=()=>{cfg.vibration=!cfg.vibration;saveCfg();render();if(cfg.vibration)buzz(10)};
 $('tutbtn').onclick=tutorial;
 $('adpriv').onclick=()=>window.NativeAds&&NativeAds.showPrivacyOptions&&NativeAds.showPrivacyOptions();
 // the native layer calls this once it knows whether the EU/UK consent form must stay reachable
