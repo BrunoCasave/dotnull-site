@@ -240,6 +240,27 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-size:
 footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
 footer .links { display: flex; gap: 18px; flex-wrap: wrap; }
 .mail { user-select: all; }
+
+/* ---------- calls to action ---------- */
+.bar .dl { white-space: nowrap; }
+@media (max-width: 440px) { .lang select { max-width: 7.4em; padding: 6px 8px; } .brand img { height: 38px; } }
+.cta { margin-top: 32px; display: grid; justify-items: start; gap: 12px; }
+.cta .cta-line { font-weight: 700; }
+.stores .cta-alt { flex-basis: 100%; font-size: .85rem; }
+.cta-alt a { color: var(--sub); }
+.final .stores .cta-alt { text-align: center; }
+.stick { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; align-items: center; gap: 12px;
+  padding: 10px max(14px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+  background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(8px); border-top: 1px solid var(--line);
+  box-shadow: 0 -8px 24px -16px rgba(58,46,34,.35); transform: translateY(110%); transition: transform .25s ease; }
+.stick.on { transform: none; }
+@media (prefers-reduced-motion: reduce) { .stick { transition: none; } }
+.stick img { width: 44px; height: 44px; border-radius: 11px; flex: none; }
+.stick .tx { flex: 1; min-width: 0; line-height: 1.35; }
+.stick .tx b { display: block; font-size: .92rem; text-wrap: balance; }
+.stick .tx small { color: var(--sub); font-size: .78rem; }
+.stick .btn { min-height: 46px; padding: 6px 16px; white-space: nowrap; flex: none; }
+body.has-stick footer { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
 </style>
 
 <script type="application/ld+json">
@@ -298,7 +319,7 @@ footer .links { display: flex; gap: 18px; flex-wrap: wrap; }
       <div class="eyebrow" data-i18n="hero.eyebrow">Pixel-art reptiles × focus timer</div>
       <h1 data-i18n="hero.title">Put your phone down.<br><em>Watch it grow.</em></h1>
       <p class="lead" data-i18n="hero.lead">Terrapi is a tiny reptile pet that grows while you're not touching your phone. Studying, working, chores, reading. The longer your phone stays down, the more it grows: the egg hatches, and your little one becomes a leopard gecko or a tortoise.</p>
-      <div class="stores" data-stores></div>
+      <div class="stores" data-stores data-place="hero"></div>
       <p class="soon" data-soon></p>
     </div>
     <div class="trybox">
@@ -369,6 +390,7 @@ footer .links { display: flex; gap: 18px; flex-wrap: wrap; }
     </div>
     <div class="grid6" id="zgrid" role="tabpanel"></div>
     <p class="colnote" data-i18n="zukan.note">5 eggs, 5 babies, 30 children and 30 adults. 70 looks in all.</p>
+    <div class="cta"><p class="cta-line" data-i18n="cta.zukan">Meet the rest by raising them. Start free, with one egg.</p><div class="stores" data-stores data-place="zukan"></div></div>
   </div>
 </section>
 
@@ -408,6 +430,7 @@ footer .links { display: flex; gap: 18px; flex-wrap: wrap; }
         <li data-i18n="widget.li2">At bedtime, it shows up sleeping</li>
         <li data-i18n="widget.li3">Choose from 8 screen colors (Membership)</li>
       </ul>
+      <div class="cta"><p class="cta-line" data-i18n="cta.widget">Put a little egg on your home screen tonight.</p><div class="stores" data-stores data-place="widget"></div></div>
     </div>
   </div>
 </section>
@@ -448,6 +471,7 @@ footer .links { display: flex; gap: 18px; flex-wrap: wrap; }
       <div class="plan"><div class="name" data-i18n="price.monthly">Monthly plan</div><div class="price" data-i18n="price.monthlyAmount">Per month</div><p data-i18n="price.monthlyNote">7-day free trial for eligible users. Cancel anytime.</p></div>
       <div class="plan"><div class="name" data-i18n="price.lifetime">One-time purchase</div><div class="price" data-i18n="price.lifetimeAmount">Pay once</div><p data-i18n="price.lifetimeNote">Pay once, keep it forever. No free trial.</p></div>
     </div>
+    <div class="cta"><p class="cta-line" data-i18n="cta.price">Free up to the child stage. Start by hatching your egg.</p><div class="stores" data-stores data-place="price"></div></div>
   </div>
 </section>
 
@@ -470,7 +494,7 @@ footer .links { display: flex; gap: 18px; flex-wrap: wrap; }
     <div class="device"><div class="screen"><canvas id="finalLcd" data-i18n-attr="aria-label:final.aria" aria-label="A gently wobbling egg" role="img"></canvas></div></div>
     <img class="logo" src="../img/logo.svg" width="320" height="160" alt="Terrapi">
     <h2 data-i18n="final.title">One egg.<br>Now just put your phone down.</h2>
-    <div class="stores" data-stores></div>
+    <div class="stores" data-stores data-place="final"></div>
     <p class="soon" data-soon></p>
   </div>
 </section>
@@ -484,6 +508,8 @@ footer .links { display: flex; gap: 18px; flex-wrap: wrap; }
   </div>
 </footer>
 
+<div class="stick" id="stick" hidden><img src="../img/icon-180.png" width="44" height="44" alt=""><div class="tx"><b data-i18n="stick.title">Put your phone down. Watch it grow.</b><small data-i18n="stick.sub">Free up to the child stage</small></div><a class="btn primary" id="stickBtn" href="#get" data-i18n="stick.btn">Get it free</a></div>
+
 <script src="../sprites.js"></script>
 <script src="../i18n.js"></script>
 <script>
@@ -494,6 +520,8 @@ const LINKS = {
   privacy: 'https://dotnull.co.jp/apps/terrapi/privacy/{lang}/',
   terms: 'https://dotnull.co.jp/apps/terrapi/terms/{lang}/',
   support: 'https://dotnull.co.jp/apps/terrapi/support/{lang}/',
+  applePT: '', // App Store Connect provider token: lets App Analytics count taps per place (ct)
+  ga4: '',     // Google Analytics 4 measurement ID (G-...): empty = no analytics loaded
 };
 
 (() => {
@@ -530,15 +558,38 @@ const LINKS = {
   const btn = (url, icon, top, name) => url
     ? `<a class="btn store" href="${url}" target="_blank" rel="noopener">${icon}<span><small>${top}</small>${name}</span></a>`
     : `<span class="btn store" aria-disabled="true">${icon}<span><small>${t('store.soon')}</small>${name}</span></span>`;
+  // Store links carry where on the page they were tapped, so the stores can tell placements apart:
+  // App Store campaign "ct" (counts once LINKS.applePT is set) and the Google Play install referrer (utm_*).
+  const UA = navigator.userAgent;
+  const OS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(UA) ? 'android' : '';
+  const storeUrl = (os, place) => os === 'ios'
+    ? (LINKS.appStore && `${LINKS.appStore}?${LINKS.applePT ? 'pt=' + LINKS.applePT + '&' : ''}ct=site-${lang}-${place}&mt=8`)
+    : (LINKS.googlePlay && `${LINKS.googlePlay}&referrer=${encodeURIComponent(`utm_source=official_site&utm_medium=${lang}&utm_campaign=${place}`)}`);
+  const badge = (os, place) => os === 'ios'
+    ? (LINKS.appStore
+      ? `<a class="store-badge" data-store="ios" data-place="${place}" href="${storeUrl('ios', place)}" target="_blank" rel="noopener noreferrer"><img src="${root.dataset.root || './'}assets/store-badges/app-store-${lang}.svg" alt="${t('store.iosTop')} ${t('store.iosName')}" height="40"></a>`
+      : btn('', apple, t('store.iosTop'), t('store.iosName')))
+    : (LINKS.googlePlay
+      ? `<a class="store-badge" data-store="android" data-place="${place}" href="${storeUrl('android', place)}" target="_blank" rel="noopener noreferrer"><img src="${root.dataset.root || './'}assets/store-badges/google-play-${lang}.png" alt="${t('store.playTop')} ${t('store.playName')}" width="270" height="80"></a>`
+      : btn('', play, t('store.playTop'), t('store.playName')));
+  // On a phone, show only this phone's store, with a small link to the other one.
+  const mine = OS && storeUrl(OS, 'x') ? OS : '';
   function renderLinks() {
-    const appStoreBadge = LINKS.appStore
-      ? `<a class="store-badge" href="${LINKS.appStore}" target="_blank" rel="noopener noreferrer"><img src="${root.dataset.root || './'}assets/store-badges/app-store-${lang}.svg" alt="${t('store.iosTop')} ${t('store.iosName')}" height="40"></a>`
-      : btn('', apple, t('store.iosTop'), t('store.iosName'));
-    const googlePlayBadge = LINKS.googlePlay
-      ? `<a class="store-badge" href="${LINKS.googlePlay}" target="_blank" rel="noopener noreferrer"><img src="${root.dataset.root || './'}assets/store-badges/google-play-${lang}.png" alt="${t('store.playTop')} ${t('store.playName')}" width="270" height="80"></a>`
-      : btn('', play, t('store.playTop'), t('store.playName'));
-    const storesHtml = appStoreBadge + googlePlayBadge;
-    document.querySelectorAll('[data-stores]').forEach(el => { el.innerHTML = storesHtml; });
+    document.querySelectorAll('[data-stores]').forEach(el => {
+      const place = el.dataset.place || 'page';
+      if (!mine) { el.innerHTML = badge('ios', place) + badge('android', place); return; }
+      const other = mine === 'ios' ? 'android' : 'ios';
+      const otherUrl = storeUrl(other, place);
+      el.innerHTML = badge(mine, place) + (otherUrl
+        ? `<span class="cta-alt"><a data-store="${other}" data-place="${place}" href="${otherUrl}" target="_blank" rel="noopener noreferrer">${t(other === 'ios' ? 'store.otherIos' : 'store.otherAndroid')}</a></span>`
+        : '');
+    });
+    if (mine) {
+      const dl = document.querySelector('a.dl');
+      if (dl) { dl.href = storeUrl(mine, 'header'); dl.dataset.store = mine; dl.dataset.place = 'header'; dl.target = '_blank'; dl.rel = 'noopener noreferrer'; }
+      const sb = document.getElementById('stickBtn');
+      if (sb) { sb.href = storeUrl(mine, 'sticky'); sb.dataset.store = mine; sb.dataset.place = 'sticky'; sb.target = '_blank'; sb.rel = 'noopener noreferrer'; }
+    }
     const soon = LINKS.googlePlay && !LINKS.appStore
       ? t('store.androidReady')
       : LINKS.appStore || LINKS.googlePlay ? t('store.ready') : t('store.pending');
@@ -845,13 +896,39 @@ const LINKS = {
 </script>
 
 <script>
-// On phones, the header download button opens this device's store in one tap.
+// Phones: a slim download bar appears once the top buttons scroll away, and hides again at the last section.
 (() => {
-  const ua = navigator.userAgent;
-  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  const url = ios ? LINKS.appStore : /Android/.test(ua) ? LINKS.googlePlay : '';
-  const dl = document.querySelector('a.dl[href="#get"]');
-  if (url && dl) dl.href = url;
+  const stick = document.getElementById('stick');
+  const btn = document.getElementById('stickBtn');
+  if (!stick || !btn || !btn.dataset.store || !('IntersectionObserver' in window)) return;
+  stick.hidden = false;
+  document.body.classList.add('has-stick');
+  const watch = [document.querySelector('[data-place="hero"]'), document.getElementById('get')].filter(Boolean);
+  const inView = new Set();
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)));
+    stick.classList.toggle('on', inView.size === 0);
+  });
+  watch.forEach(el => io.observe(el));
+})();
+
+// Measurement: store-button taps are sent as "store_click" events (store, place, lang) when an analytics tag is set.
+// LINKS.ga4 = 'G-XXXXXXX' loads Google Analytics 4; empty = nothing is loaded and nothing is sent.
+(() => {
+  if (LINKS.ga4) {
+    const s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(LINKS.ga4);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', LINKS.ga4);
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[data-store]');
+    if (!a || typeof window.gtag !== 'function') return;
+    gtag('event', 'store_click', { store: a.dataset.store, place: a.dataset.place || 'page', lang: document.documentElement.lang });
+  });
 })();
 </script>
 </body>
