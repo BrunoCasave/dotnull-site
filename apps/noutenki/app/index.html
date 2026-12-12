@@ -868,7 +868,7 @@ ru:{n:[d=>`Каждый раз прибавляется ${d}.`,d=>`Каждый 
 /* ================= state ================= */
 const K='brainwx.v1',KS='brainwx.settings';
 const DK=['mem','spd','rsn'];
-const POP={mem:{m:6,s:1.2},spd:{m:14,s:4},rsn:{m:6,s:2.2}};
+const POP={mem:{m:6,s:1.2},spd:{m:14,s:4},rsn:{m:8,s:2.5}};
 const WX=[{c:'var(--rain)',k:'rain',dark:1},{c:'var(--cloud)',k:'cloud'},{c:'var(--sun)',k:'sun'},{c:'var(--clear)',k:'clear'}];
 const AD_SEC=5,AD_FREE_DAYS=3;
 const $=id=>document.getElementById(id);
@@ -1152,9 +1152,12 @@ function gItem(key){const [t,a,b]=key.split(':');const fill=b==='1';
   if(t==='c')return wrap(SHAPES[+a]);
   const n=+a,pos=[[20,20],[8,8],[32,32],[32,8],[8,32],[8,20],[32,20],[20,8],[20,32]];
   return `<svg class="gq" viewBox="0 0 40 40" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="37" rx="6" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><g fill="currentColor">${pos.slice(0,n).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4"/>`).join('')}</g></svg>`}
+// difficulty tier of each rule (1 easy, 2 medium, 3 hard); the test starts at tier 1 and moves up after 2 right in a row, down after a miss
+const TIER={n:[1,1,1,1,2,2,2,3,2,2,3,3,3,3,3,2,3,3,3,3,3,3,3],l:[1,1,2,2,2],g:[1,1,2,2]};
 let lastRule='',rsnMiss=[];
-function series(){let kind,ri;
-  do{const r=Math.random();kind=r<.6?'n':r<.8?'l':'g';ri=rnd((kind==='n'?RN:kind==='l'?RL:RG).length)}while(kind+ri===lastRule);
+function series(lv=3){let kind,ri;
+  do{const r=Math.random();kind=r<.6?'n':r<.8?'l':'g';const T=TIER[kind];let pool=T.map((t,i)=>t===lv?i:-1).filter(i=>i>=0);
+    if(!pool.length)pool=T.map((t,i)=>t<=lv?i:-1).filter(i=>i>=0);ri=pool[rnd(pool.length)]}while(kind+ri===lastRule);
   lastRule=kind+ri;
   if(kind==='n'){const[s,ans,x]=RN[ri]();const step=Math.abs(s[4]-s[3])||1,set=new Set([ans]),off=[1,-1,2,-2,step,-step,s[4]-s[3]];let g=0;
     while(set.size<4&&g++<200){const v=ans+off[rnd(off.length)]*(1+rnd(2));if(v>0&&Number.isInteger(v))set.add(v)}
@@ -1167,12 +1170,12 @@ function series(){let kind,ri;
   const[s,ans,near,x]=RG[ri]();const set=new Set([ans]);for(const x of near)if(set.size<4)set.add(x);
   let g=0;while(set.size<4&&g++<50){const t=ans.split(':');set.add(t[0]==='d'?`d:${1+rnd(9)}`:t[0]==='r'?`r:${rnd(8)*45}:${rnd(2)}`:`c:${[0,1,2,4][rnd(4)]}:${rnd(2)}`)}
   return{kind,ri,x,s,ans,opts:[...set].sort(()=>Math.random()-.5)}}
-function runRsn(){let ok=0,q;
+function runRsn(){let ok=0,q,lv=1,run=0;
   const show=v=>q.kind==='g'?gItem(v):v;
-  const make=()=>{q=series();$('sq').className='seq num'+(q.kind==='g'?' gseq':'');
+  const make=()=>{q=series(lv);$('sq').className='seq num'+(q.kind==='g'?' gseq':'');
     $('sq').innerHTML=q.kind==='g'?q.s.map(gItem).join('')+'<span class="gqm">?</span>':q.s.join(', ')+', ?';
     $('op').innerHTML=q.opts.map((v,i)=>`<button class="num${q.kind==='g'?' gopt':''}" style="font-size:26px;min-height:64px" data-i="${i}" aria-label="${i+1}">${show(v)}</button>`).join('')};
-  const pick=v=>{const good=v===q.ans;if(good)ok++;else if(rsnMiss.length<5)rsnMiss.push({...q,picked:v});flash(lab,good);make()};
+  const pick=v=>{const good=v===q.ans;if(good){ok++;if(++run>=2&&lv<3){lv++;run=0}}else{lv=Math.max(1,lv-1);run=0}if(good);else if(rsnMiss.length<5)rsnMiss.push({...q,picked:v});flash(lab,good);make()};
   screen(L.rsnH,'<div class="bar"><i id="tb"></i></div><div class="seq num" id="sq"></div>','<div class="two" id="op"></div>');
   $('op').onclick=e=>{const b=e.target.closest('button');if(b)pick(q.opts[+b.dataset.i])};
   keyH=e=>{const i='1234'.indexOf(e.key);if(i>=0)pick(q.opts[i])};
