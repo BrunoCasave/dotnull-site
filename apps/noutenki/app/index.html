@@ -15,6 +15,10 @@
    LAYOUT one phone column (max 480px), scroll area + fixed bottom tab bar; tests, tutorial and ads take the full screen */
 :root{--jp:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;color-scheme:light;--bg:#eef5fc;--panel:#ffffff;--line:#d3e0ee;--ink:#13233f;--mute:#5a6a86;--nav:#ffffff;--shell:#d9e6f3;--top:#2a8be6;--topInk:#ffffff;--topMute:#e3f0ff;--heroBg:linear-gradient(180deg,#2a8be6 0,#4b9fec calc(100% - 18px),var(--bg) 100%);--heroInk:#ffffff;--heroMute:#eaf4ff;--pri:#1f78dc;--priInk:#ffffff;--accent:#1f78dc;--okf:#c8f0da;--ngf:#f9d0d6;--stripeA:#f6f9fd;--stripeB:#e9f0f8;--trendNow:#1f78dc;}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0b1433;--panel:#121d45;--line:#26346b;--ink:#eef1ff;--mute:#a6b0da;--nav:#0d1840;--shell:#060b20;--top:transparent;--topInk:#eef1ff;--topMute:#a6b0da;--heroBg:none;--heroInk:#eef1ff;--heroMute:#a6b0da;--pri:#f7e463;--priInk:#0b1433;--accent:#f7e463;--okf:#1d6b4d;--ngf:#7a1d2a;--stripeA:#101a42;--stripeB:#0e173c;--trendNow:#f7e463}
+/* light theme: header and hero take the color of the latest weather, so a rainy day never shows a bright sky */
+:root[data-wx="0"]:not([data-theme=dark]){--top:#4f5d7a;--heroBg:linear-gradient(180deg,#4f5d7a 0,#66738e calc(100% - 18px),var(--bg) 100%);--heroMute:#e3e8f2}
+:root[data-wx="1"]:not([data-theme=dark]){--top:#6e7c93;--heroBg:linear-gradient(180deg,#6e7c93 0,#8592a7 calc(100% - 18px),var(--bg) 100%);--heroMute:#eef1f6}
+:root[data-wx="3"]:not([data-theme=dark]){--top:#1a9ae0;--heroBg:linear-gradient(180deg,#1a9ae0 0,#3fb0ec calc(100% - 18px),var(--bg) 100%)}
 :root{--rain:#5d6b88;--cloud:#bcc6d3;--sun:#f7e463;--clear:#5cc8f5;--sa-b:env(safe-area-inset-bottom,0px);--sa-t:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
@@ -1004,6 +1008,7 @@ function render(){
   $('samp').textContent=st.sample?'':n<5?L.toBase(5-n):'';$('samp2').hidden=n>0;$('samp2').textContent=st.sample?L.sample:L.none;
   $('s1').textContent=st.sample?0:streak();$('s2').textContent=st.sample?0:n;
   $('start').textContent=L.start;
+  const wxv=n?String(wxi(DK.reduce((a,k)=>a+zOf(Li,k),0)/3)):'';const de=document.documentElement;if((de.dataset.wx||'')!==wxv){if(wxv)de.dataset.wx=wxv;else delete de.dataset.wx;paintTc()}
   if(!n){$('start').hidden=false;$('donebox').hidden=true;$('redobox').hidden=true;$('ci').textContent='—';$('sum').textContent=L.none;$('cells').innerHTML='';$('adv').innerHTML=`<li>${L.first}</li>`;$('map').innerHTML='';$('trend').innerHTML='';$('rows').innerHTML=`<div><span>${L.nolog}</span></div>`;$('s3').textContent='—';return}
   const last=st.log[Li],zs=DK.map(k=>zOf(Li,k)),done=last.d===today();
   $('ci').textContent=ciOf(Li);
@@ -1235,7 +1240,8 @@ $('start').onclick=begin;$('redo').onclick=()=>{$('redobox').open=false;begin()}
 $('reset').onclick=()=>{const b=$('reset');if(b.dataset.c){st={log:[],sample:false};save();delete b.dataset.c;render()}else{b.dataset.c=1;b.textContent=L.resetC;setTimeout(()=>{if(b.dataset.c){delete b.dataset.c;b.textContent=L.reset}},4000)}};
 /* light / dark: follows the device unless chosen in settings */
 const mq=matchMedia('(prefers-color-scheme: dark)');
-function applyTheme(){const t=cfg.theme==='auto'?(mq.matches?'dark':'light'):cfg.theme;document.documentElement.dataset.theme=t;$('tc').content=t==='dark'?'#0b1433':'#2a8be6'}
+function paintTc(){const de=document.documentElement;$('tc').content=de.dataset.theme==='dark'?'#0b1433':getComputedStyle(de).getPropertyValue('--top').trim()||'#2a8be6'}
+function applyTheme(){const t=cfg.theme==='auto'?(mq.matches?'dark':'light'):cfg.theme;document.documentElement.dataset.theme=t;paintTc()}
 mq.addEventListener?mq.addEventListener('change',applyTheme):mq.addListener(applyTheme);applyTheme();
 $('theme').onchange=e=>{cfg.theme=e.target.value;saveCfg();applyTheme()};
 $('lang').onchange=e=>{cfg.lang=e.target.value;saveCfg();applyLang()};
