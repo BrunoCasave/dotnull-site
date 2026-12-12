@@ -15,7 +15,11 @@
    LAYOUT one phone column (max 480px), scroll area + fixed bottom tab bar; tests, tutorial and ads take the full screen */
 :root{--jp:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;color-scheme:light;--bg:#eef5fc;--panel:#ffffff;--line:#d3e0ee;--ink:#13233f;--mute:#5a6a86;--nav:#ffffff;--shell:#d9e6f3;--top:#2a8be6;--topInk:#ffffff;--topMute:#e3f0ff;--heroBg:linear-gradient(180deg,#2a8be6 0,#4b9fec calc(100% - 18px),var(--bg) 100%);--heroInk:#ffffff;--heroMute:#eaf4ff;--pri:#1f78dc;--priInk:#ffffff;--accent:#1f78dc;--okf:#c8f0da;--ngf:#f9d0d6;--stripeA:#f6f9fd;--stripeB:#e9f0f8;--trendNow:#1f78dc;}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0b1433;--panel:#121d45;--line:#26346b;--ink:#eef1ff;--mute:#a6b0da;--nav:#0d1840;--shell:#060b20;--top:transparent;--topInk:#eef1ff;--topMute:#a6b0da;--heroBg:none;--heroInk:#eef1ff;--heroMute:#a6b0da;--pri:#f7e463;--priInk:#0b1433;--accent:#f7e463;--okf:#1d6b4d;--ngf:#7a1d2a;--stripeA:#101a42;--stripeB:#0e173c;--trendNow:#f7e463}
-:root{--rain:#5d6b88;--cloud:#bcc6d3;--sun:#f7e463;--clear:#5cc8f5;--sa-b:env(safe-area-inset-bottom,0px);--sa-t:env(safe-area-inset-top,0px)}
+/* light theme: header and hero take the color of the latest weather, so a rainy day never shows a bright sky */
+:root[data-wx="0"]:not([data-theme=dark]){--top:#4f5d7a;--heroBg:linear-gradient(180deg,#4f5d7a 0,#66738e calc(100% - 18px),var(--bg) 100%);--heroMute:#e3e8f2}
+:root[data-wx="1"]:not([data-theme=dark]){--top:#6e7c93;--heroBg:linear-gradient(180deg,#6e7c93 0,#8592a7 calc(100% - 18px),var(--bg) 100%);--heroMute:#eef1f6}
+:root[data-wx="3"]:not([data-theme=dark]){--top:#1fa9ee;--heroBg:linear-gradient(180deg,#1fa9ee 0,#4cc2f5 calc(100% - 18px),var(--bg) 100%)}
+:root{--rain:#5d6b88;--cloud:#8e9bb1;--sun:#3a8ee8;--clear:#5cc8f5;--sa-b:env(safe-area-inset-bottom,0px);--sa-t:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{background:var(--shell);color:var(--ink);font:16px/1.6 var(--jp);overflow:hidden;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
@@ -32,13 +36,19 @@ body{background:var(--shell);color:var(--ink);font:16px/1.6 var(--jp);overflow:h
 .hero span{color:var(--heroMute);font-size:14px}
 .hero .sum{display:block;font-size:20px;font-weight:700;color:var(--heroInk);margin-top:6px}
 .cells{display:grid;gap:10px}
-.cell{border-radius:16px;padding:12px 16px;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:0 14px;align-items:center;color:#0b1433}
+.cell{border-radius:16px;padding:12px 16px;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:0 14px;align-items:center;color:#fff;text-shadow:0 1px 3px rgba(0,30,70,.35)}
 .cell svg{width:64px;height:64px;grid-column:1;grid-row:1/3}
-.cell .dom{grid-column:2;font-weight:700;font-size:14px;opacity:.85}
-.cell .wx{grid-column:2;font-size:24px;font-weight:700;line-height:1.15}
+.cell .dom{grid-column:2;font-size:22px;font-weight:700;line-height:1.2}
+.cell .raw{grid-column:2;font-size:14px;opacity:.8}
 .cell .ix{grid-column:3;grid-row:1/3;text-align:right;font-size:28px;line-height:1}
 .cell .ix small{display:block;font:400 13px var(--jp);opacity:.8}
 .cell.dark{color:#eef1ff}
+.cell .raw,.cell .ix small{opacity:.95}
+.cells.row{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cells.row .cell{grid-template-columns:1fr;justify-items:center;text-align:center;padding:12px 6px;gap:2px}
+.cells.row .cell svg{grid-row:auto;grid-column:1;width:56px;height:56px}
+.cells.row .cell .dom,.cells.row .cell .raw,.cells.row .cell .ix{grid-column:1;grid-row:auto;text-align:center}
+.cells.row .cell .dom{font-size:clamp(13px,4.6vw,18px);max-width:100%;overflow-wrap:anywhere;hyphens:auto}.cells.row .cell .ix{font-size:30px;margin-top:2px}
 .cta{margin:18px 0 6px}
 .donebox{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.donebox[hidden]{display:none}.donebox svg{width:36px;height:36px;flex:none}.donebox b{display:block}.donebox span{font-size:14px;color:var(--mute);line-height:1.4;display:block}
 .redo{margin-top:8px;color:var(--mute);font-size:14px}.redo summary{cursor:pointer;padding:8px 2px;min-height:40px;list-style-position:inside}.redo[hidden]{display:none}
@@ -139,7 +149,7 @@ input{font:inherit;font-size:32px;text-align:center;letter-spacing:.2em;width:10
 /* small phones: iPhone SE (375x667), 320px-wide Android */
 @media (max-height:700px){
   .hero b{font-size:clamp(56px,20vw,80px)}.hero{padding:0 0 22px}
-  .cell{padding:8px 12px;grid-template-columns:48px minmax(0,1fr) auto}.cell svg{width:48px;height:48px}.cell .wx{font-size:20px}.cell .ix{font-size:24px}
+  .cell{padding:8px 12px;grid-template-columns:48px minmax(0,1fr) auto}.cell svg{width:48px;height:48px}.cell .dom{font-size:20px}.cell .ix{font-size:24px}
   .pad button{min-height:48px;font-size:22px}.pad{gap:6px}
   input{font-size:26px;padding:6px}
   .two button{min-height:64px}
@@ -182,7 +192,7 @@ h1,h2,h3,.lbody>p,.tut p,button{text-wrap:balance}
   <div class="scroll" id="sc">
     <section class="view on" id="v-today">
       <div class="hero"><b class="num" id="ci">—</b><span data-t="ciLabel"></span><span class="sum" id="sum"></span></div>
-      <div class="cells" id="cells"></div>
+      <div class="cells row" id="cells"></div>
       <div class="cta"><button class="pri" id="start"></button><div class="donebox" id="donebox" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--clear)"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#0b1433" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b data-t="doneToday"></b><span data-t="doneNext"></span></div></div><details class="redo" id="redobox" hidden><summary data-t="redo"></summary><p class="note" data-t="redoNote"></p><button id="redo" style="width:100%" data-t="redoBtn"></button></details></div>
       <p class="note" id="samp"></p>
       <div class="strk"><div><b class="num" id="s1">0</b><span data-t="streak"></span></div><div><b class="num" id="s2">0</b><span data-t="count"></span></div><div><b class="num" id="s3">—</b><span data-t="best"></span></div></div>
@@ -868,7 +878,7 @@ ru:{n:[d=>`Каждый раз прибавляется ${d}.`,d=>`Каждый 
 /* ================= state ================= */
 const K='brainwx.v1',KS='brainwx.settings';
 const DK=['mem','spd','rsn'];
-const POP={mem:{m:6,s:1.2},spd:{m:14,s:4},rsn:{m:6,s:2.2}};
+const POP={mem:{m:6,s:1.2},spd:{m:14,s:4},rsn:{m:8,s:2.5}};
 const WX=[{c:'var(--rain)',k:'rain',dark:1},{c:'var(--cloud)',k:'cloud'},{c:'var(--sun)',k:'sun'},{c:'var(--clear)',k:'clear'}];
 const AD_SEC=5,AD_FREE_DAYS=3;
 const $=id=>document.getElementById(id);
@@ -952,15 +962,16 @@ function icon(k){
   const sun=c=>`<g class="spin"><circle cx="44" cy="40" r="17" fill="${c}"/>`+[...Array(8)].map((_,i)=>`<rect x="42" y="8" width="4" height="10" rx="2" fill="${c}" transform="rotate(${i*45} 44 40)"/>`).join('')+'</g>';
   const cloud=(x,y,f,cl='')=>`<g transform="translate(${x} ${y})"><g class="${cl}"><ellipse cx="30" cy="40" rx="30" ry="14" fill="${f}"/><circle cx="22" cy="30" r="14" fill="${f}"/><circle cx="40" cy="24" r="18" fill="${f}"/></g></g>`;
   const sh='rgba(11,20,51,.25)';
-  if(k==='clear')return `<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="rgba(255,255,255,.12)"/><g transform="translate(4 8)">${sun('#ffe14d')}</g></svg>`;
-  if(k==='sun')return `<svg viewBox="0 0 96 96" aria-hidden="true"><g transform="translate(-4 -4)">${sun('#f28a1c')}</g>${cloud(30,34,sh,'drift')}${cloud(28,30,'#fff','drift')}</svg>`;
-  if(k==='cloud')return `<svg viewBox="0 0 96 96" aria-hidden="true">${cloud(20,12,'rgba(255,255,255,.55)','drift')}${cloud(10,28,sh)}${cloud(8,24,'#fff')}</svg>`;
-  return `<svg viewBox="0 0 96 96" aria-hidden="true">${cloud(16,8,'#c8d0f5')}${[24,40,56,72].map((x,i)=>`<g class="drop" style="animation-delay:${i*.25}s"><rect x="${x}" y="${66+i%2*6}" width="4" height="14" rx="2" fill="#d6e4ff" transform="rotate(15 ${x} 70)"/></g>`).join('')}</svg>`;
+  if(k==='clear')return `<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="rgba(255,255,255,.3)"/><g transform="translate(4 8)">${sun('#ffc61a')}</g><circle cx="48" cy="48" r="11" fill="#ffe680"/></svg>`;
+  if(k==='sun')return `<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="rgba(255,255,255,.22)"/><g transform="translate(-4 -4)">${sun('#f28a1c')}</g>${cloud(30,34,sh,'drift')}${cloud(28,30,'#fff','drift')}</svg>`;
+  if(k==='cloud')return `<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="rgba(255,255,255,.18)"/>${cloud(20,12,'rgba(255,255,255,.55)','drift')}${cloud(10,28,sh)}${cloud(8,24,'#fff')}</svg>`;
+  return `<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="rgba(255,255,255,.18)"/>${cloud(16,8,'#c8d0f5')}${[24,40,56,72].map((x,i)=>`<g class="drop" style="animation-delay:${i*.25}s"><rect x="${x}" y="${66+i%2*6}" width="4" height="14" rx="2" fill="#5ab8ff" transform="rotate(15 ${x} 70)"/></g>`).join('')}</svg>`;
 }
 function cellsHTML(e,zs){return DK.map((k,i)=>{const w=wx(zs[i]);
-  return `<div class="cell${w.dark?' dark':''}" style="background:${w.c}">${icon(w.k)}<div class="dom">${L.dom[k]} ・ <span class="num">${e[k]}</span>${L.unit[k]}</div><div class="wx">${L.wx[wxi(zs[i])]}</div><div class="ix num">${idx(zs[i])}<small>${L.ix}</small></div></div>`}).join('')}
+  return `<div class="cell${w.dark?' dark':''}${w.k==='clear'?' clr':''}" style="background:${w.c}" role="group" aria-label="${L.dom[k]}: ${L.wx[wxi(zs[i])]}">${icon(w.k)}<div class="dom">${L.dom[k]}</div><div class="raw num">${e[k]}${L.unit[k]}</div><div class="ix num">${idx(zs[i])}<small>${L.ix}</small></div></div>`}).join('')}
 function summary(zs){const best=zs.indexOf(Math.max(...zs)),avg=zs.reduce((a,b)=>a+b,0)/3;
-  return avg>=.6?L.sum.all:avg<=-.6?L.sum.rain:zs[best]>=.3?L.sum.part(L.dom[DK[best]]):L.sum.norm}
+  // "everywhere" only when every domain agrees, so one clear domain is never called rain
+  return Math.min(...zs)>=.3?L.sum.all:zs[best]>=.3?L.sum.part(L.dom[DK[best]]):avg<=-.6?L.sum.rain:L.sum.norm}
 function advice(z,Li){const [m,s,r]=z,A=ADV[lang()],C=A.combo,out=[],avg=(m+s+r)/3;
   const day=Math.floor(new Date(st.log[Li].d)/864e5);let k=0;const pick=arr=>arr[(day+(k++)*7)%arr.length];
   // 1) one headline for the overall pattern
@@ -1004,6 +1015,7 @@ function render(){
   $('samp').textContent=st.sample?'':n<5?L.toBase(5-n):'';$('samp2').hidden=n>0;$('samp2').textContent=st.sample?L.sample:L.none;
   $('s1').textContent=st.sample?0:streak();$('s2').textContent=st.sample?0:n;
   $('start').textContent=L.start;
+  const wxv=n?String(wxi(DK.reduce((a,k)=>a+zOf(Li,k),0)/3)):'';const de=document.documentElement;if((de.dataset.wx||'')!==wxv){if(wxv)de.dataset.wx=wxv;else delete de.dataset.wx;paintTc()}
   if(!n){$('start').hidden=false;$('donebox').hidden=true;$('redobox').hidden=true;$('ci').textContent='—';$('sum').textContent=L.none;$('cells').innerHTML='';$('adv').innerHTML=`<li>${L.first}</li>`;$('map').innerHTML='';$('trend').innerHTML='';$('rows').innerHTML=`<div><span>${L.nolog}</span></div>`;$('s3').textContent='—';return}
   const last=st.log[Li],zs=DK.map(k=>zOf(Li,k)),done=last.d===today();
   $('ci').textContent=ciOf(Li);
@@ -1152,9 +1164,12 @@ function gItem(key){const [t,a,b]=key.split(':');const fill=b==='1';
   if(t==='c')return wrap(SHAPES[+a]);
   const n=+a,pos=[[20,20],[8,8],[32,32],[32,8],[8,32],[8,20],[32,20],[20,8],[20,32]];
   return `<svg class="gq" viewBox="0 0 40 40" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="37" rx="6" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><g fill="currentColor">${pos.slice(0,n).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4"/>`).join('')}</g></svg>`}
+// difficulty tier of each rule (1 easy, 2 medium, 3 hard); the test starts at tier 1 and moves up after 2 right in a row, down after a miss
+const TIER={n:[1,1,1,1,2,2,2,3,2,2,3,3,3,3,3,2,3,3,3,3,3,3,3],l:[1,1,2,2,2],g:[1,1,2,2]};
 let lastRule='',rsnMiss=[];
-function series(){let kind,ri;
-  do{const r=Math.random();kind=r<.6?'n':r<.8?'l':'g';ri=rnd((kind==='n'?RN:kind==='l'?RL:RG).length)}while(kind+ri===lastRule);
+function series(lv=3){let kind,ri;
+  do{const r=Math.random();kind=r<.6?'n':r<.8?'l':'g';const T=TIER[kind];let pool=T.map((t,i)=>t===lv?i:-1).filter(i=>i>=0);
+    if(!pool.length)pool=T.map((t,i)=>t<=lv?i:-1).filter(i=>i>=0);ri=pool[rnd(pool.length)]}while(kind+ri===lastRule);
   lastRule=kind+ri;
   if(kind==='n'){const[s,ans,x]=RN[ri]();const step=Math.abs(s[4]-s[3])||1,set=new Set([ans]),off=[1,-1,2,-2,step,-step,s[4]-s[3]];let g=0;
     while(set.size<4&&g++<200){const v=ans+off[rnd(off.length)]*(1+rnd(2));if(v>0&&Number.isInteger(v))set.add(v)}
@@ -1167,12 +1182,12 @@ function series(){let kind,ri;
   const[s,ans,near,x]=RG[ri]();const set=new Set([ans]);for(const x of near)if(set.size<4)set.add(x);
   let g=0;while(set.size<4&&g++<50){const t=ans.split(':');set.add(t[0]==='d'?`d:${1+rnd(9)}`:t[0]==='r'?`r:${rnd(8)*45}:${rnd(2)}`:`c:${[0,1,2,4][rnd(4)]}:${rnd(2)}`)}
   return{kind,ri,x,s,ans,opts:[...set].sort(()=>Math.random()-.5)}}
-function runRsn(){let ok=0,q;
+function runRsn(){let ok=0,q,lv=1,run=0;
   const show=v=>q.kind==='g'?gItem(v):v;
-  const make=()=>{q=series();$('sq').className='seq num'+(q.kind==='g'?' gseq':'');
+  const make=()=>{q=series(lv);$('sq').className='seq num'+(q.kind==='g'?' gseq':'');
     $('sq').innerHTML=q.kind==='g'?q.s.map(gItem).join('')+'<span class="gqm">?</span>':q.s.join(', ')+', ?';
     $('op').innerHTML=q.opts.map((v,i)=>`<button class="num${q.kind==='g'?' gopt':''}" style="font-size:26px;min-height:64px" data-i="${i}" aria-label="${i+1}">${show(v)}</button>`).join('')};
-  const pick=v=>{const good=v===q.ans;if(good)ok++;else if(rsnMiss.length<5)rsnMiss.push({...q,picked:v});flash(lab,good);make()};
+  const pick=v=>{const good=v===q.ans;if(good){ok++;if(++run>=2&&lv<3){lv++;run=0}}else{lv=Math.max(1,lv-1);run=0}if(good);else if(rsnMiss.length<5)rsnMiss.push({...q,picked:v});flash(lab,good);make()};
   screen(L.rsnH,'<div class="bar"><i id="tb"></i></div><div class="seq num" id="sq"></div>','<div class="two" id="op"></div>');
   $('op').onclick=e=>{const b=e.target.closest('button');if(b)pick(q.opts[+b.dataset.i])};
   keyH=e=>{const i='1234'.indexOf(e.key);if(i>=0)pick(q.opts[i])};
@@ -1232,7 +1247,8 @@ $('start').onclick=begin;$('redo').onclick=()=>{$('redobox').open=false;begin()}
 $('reset').onclick=()=>{const b=$('reset');if(b.dataset.c){st={log:[],sample:false};save();delete b.dataset.c;render()}else{b.dataset.c=1;b.textContent=L.resetC;setTimeout(()=>{if(b.dataset.c){delete b.dataset.c;b.textContent=L.reset}},4000)}};
 /* light / dark: follows the device unless chosen in settings */
 const mq=matchMedia('(prefers-color-scheme: dark)');
-function applyTheme(){const t=cfg.theme==='auto'?(mq.matches?'dark':'light'):cfg.theme;document.documentElement.dataset.theme=t;$('tc').content=t==='dark'?'#0b1433':'#2a8be6'}
+function paintTc(){const de=document.documentElement;$('tc').content=de.dataset.theme==='dark'?'#0b1433':getComputedStyle(de).getPropertyValue('--top').trim()||'#2a8be6'}
+function applyTheme(){const t=cfg.theme==='auto'?(mq.matches?'dark':'light'):cfg.theme;document.documentElement.dataset.theme=t;paintTc()}
 mq.addEventListener?mq.addEventListener('change',applyTheme):mq.addListener(applyTheme);applyTheme();
 $('theme').onchange=e=>{cfg.theme=e.target.value;saveCfg();applyTheme()};
 $('lang').onchange=e=>{cfg.lang=e.target.value;saveCfg();applyLang()};
