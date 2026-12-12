@@ -43,6 +43,7 @@ body{background:var(--shell);color:var(--ink);font:16px/1.6 var(--jp);overflow:h
 .cell .ix{grid-column:3;grid-row:1/3;text-align:right;font-size:28px;line-height:1}
 .cell .ix small{display:block;font:400 13px var(--jp);opacity:.8}
 .cell.dark{color:#eef1ff}
+.cell.clr{color:#fff;text-shadow:0 1px 3px rgba(0,70,130,.35)}.cell.clr .raw,.cell.clr .ix small{opacity:.95}
 .cells.row{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .cells.row .cell{grid-template-columns:1fr;justify-items:center;text-align:center;padding:12px 6px;gap:2px}
 .cells.row .cell svg{grid-row:auto;grid-column:1;width:56px;height:56px}
@@ -967,7 +968,7 @@ function icon(k){
   return `<svg viewBox="0 0 96 96" aria-hidden="true">${cloud(16,8,'#c8d0f5')}${[24,40,56,72].map((x,i)=>`<g class="drop" style="animation-delay:${i*.25}s"><rect x="${x}" y="${66+i%2*6}" width="4" height="14" rx="2" fill="#d6e4ff" transform="rotate(15 ${x} 70)"/></g>`).join('')}</svg>`;
 }
 function cellsHTML(e,zs){return DK.map((k,i)=>{const w=wx(zs[i]);
-  return `<div class="cell${w.dark?' dark':''}" style="background:${w.c}" role="group" aria-label="${L.dom[k]}: ${L.wx[wxi(zs[i])]}">${icon(w.k)}<div class="dom">${L.dom[k]}</div><div class="raw num">${e[k]}${L.unit[k]}</div><div class="ix num">${idx(zs[i])}<small>${L.ix}</small></div></div>`}).join('')}
+  return `<div class="cell${w.dark?' dark':''}${w.k==='clear'?' clr':''}" style="background:${w.c}" role="group" aria-label="${L.dom[k]}: ${L.wx[wxi(zs[i])]}">${icon(w.k)}<div class="dom">${L.dom[k]}</div><div class="raw num">${e[k]}${L.unit[k]}</div><div class="ix num">${idx(zs[i])}<small>${L.ix}</small></div></div>`}).join('')}
 function summary(zs){const best=zs.indexOf(Math.max(...zs)),avg=zs.reduce((a,b)=>a+b,0)/3;
   // "everywhere" only when every domain agrees, so one clear domain is never called rain
   return Math.min(...zs)>=.3?L.sum.all:zs[best]>=.3?L.sum.part(L.dom[DK[best]]):avg<=-.6?L.sum.rain:L.sum.norm}
