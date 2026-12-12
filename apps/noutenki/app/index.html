@@ -970,7 +970,7 @@ function cellsHTML(e,zs){return DK.map((k,i)=>{const w=wx(zs[i]);
   return `<div class="cell${w.dark?' dark':''}" style="background:${w.c}" role="group" aria-label="${L.dom[k]}: ${L.wx[wxi(zs[i])]}">${icon(w.k)}<div class="dom">${L.dom[k]}</div><div class="raw num">${e[k]}${L.unit[k]}</div><div class="ix num">${idx(zs[i])}<small>${L.ix}</small></div></div>`}).join('')}
 function summary(zs){const best=zs.indexOf(Math.max(...zs)),avg=zs.reduce((a,b)=>a+b,0)/3;
   // "everywhere" only when every domain agrees, so one clear domain is never called rain
-  return avg>=.6&&Math.min(...zs)>=.3?L.sum.all:zs[best]>=.3?L.sum.part(L.dom[DK[best]]):avg<=-.6?L.sum.rain:L.sum.norm}
+  return Math.min(...zs)>=.3?L.sum.all:zs[best]>=.3?L.sum.part(L.dom[DK[best]]):avg<=-.6?L.sum.rain:L.sum.norm}
 function advice(z,Li){const [m,s,r]=z,A=ADV[lang()],C=A.combo,out=[],avg=(m+s+r)/3;
   const day=Math.floor(new Date(st.log[Li].d)/864e5);let k=0;const pick=arr=>arr[(day+(k++)*7)%arr.length];
   // 1) one headline for the overall pattern
