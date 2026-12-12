@@ -40,13 +40,17 @@ h2{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 28px}
 details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
 details p{margin:0 0 14px;color:var(--mute)}
-footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mute);font-size:14px}
-footer .w{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:16px}.feats{grid-template-columns:1fr}section{padding:44px 0}}
 body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
-.langs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.langs a[aria-current]{color:var(--ink);text-decoration:none}
 .langsel{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 10px;background:var(--panel);color:var(--ink)}.langsel svg{width:18px;height:18px;flex:none}.langsel select{border:0;background:transparent;color:inherit;font:inherit;font-size:14px;padding:4px 2px;cursor:pointer;appearance:auto}
+footer.footer{border-top:1px solid var(--line);padding:38px 0;font-size:13px;color:var(--mute)}
+.footer-top,.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.footer-top{margin-bottom:26px}
+.footer .company{display:flex;align-items:center;gap:12px;font-weight:750;color:var(--ink);text-decoration:none}
+.footer .company span{font-size:12px;font-weight:400}
+.footer nav{display:flex;gap:22px;flex-wrap:wrap}.footer nav a{color:var(--mute)}
+.footer small{font-size:12px}
+@media(max-width:760px){.footer-top,.footer-bottom{align-items:flex-start;flex-direction:column;gap:18px}}
 </style>
 </head>
 <body>
@@ -62,6 +66,6 @@ body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,san
 <section><div class="w"><div class="feats"><article><h3>三個小任務，約90秒</h3><p>數字記憶（工作記憶）、圖形比對（處理速度）、數字・字母・圖形排列（流體推理）。把智力測驗中使用的三個領域，濃縮成每天早上都能堅持的長度。</p></article><article><h3>與平時的自己比較</h3><p>不與他人排名。以你的平均為100，用晴朗、晴、多雲、雨來顯示。測量5次後會建立你的專屬基準。</p></article><article><h3>今天怎麼過</h3><p>每天根據結果給出"今天適合動腦工作""重大決定留到明天"等建議。</p></article><article><h3>14天大腦天氣圖</h3><p>各領域狀態的起伏，以及睡眠和生活習慣的影響，一目瞭然。</p></article></div></div></section>
 <section style="padding-top:0"><div class="w"><div class="shots"><figure><img src="../img/zh-hant-home.jpg?v=20261212" alt="今日預報" width="390" height="844" loading="lazy"><figcaption>今日預報</figcaption></figure><figure><img src="../img/zh-hant-tips.jpg?v=20261212" alt="今天怎麼過" width="390" height="844" loading="lazy"><figcaption>今天怎麼過</figcaption></figure><figure><img src="../img/zh-hant-map.jpg?v=20261212" alt="14天天氣圖" width="390" height="844" loading="lazy"><figcaption>14天天氣圖</figcaption></figure></div></div></section>
 <section style="padding-top:0"><div class="w" style="max-width:760px"><h2>常見問題</h2><details><summary>它能測量IQ嗎？</summary><p>不能。腦指數是與你自己過去記錄的比較，不是正式的IQ，也不是醫療診斷。</p></details><details><summary>記錄儲存在哪裡？</summary><p>只儲存在你的裝置中。無需註冊賬號，也不會傳送給我們。</p></details><details><summary>免費嗎？</summary><p>是的。前3天無廣告，之後每天最多在結果前顯示一次廣告。</p></details><details><summary>什麼時候測量最好？</summary><p>每天早上同一時間最好。條件越一致，預報越有參考價值。</p></details></div></section>
-<footer><div class="w"><nav class="langs"><a href=".././" lang="ja">日本語</a> <a href="../en/" lang="en">English</a> <a href="../ko/" lang="ko">한국어</a> <a href="../zh-hans/" lang="zh-Hans">简体中文</a> <a href="../zh-hant/" aria-current="page" lang="zh-Hant">繁體中文</a> <a href="../de/" lang="de">Deutsch</a> <a href="../es/" lang="es">Español</a> <a href="../pt/" lang="pt">Português</a> <a href="../ru/" lang="ru">Русский</a></nav><span>&copy; 2026 DOTNULL Co., Ltd.</span><nav><a href="../privacy/en/">隱私政策</a><span>聯絡我們：<a href="mailto:noutenki@dotnull.co.jp">noutenki@dotnull.co.jp</a></span></nav></div>
+<footer class="footer"><div class="w"><div class="footer-top"><a class="company" href="https://dotnull.co.jp/"><img class="dotnull-logo" src="/assets/logo/dotnull-white.svg" alt=".null" width="54" height="22" style="display:inline-block;height:22px;width:auto;vertical-align:middle;border-radius:0"><span>株式会社どっとぬる</span></a><nav><a href="./">應用程式介紹</a><a href="../privacy/en/">隱私權政策</a><a href="mailto:noutenki@dotnull.co.jp">聯絡我們</a></nav></div><div class="footer-bottom"><small>© 2026 DOTNULL Co.,Ltd</small></div></div></footer>
 </body>
 </html>
