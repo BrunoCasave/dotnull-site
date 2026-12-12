@@ -46,20 +46,21 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:16px}.feats{grid-template-columns:1fr}section{padding:44px 0}}
 body{font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
 .langs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.langs a[aria-current]{color:var(--ink);text-decoration:none}
+.langsel{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 10px;background:var(--panel);color:var(--ink)}.langsel svg{width:18px;height:18px;flex:none}.langsel select{border:0;background:transparent;color:inherit;font:inherit;font-size:14px;padding:4px 2px;cursor:pointer;appearance:auto}
 </style>
 </head>
 <body>
 <div class="w">
-<header><a class="brand" href="./"><img src="../img/icon-180.png" alt="">脑天气</a><a href="../en/">English</a></header>
+<header><a class="brand" href="./"><img src="../img/icon-180.png" alt="">脑天气</a><label class="langsel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><select aria-label="Language" onchange="location.href=this.value"><option value=".././">日本語</option><option value="../en/">English</option><option value="../ko/">한국어</option><option value="../zh-hans/" selected>简体中文</option><option value="../zh-hant/">繁體中文</option><option value="../de/">Deutsch</option><option value="../es/">Español</option><option value="../pt/">Português</option><option value="../ru/">Русский</option></select></label></header>
 <div class="hero">
  <div><h1>每天早上90秒，<br>检测大脑状态。</h1><p class="lead">用记忆、速度、推理三个小任务，把今天的头脑状态与平时的自己比较，以从晴朗到下雨的天气来显示。</p>
  <div class="btns"><a class="btn" href="../app/">在浏览器中试用</a><span class="soon">即将登陆 App Store 和 Google Play</span></div></div>
- <div class="phone"><img src="../img/zh-hans-home.jpg" alt="今日预报" width="390" height="844"></div>
+ <div class="phone"><img src="../img/zh-hans-home.jpg?v=20261212" alt="今日预报" width="390" height="844"></div>
 </div>
 </div>
 <div class="band"></div>
 <section><div class="w"><div class="feats"><article><h3>三个小任务，约90秒</h3><p>数字记忆（工作记忆）、图形比对（处理速度）、数字・字母・图形排列（流体推理）。把智力测验中使用的三个领域，浓缩成每天早上都能坚持的长度。</p></article><article><h3>与平时的自己比较</h3><p>不与他人排名。以你的平均为100，用晴朗、晴、多云、雨来显示。测量5次后会建立你的专属基准。</p></article><article><h3>今天怎么过</h3><p>每天根据结果给出"今天适合动脑工作""重大决定留到明天"等建议。</p></article><article><h3>14天大脑天气图</h3><p>各领域状态的起伏，以及睡眠和生活习惯的影响，一目了然。</p></article></div></div></section>
-<section style="padding-top:0"><div class="w"><div class="shots"><figure><img src="../img/zh-hans-home.jpg" alt="今日预报" width="390" height="844" loading="lazy"><figcaption>今日预报</figcaption></figure><figure><img src="../img/zh-hans-tips.jpg" alt="今天怎么过" width="390" height="844" loading="lazy"><figcaption>今天怎么过</figcaption></figure><figure><img src="../img/zh-hans-map.jpg" alt="14天天气图" width="390" height="844" loading="lazy"><figcaption>14天天气图</figcaption></figure></div></div></section>
+<section style="padding-top:0"><div class="w"><div class="shots"><figure><img src="../img/zh-hans-home.jpg?v=20261212" alt="今日预报" width="390" height="844" loading="lazy"><figcaption>今日预报</figcaption></figure><figure><img src="../img/zh-hans-tips.jpg?v=20261212" alt="今天怎么过" width="390" height="844" loading="lazy"><figcaption>今天怎么过</figcaption></figure><figure><img src="../img/zh-hans-map.jpg?v=20261212" alt="14天天气图" width="390" height="844" loading="lazy"><figcaption>14天天气图</figcaption></figure></div></div></section>
 <section style="padding-top:0"><div class="w" style="max-width:760px"><h2>常见问题</h2><details><summary>它能测量IQ吗？</summary><p>不能。脑指数是与你自己过去记录的比较，不是正式的IQ，也不是医疗诊断。</p></details><details><summary>记录保存在哪里？</summary><p>只保存在你的设备中。无需注册账号，也不会发送给我们。</p></details><details><summary>免费吗？</summary><p>是的。前3天无广告，之后每天最多在结果前显示一次广告。</p></details><details><summary>什么时候测量最好？</summary><p>每天早上同一时间最好。条件越一致，预报越有参考价值。</p></details></div></section>
 <footer><div class="w"><nav class="langs"><a href=".././" lang="ja">日本語</a> <a href="../en/" lang="en">English</a> <a href="../ko/" lang="ko">한국어</a> <a href="../zh-hans/" aria-current="page" lang="zh-Hans">简体中文</a> <a href="../zh-hant/" lang="zh-Hant">繁體中文</a> <a href="../de/" lang="de">Deutsch</a> <a href="../es/" lang="es">Español</a> <a href="../pt/" lang="pt">Português</a> <a href="../ru/" lang="ru">Русский</a></nav><span>&copy; 2026 DOTNULL Co., Ltd.</span><nav><a href="../privacy/en/">隐私政策</a><span>联系我们：<a href="mailto:noutenki@dotnull.co.jp">noutenki@dotnull.co.jp</a></span></nav></div>
 </body>

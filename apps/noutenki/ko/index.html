@@ -46,20 +46,21 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:16px}.feats{grid-template-columns:1fr}section{padding:44px 0}}
 body{font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
 .langs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.langs a[aria-current]{color:var(--ink);text-decoration:none}
+.langsel{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 10px;background:var(--panel);color:var(--ink)}.langsel svg{width:18px;height:18px;flex:none}.langsel select{border:0;background:transparent;color:inherit;font:inherit;font-size:14px;padding:4px 2px;cursor:pointer;appearance:auto}
 </style>
 </head>
 <body>
 <div class="w">
-<header><a class="brand" href="./"><img src="../img/icon-180.png" alt="">뇌날씨</a><a href="../en/">English</a></header>
+<header><a class="brand" href="./"><img src="../img/icon-180.png" alt="">뇌날씨</a><label class="langsel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><select aria-label="Language" onchange="location.href=this.value"><option value=".././">日本語</option><option value="../en/">English</option><option value="../ko/" selected>한국어</option><option value="../zh-hans/">简体中文</option><option value="../zh-hant/">繁體中文</option><option value="../de/">Deutsch</option><option value="../es/">Español</option><option value="../pt/">Português</option><option value="../ru/">Русский</option></select></label></header>
 <div class="hero">
  <div><h1>매일 아침 90초,<br>머리 컨디션 체크.</h1><p class="lead">기억력·속도·추론의 세 가지 미니 과제로, 오늘의 머리 컨디션을 평소의 나와 비교해 쾌청부터 비까지 날씨로 보여 줍니다.</p>
  <div class="btns"><a class="btn" href="../app/">브라우저에서 체험하기</a><span class="soon">App Store·Google Play에 곧 출시</span></div></div>
- <div class="phone"><img src="../img/ko-home.jpg" alt="오늘의 예보" width="390" height="844"></div>
+ <div class="phone"><img src="../img/ko-home.jpg?v=20261212" alt="오늘의 예보" width="390" height="844"></div>
 </div>
 </div>
 <div class="band"></div>
 <section><div class="w"><div class="feats"><article><h3>세 가지 미니 과제, 약 90초</h3><p>숫자 기억(워킹 메모리), 도형 비교(처리 속도), 숫자·문자·도형 나열(유동 추론). 지능검사에서 쓰이는 세 영역을 매일 아침 이어 갈 수 있는 길이로 담았습니다.</p></article><article><h3>평소의 나와 비교</h3><p>다른 사람과의 순위는 없습니다. 나의 평균을 100으로 하여 쾌청·맑음·흐림·비로 보여 줍니다. 5회 측정하면 나만의 기준이 생깁니다.</p></article><article><h3>오늘 하루 보내기 힌트</h3><p>"생각하는 일은 오늘이 기회", "큰 결정은 내일로" 등 결과에 맞춘 힌트를 매일 표시합니다.</p></article><article><h3>14일간의 뇌 날씨 지도</h3><p>영역별 컨디션의 흐름과 수면·생활 습관의 영향을 한눈에 볼 수 있습니다.</p></article></div></div></section>
-<section style="padding-top:0"><div class="w"><div class="shots"><figure><img src="../img/ko-home.jpg" alt="오늘의 예보" width="390" height="844" loading="lazy"><figcaption>오늘의 예보</figcaption></figure><figure><img src="../img/ko-tips.jpg" alt="오늘의 하루 보내기" width="390" height="844" loading="lazy"><figcaption>오늘의 하루 보내기</figcaption></figure><figure><img src="../img/ko-map.jpg" alt="14일 지도" width="390" height="844" loading="lazy"><figcaption>14일 지도</figcaption></figure></div></div></section>
+<section style="padding-top:0"><div class="w"><div class="shots"><figure><img src="../img/ko-home.jpg?v=20261212" alt="오늘의 예보" width="390" height="844" loading="lazy"><figcaption>오늘의 예보</figcaption></figure><figure><img src="../img/ko-tips.jpg?v=20261212" alt="오늘의 하루 보내기" width="390" height="844" loading="lazy"><figcaption>오늘의 하루 보내기</figcaption></figure><figure><img src="../img/ko-map.jpg?v=20261212" alt="14일 지도" width="390" height="844" loading="lazy"><figcaption>14일 지도</figcaption></figure></div></div></section>
 <section style="padding-top:0"><div class="w" style="max-width:760px"><h2>자주 묻는 질문</h2><details><summary>IQ를 측정하나요?</summary><p>아니요. 뇌지수는 나 자신의 과거 기록과의 비교입니다. 공식 IQ나 의료적 진단이 아닙니다.</p></details><details><summary>기록은 어디에 저장되나요?</summary><p>기기 안에만 저장됩니다. 회원 가입이 필요 없고 저희에게 전송되는 것도 없습니다.</p></details><details><summary>무료인가요?</summary><p>네. 처음 3일간은 광고가 없고, 이후에도 결과 전에 하루 최대 1회만 광고가 나옵니다.</p></details><details><summary>언제 측정하면 좋나요?</summary><p>매일 아침 같은 시간이 가장 좋습니다. 조건이 일정할수록 예보가 의미 있어집니다.</p></details></div></section>
 <footer><div class="w"><nav class="langs"><a href=".././" lang="ja">日本語</a> <a href="../en/" lang="en">English</a> <a href="../ko/" aria-current="page" lang="ko">한국어</a> <a href="../zh-hans/" lang="zh-Hans">简体中文</a> <a href="../zh-hant/" lang="zh-Hant">繁體中文</a> <a href="../de/" lang="de">Deutsch</a> <a href="../es/" lang="es">Español</a> <a href="../pt/" lang="pt">Português</a> <a href="../ru/" lang="ru">Русский</a></nav><span>&copy; 2026 DOTNULL Co., Ltd.</span><nav><a href="../privacy/en/">개인정보 처리방침</a><span>문의: <a href="mailto:noutenki@dotnull.co.jp">noutenki@dotnull.co.jp</a></span></nav></div>
 </body>
