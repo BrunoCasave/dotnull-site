@@ -40,13 +40,17 @@ h2{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 28px}
 details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
 details p{margin:0 0 14px;color:var(--mute)}
-footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mute);font-size:14px}
-footer .w{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:16px}.feats{grid-template-columns:1fr}section{padding:44px 0}}
 body{font-family:"Red Hat Display",system-ui,"Segoe UI",Roboto,sans-serif}
-.langs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.langs a[aria-current]{color:var(--ink);text-decoration:none}
 .langsel{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 10px;background:var(--panel);color:var(--ink)}.langsel svg{width:18px;height:18px;flex:none}.langsel select{border:0;background:transparent;color:inherit;font:inherit;font-size:14px;padding:4px 2px;cursor:pointer;appearance:auto}
+footer.footer{border-top:1px solid var(--line);padding:38px 0;font-size:13px;color:var(--mute)}
+.footer-top,.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.footer-top{margin-bottom:26px}
+.footer .company{display:flex;align-items:center;gap:12px;font-weight:750;color:var(--ink);text-decoration:none}
+.footer .company span{font-size:12px;font-weight:400}
+.footer nav{display:flex;gap:22px;flex-wrap:wrap}.footer nav a{color:var(--mute)}
+.footer small{font-size:12px}
+@media(max-width:760px){.footer-top,.footer-bottom{align-items:flex-start;flex-direction:column;gap:18px}}
 </style>
 </head>
 <body>
@@ -62,6 +66,6 @@ body{font-family:"Red Hat Display",system-ui,"Segoe UI",Roboto,sans-serif}
 <section><div class="w"><div class="feats"><article><h3>Três minitarefas, cerca de 90 segundos</h3><p>Memória de dígitos (memória de trabalho), comparação de formas (velocidade de processamento) e sequências de números, letras e formas (raciocínio fluido): três áreas dos testes de inteligência, num formato para toda manhã.</p></article><article><h3>Comparado com você mesmo</h3><p>Sem ranking com outras pessoas. Sua média é 100, mostrada como céu limpo, ensolarado, nublado ou chuva. Depois de 5 medições você ganha uma referência pessoal.</p></article><article><h3>Dicas para o seu dia</h3><p>Dicas diárias como "Ótimo dia para pensar" ou "Decisões grandes, só amanhã", de acordo com o resultado.</p></article><article><h3>Mapa do clima mental de 14 dias</h3><p>Veja de relance os altos e baixos de cada área e como o sono e os hábitos influenciam.</p></article></div></div></section>
 <section style="padding-top:0"><div class="w"><div class="shots"><figure><img src="../img/pt-home.jpg?v=20261212" alt="Previsão de hoje" width="390" height="844" loading="lazy"><figcaption>Previsão de hoje</figcaption></figure><figure><img src="../img/pt-tips.jpg?v=20261212" alt="Dicas para hoje" width="390" height="844" loading="lazy"><figcaption>Dicas para hoje</figcaption></figure><figure><img src="../img/pt-map.jpg?v=20261212" alt="Mapa de 14 dias" width="390" height="844" loading="lazy"><figcaption>Mapa de 14 dias</figcaption></figure></div></div></section>
 <section style="padding-top:0"><div class="w" style="max-width:760px"><h2>Perguntas frequentes</h2><details><summary>Ele mede meu QI?</summary><p>Não. O índice cerebral compara você com seus próprios resultados anteriores. Não é um QI oficial nem um diagnóstico médico.</p></details><details><summary>Onde ficam meus dados?</summary><p>Só no seu aparelho. Não precisa de conta e nada é enviado para nós.</p></details><details><summary>É grátis?</summary><p>Sim. Sem anúncios nos 3 primeiros dias; depois, no máximo um anúncio por dia antes do resultado.</p></details><details><summary>Quando devo medir?</summary><p>O ideal é toda manhã no mesmo horário. Quanto mais parecidas as condições, mais útil a previsão.</p></details></div></section>
-<footer><div class="w"><nav class="langs"><a href=".././" lang="ja">日本語</a> <a href="../en/" lang="en">English</a> <a href="../ko/" lang="ko">한국어</a> <a href="../zh-hans/" lang="zh-Hans">简体中文</a> <a href="../zh-hant/" lang="zh-Hant">繁體中文</a> <a href="../de/" lang="de">Deutsch</a> <a href="../es/" lang="es">Español</a> <a href="../pt/" aria-current="page" lang="pt">Português</a> <a href="../ru/" lang="ru">Русский</a></nav><span>&copy; 2026 DOTNULL Co., Ltd.</span><nav><a href="../privacy/en/">Política de privacidade</a><span>Contato: <a href="mailto:noutenki@dotnull.co.jp">noutenki@dotnull.co.jp</a></span></nav></div>
+<footer class="footer"><div class="w"><div class="footer-top"><a class="company" href="https://dotnull.co.jp/"><img class="dotnull-logo" src="/assets/logo/dotnull-white.svg" alt=".null" width="54" height="22" style="display:inline-block;height:22px;width:auto;vertical-align:middle;border-radius:0"><span>株式会社どっとぬる</span></a><nav><a href="./">Sobre o app</a><a href="../privacy/en/">Política de privacidade</a><a href="mailto:noutenki@dotnull.co.jp">Contato</a></nav></div><div class="footer-bottom"><small>© 2026 DOTNULL Co.,Ltd</small></div></div></footer>
 </body>
 </html>

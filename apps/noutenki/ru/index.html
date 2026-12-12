@@ -40,13 +40,17 @@ h2{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 28px}
 details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
 details p{margin:0 0 14px;color:var(--mute)}
-footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mute);font-size:14px}
-footer .w{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:16px}.feats{grid-template-columns:1fr}section{padding:44px 0}}
 body{font-family:"Red Hat Display",system-ui,"Segoe UI",Roboto,sans-serif}
-.langs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.langs a[aria-current]{color:var(--ink);text-decoration:none}
 .langsel{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 10px;background:var(--panel);color:var(--ink)}.langsel svg{width:18px;height:18px;flex:none}.langsel select{border:0;background:transparent;color:inherit;font:inherit;font-size:14px;padding:4px 2px;cursor:pointer;appearance:auto}
+footer.footer{border-top:1px solid var(--line);padding:38px 0;font-size:13px;color:var(--mute)}
+.footer-top,.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.footer-top{margin-bottom:26px}
+.footer .company{display:flex;align-items:center;gap:12px;font-weight:750;color:var(--ink);text-decoration:none}
+.footer .company span{font-size:12px;font-weight:400}
+.footer nav{display:flex;gap:22px;flex-wrap:wrap}.footer nav a{color:var(--mute)}
+.footer small{font-size:12px}
+@media(max-width:760px){.footer-top,.footer-bottom{align-items:flex-start;flex-direction:column;gap:18px}}
 </style>
 </head>
 <body>
@@ -62,6 +66,6 @@ body{font-family:"Red Hat Display",system-ui,"Segoe UI",Roboto,sans-serif}
 <section><div class="w"><div class="feats"><article><h3>Три мини-задания, около 90 секунд</h3><p>Запоминание цифр (рабочая память), сравнение фигур (скорость обработки) и ряды чисел, букв и фигур (подвижный интеллект): три области из тестов интеллекта в формате на каждое утро.</p></article><article><h3>Сравнение с самим собой</h3><p>Никаких рейтингов с другими. Ваш средний уровень — 100, он показан как ясно, солнечно, облачно или дождь. После 5 замеров появится личная база.</p></article><article><h3>Советы на день</h3><p>Ежедневные советы вроде «Хороший день для размышлений» или «Большие решения — завтра» по вашему результату.</p></article><article><h3>Карта погоды мозга за 14 дней</h3><p>Колебания каждой области и влияние сна и привычек видны с первого взгляда.</p></article></div></div></section>
 <section style="padding-top:0"><div class="w"><div class="shots"><figure><img src="../img/ru-home.jpg?v=20261212" alt="Прогноз на сегодня" width="390" height="844" loading="lazy"><figcaption>Прогноз на сегодня</figcaption></figure><figure><img src="../img/ru-tips.jpg?v=20261212" alt="Советы на сегодня" width="390" height="844" loading="lazy"><figcaption>Советы на сегодня</figcaption></figure><figure><img src="../img/ru-map.jpg?v=20261212" alt="Карта за 14 дней" width="390" height="844" loading="lazy"><figcaption>Карта за 14 дней</figcaption></figure></div></div></section>
 <section style="padding-top:0"><div class="w" style="max-width:760px"><h2>Частые вопросы</h2><details><summary>Это измерение IQ?</summary><p>Нет. Индекс сравнивает вас с вашими прошлыми результатами. Это не официальный IQ и не медицинский диагноз.</p></details><details><summary>Где хранятся мои данные?</summary><p>Только на вашем устройстве. Регистрация не нужна, и нам ничего не отправляется.</p></details><details><summary>Это бесплатно?</summary><p>Да. Первые 3 дня без рекламы, дальше не больше одной рекламы в день перед результатом.</p></details><details><summary>Когда лучше проходить замер?</summary><p>Лучше всего каждое утро в одно и то же время. Чем стабильнее условия, тем полезнее прогноз.</p></details></div></section>
-<footer><div class="w"><nav class="langs"><a href=".././" lang="ja">日本語</a> <a href="../en/" lang="en">English</a> <a href="../ko/" lang="ko">한국어</a> <a href="../zh-hans/" lang="zh-Hans">简体中文</a> <a href="../zh-hant/" lang="zh-Hant">繁體中文</a> <a href="../de/" lang="de">Deutsch</a> <a href="../es/" lang="es">Español</a> <a href="../pt/" lang="pt">Português</a> <a href="../ru/" aria-current="page" lang="ru">Русский</a></nav><span>&copy; 2026 DOTNULL Co., Ltd.</span><nav><a href="../privacy/en/">Политика конфиденциальности</a><span>Связь: <a href="mailto:noutenki@dotnull.co.jp">noutenki@dotnull.co.jp</a></span></nav></div>
+<footer class="footer"><div class="w"><div class="footer-top"><a class="company" href="https://dotnull.co.jp/"><img class="dotnull-logo" src="/assets/logo/dotnull-white.svg" alt=".null" width="54" height="22" style="display:inline-block;height:22px;width:auto;vertical-align:middle;border-radius:0"><span>株式会社どっとぬる</span></a><nav><a href="./">О приложении</a><a href="../privacy/en/">Политика конфиденциальности</a><a href="mailto:noutenki@dotnull.co.jp">Связаться</a></nav></div><div class="footer-bottom"><small>© 2026 DOTNULL Co.,Ltd</small></div></div></footer>
 </body>
 </html>
