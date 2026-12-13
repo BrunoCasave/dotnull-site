@@ -25,3 +25,28 @@
 - [サポート・よくある質問](https://dotnull.co.jp/apps/choshoku/support/ja/): お問い合わせ先 choshoku@dotnull.co.jp
 - [プライバシーポリシー](https://dotnull.co.jp/apps/choshoku/privacy/ja/)
 - [利用規約](https://dotnull.co.jp/apps/choshoku/terms/ja/)
+
+## 脳天気 (Brain Weather)
+
+毎朝90秒のミニ課題で、その日の頭のコンディションを天気予報のように表示するアプリ。
+Brain Weather is a daily 90-second check that shows how sharp you are today as a weather forecast, compared with your usual self.
+
+- 正式名: 脳天気 - 毎朝90秒で頭のコンディションをチェック（英語名: Brain Weather: 90s Mind Check）
+- 内容: 数字の記憶（ワーキングメモリ）、図形の照合（処理速度）、数・文字・図形の並びの推理（流動性推理）の3課題、合計約90秒
+- 結果: 自分の平均を100とした「脳指数」と、快晴・晴れ・くもり・雨の4段階の天気。他人とのランキングはなく、比べるのは過去の自分だけ。5回の観測で個人の基準に切り替わる
+- 結果に合わせた「今日の過ごし方」のヒントと、分野別の14日間の天気図
+- 公式のIQ検査や医療上の診断ではありません
+- 記録は端末内だけに保存。アカウント登録不要
+- 料金: 無料。最初の3日間は広告なし、その後は結果の前に1日1回まで広告。有料プランはありません
+- 対応: iOS・Android（App Store・Google Play で公開予定）、ブラウザ版あり
+- 対応言語: 日本語、英語、韓国語、中国語（簡体字・繁体字）、ドイツ語、スペイン語、ポルトガル語、ロシア語
+- 開発・運営: 株式会社どっとぬる / お問い合わせ: noutenki@dotnull.co.jp
+
+- [紹介ページ（日本語）](https://dotnull.co.jp/apps/noutenki/)
+- [Overview (English)](https://dotnull.co.jp/apps/noutenki/en/)
+- [ブラウザで試す](https://dotnull.co.jp/apps/noutenki/app/)
+- [プライバシーポリシー](https://dotnull.co.jp/apps/noutenki/privacy/)
+
+## Optional
+
+- 他言語の紹介ページ: [한국어](https://dotnull.co.jp/apps/noutenki/ko/), [简体中文](https://dotnull.co.jp/apps/noutenki/zh-hans/), [繁體中文](https://dotnull.co.jp/apps/noutenki/zh-hant/), [Deutsch](https://dotnull.co.jp/apps/noutenki/de/), [Español](https://dotnull.co.jp/apps/noutenki/es/), [Português](https://dotnull.co.jp/apps/noutenki/pt/), [Русский](https://dotnull.co.jp/apps/noutenki/ru/)
