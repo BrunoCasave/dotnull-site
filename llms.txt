@@ -47,6 +47,24 @@ Brain Weather is a daily 90-second check that shows how sharp you are today as a
 - [ブラウザで試す](https://dotnull.co.jp/apps/noutenki/app/)
 - [プライバシーポリシー](https://dotnull.co.jp/apps/noutenki/privacy/)
 
+## その他のアプリ / Other apps
+
+- [平均体重](https://dotnull.co.jp/apps/average-weight/): 毎日の体重を記録して、7日平均で変化を確認。アカウント不要、記録は端末内に保存。平均体重の公式サイトです。
+- [予算わけ (Budget Pockets)](https://dotnull.co.jp/apps/budget-pockets/ja/): 食費、娯楽、日用品。自分で作った財布に予算を分けて、あといくら使えるかをすぐ確認。 [English](https://dotnull.co.jp/apps/budget-pockets/en/)
+- [また買う？ (Buy Again?)](https://dotnull.co.jp/apps/buy-again/): 商品の写真と「また買う・微妙・買わない」を記録。パッケージから入力候補を読み取り、前の感想を買い物中に見返せます。 [English](https://dotnull.co.jp/apps/buy-again/en/)
+- [期限ノート (Expiry Note)](https://dotnull.co.jp/apps/expiry-note/ja.html): 食品・薬・備えの期限をまとめて管理。 [English](https://dotnull.co.jp/apps/expiry-note/en.html)
+- [うちの型番 (Home Model)](https://dotnull.co.jp/apps/home-model/): 家電や消耗品の型番を写真で記録。ラベルから入力候補を読み取り、交換フィルターや電球を買う前に確認できます。 [English](https://dotnull.co.jp/apps/home-model/en/)
+- [前回いつ？ (Last Done)](https://dotnull.co.jp/apps/last-done/ja.html): 掃除や交換、手入れの実施日をワンタップで記録。前回からの日数を確認できます。 [English](https://dotnull.co.jp/apps/last-done/)
+- [忘れないメモ (Don't Forget Notes)](https://dotnull.co.jp/apps/notes/ja/): すぐ書けるメモ帳。大きなホーム画面ウィジェットと、iPhoneのロック画面ウィジェットで、必要なメモが目に入ります。Androidのロック画面は対応端末で利用できます。 [English](https://dotnull.co.jp/apps/notes/en/)
+- [スマホ休憩 (Phone Break: Screen Time Reminders)](https://dotnull.co.jp/apps/phone-break/ja/index.html): ちょっとだけのつもりが、いつの間にか。アプリを行き来する間の使いすぎを知らせて、画面から離れるきっかけを届けます。 [English](https://dotnull.co.jp/apps/phone-break/en/index.html)
+- [残り予算 (Budget Left)](https://dotnull.co.jp/apps/remaining-budget/ja/): 残りの金額をすぐ確認できる、シンプルな予算管理。 [English](https://dotnull.co.jp/apps/remaining-budget/en/)
+- [ひとくち水槽 (Sip Aquarium)](https://dotnull.co.jp/apps/sip-aquarium/ja.html): 飲んだ量をタップして記録。今日の合計と7日間を確認できます。 [English](https://dotnull.co.jp/apps/sip-aquarium/index.html)
+- [買わなかった貯金 (Skipped Spending)](https://dotnull.co.jp/apps/skipped-spend/ja.html): 見送った買い物をタップで記録し、今日と今月の合計を確認できます。 [English](https://dotnull.co.jp/apps/skipped-spend/index.html)
+- [立替精算 (Split Settle)](https://dotnull.co.jp/apps/split-settle/): 誰が誰にいくら渡すか計算し、結果を共有。全員の登録やアプリ導入は不要です。 [English](https://dotnull.co.jp/apps/split-settle/en/)
+- [時間記録 (Time Log)](https://dotnull.co.jp/apps/time-log/ja.html): 開始・終了だけで、時間の使い方が分かる。 [English](https://dotnull.co.jp/apps/time-log/en.html)
+- [今日いくら稼いだ？ (Today’s Earnings)](https://dotnull.co.jp/apps/today-earnings/ja.html): 時給と勤務予定を設定すると、今日の推定額を表示します。 [English](https://dotnull.co.jp/apps/today-earnings/index.html)
+- [テラピ (Terrapi)](https://dotnull.co.jp/apps/terrapi/): スマホを置いた時間で育つ、ドット絵の爬虫類育成アプリ。レオパやリクガメなど実在する30種類。死なない、広告なし、通知で呼び戻さない。
+
 ## Optional
 
 - 他言語の紹介ページ: [한국어](https://dotnull.co.jp/apps/noutenki/ko/), [简体中文](https://dotnull.co.jp/apps/noutenki/zh-hans/), [繁體中文](https://dotnull.co.jp/apps/noutenki/zh-hant/), [Deutsch](https://dotnull.co.jp/apps/noutenki/de/), [Español](https://dotnull.co.jp/apps/noutenki/es/), [Português](https://dotnull.co.jp/apps/noutenki/pt/), [Русский](https://dotnull.co.jp/apps/noutenki/ru/)
