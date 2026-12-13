@@ -1,0 +1,27 @@
+# 株式会社どっとぬる (DOTNULL Co.,Ltd.)
+
+> 三重県津市の会社です。自動車向けを中心としたカーボン製品の塗装と、iPhone・Android向けのアプリ・ゲームの開発・運営を行っています。
+
+- 会社名: 株式会社どっとぬる（DOTNULL Co.,Ltd.）
+- 法人番号: 6190001032448（適格請求書発行事業者番号 T6190001032448）
+- 設立: 2025年8月1日
+- 代表者: カザヴェシア ブルーノ テツオ（Bruno Tetsuo Casavechia）
+- 所在地: 〒514-2203 三重県津市芸濃町中縄437-1
+- お問い合わせ: info@dotnull.co.jp
+
+## 会社と事業
+
+- [会社概要](https://dotnull.co.jp/company/): 会社情報、代表あいさつ、お問い合わせ先
+- [カーボン製品の塗装](https://dotnull.co.jp/coating/): 自動車向けを中心としたカーボン製品の塗装と、ご相談の方法
+- [プロダクト](https://dotnull.co.jp/products/): 当社のゲームとアプリの一覧
+- [特定商取引法に基づく表記](https://dotnull.co.jp/legal/tokushoho/): アプリ内課金についての表記
+
+## 調色クイズ
+
+塗装の調色をゲームにしたスマートフォン向けパズルです。目標の色に塗料を足して近づけ、正面・すかし・日陰の3つの見え方で合わせます。メタリックやパールも登場します。iPhone・Android向けで、日本語・英語・スペイン語・フランス語・ポルトガル語・ドイツ語・韓国語・中国語（簡体字）に対応しています。基本無料（広告あり）で、広告の削除とプロモードはアプリ内課金です。ゲームとして塗料の効き方を単純化しているため、実際の配合には使えません。
+
+- [調色クイズ 紹介ページ（日本語）](https://dotnull.co.jp/apps/choshoku/ja/)
+- [Color Match Quiz (English)](https://dotnull.co.jp/apps/choshoku/en/)
+- [サポート・よくある質問](https://dotnull.co.jp/apps/choshoku/support/ja/): お問い合わせ先 choshoku@dotnull.co.jp
+- [プライバシーポリシー](https://dotnull.co.jp/apps/choshoku/privacy/ja/)
+- [利用規約](https://dotnull.co.jp/apps/choshoku/terms/ja/)

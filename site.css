@@ -1300,3 +1300,30 @@ body.film-open {
     scroll-behavior: auto;
   }
 }
+
+/* トップ: 会社の紹介（AI・検索向けにも、会社の事実を文章で示す） */
+.home-about {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(36px, 5vw, 64px);
+}
+.home-about p {
+  max-width: 46em;
+}
+.home-about h2 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+.home-about p {
+  margin-top: 12px;
+  font-size: 0.9375rem;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.home-about .more {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
