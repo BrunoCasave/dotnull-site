@@ -75,7 +75,57 @@ def url(page: str, code: str) -> str:
     return f"{BASE}/{p}{code}/"
 
 
-def head(L: dict, page: str, title: str, desc: str, *, canonical: str, redirect: bool = False) -> str:
+PUBLISHER = {
+    "@type": "Organization",
+    "@id": "https://dotnull.co.jp/#organization",
+    "name": "株式会社どっとぬる",
+    "alternateName": "DOTNULL Co.,Ltd.",
+    "url": "https://dotnull.co.jp/",
+}
+
+
+def jsonld(data: dict) -> str:
+    """AI や検索エンジンが内容を読み取るための構造化データ（JSON-LD）"""
+    text = json.dumps({"@context": "https://schema.org", **data}, ensure_ascii=False, indent=1)
+    return '<script type="application/ld+json">\n' + text.replace("</", "<\\/") + "\n</script>"
+
+
+def faq_jsonld(items: list) -> str:
+    return jsonld({
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in items
+        ],
+    })
+
+
+def app_jsonld(L: dict, canonical: str) -> str:
+    x = L["landing"]
+    data = {
+        "@type": "MobileApplication",
+        "name": L["ui"]["app_name"],
+        "url": canonical,
+        "description": x["desc"],
+        "inLanguage": L["code"],
+        "image": f"{BASE}/assets/app-icon.png",
+        "applicationCategory": "GameApplication",
+        "applicationSubCategory": "Puzzle",
+        "operatingSystem": "iOS, Android",
+        "availableLanguage": LANGS,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
+        "publisher": PUBLISHER,
+        "author": PUBLISHER,
+    }
+    if L["code"] != "ja":
+        data["alternateName"] = "調色クイズ"
+    stores = [u for u in (STORE_URLS["ios"], STORE_URLS["android"]) if u]
+    if stores:
+        data["sameAs"] = stores
+    return jsonld(data)
+
+
+def head(L: dict, page: str, title: str, desc: str, *, canonical: str, redirect: bool = False, extra: str = "") -> str:
     alts = "".join(
         f'<link rel="alternate" hreflang="{HREFLANG[c]}" href="{url(page, c)}">' for c in LANGS
     )
@@ -123,7 +173,7 @@ def head(L: dict, page: str, title: str, desc: str, *, canonical: str, redirect:
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{FONTS.get(L['code'], FONTS['ja'])}&display=swap">
 <link rel="stylesheet" href="/apps/choshoku/style.css?v={VERSION}">
-{redirect_js}
+{extra + chr(10) if extra else ""}{redirect_js}
 </head>
 """
 
@@ -306,7 +356,8 @@ def landing(L: dict, all_L: dict, *, root: bool = False) -> str:
     has_store = bool(STORE_URLS["ios"] or STORE_URLS["android"])
     script = f'<script src="/apps/choshoku/stores.js?v={VERSION}" defer></script>\n' if has_store else ""
     return (
-        head(L, "", x["title"], x["desc"], canonical=canonical, redirect=root)
+        head(L, "", x["title"], x["desc"], canonical=canonical, redirect=root,
+             extra=app_jsonld(L, canonical) + "\n" + faq_jsonld(x["faq"]))
         + header(L, "", all_L)
         + f"""<main id="main">
 <section class="hero"><div class="wrap hero-in">
@@ -404,7 +455,8 @@ def support(L: dict, all_L: dict, *, root: bool = False) -> str:
     reply = f"<p>{esc(x['reply'])}</p>" if x.get("reply") else ""
     title = f"{x['title']} | {u['app_name']}"
     return (
-        head(L, "support", title, x["desc"], canonical=url("support", c), redirect=root)
+        head(L, "support", title, x["desc"], canonical=url("support", c), redirect=root,
+             extra=faq_jsonld(x["faq"]))
         + header(L, "support", all_L)
         + f"""<main id="main" class="wrap doc">
 <p class="eyebrow">{esc(u['app_name'])}</p>
