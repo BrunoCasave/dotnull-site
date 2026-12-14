@@ -38,12 +38,14 @@ Brain Weather is a daily 90-second check that shows how sharp you are today as a
 - 公式のIQ検査や医療上の診断ではありません
 - 記録は端末内だけに保存。アカウント登録不要
 - 料金: 無料。最初の3日間は広告なし、その後は結果の前に1日1回まで広告。有料プランはありません
-- 対応: iOS・Android（App Store・Google Play で公開予定）、ブラウザ版あり
+- 対応: iOS・Android（App Store・Google Play で公開中）、ブラウザ版あり
 - 対応言語: 日本語、英語、韓国語、中国語（簡体字・繁体字）、ドイツ語、スペイン語、ポルトガル語、ロシア語
 - 開発・運営: 株式会社どっとぬる / お問い合わせ: noutenki@dotnull.co.jp
 
 - [紹介ページ（日本語）](https://dotnull.co.jp/apps/noutenki/)
 - [Overview (English)](https://dotnull.co.jp/apps/noutenki/en/)
+- [App Store](https://apps.apple.com/app/id6846219146)
+- [Google Play](https://play.google.com/store/apps/details?id=jp.co.dotnull.noutenki)
 - [ブラウザで試す](https://dotnull.co.jp/apps/noutenki/app/)
 - [プライバシーポリシー](https://dotnull.co.jp/apps/noutenki/privacy/)
 
