@@ -27,7 +27,7 @@ h1{font-size:clamp(36px,6vw,60px);line-height:1.12;margin:0 0 18px;font-weight:7
 .lead{color:var(--mute);font-size:18px;max-width:30em;margin:0 0 26px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:14px;background:var(--sun);color:var(--bg);font-weight:700;text-decoration:none}
-.btn2{display:inline-flex;align-items:center;min-height:52px;padding:0 20px;border-radius:14px;border:1px solid var(--line);color:var(--ink);font-weight:700;text-decoration:none}
+.badge{display:inline-flex}.badge img{display:block;height:52px;width:auto}.btn2{display:inline-flex;align-items:center;min-height:52px;padding:0 20px;border-radius:14px;border:1px solid var(--line);color:var(--ink);font-weight:700;text-decoration:none}
 .phone{justify-self:center;width:min(320px,80vw);border-radius:36px;border:8px solid #1d2a5c;overflow:hidden;box-shadow:0 30px 80px #0008;background:#000}
 .phone img{display:block;width:100%;height:auto}
 .band{background:linear-gradient(90deg,var(--rain),var(--cloud),var(--sun),var(--clear));height:10px}
@@ -61,7 +61,7 @@ footer.footer{border-top:1px solid var(--line);padding:38px 0;font-size:13px;col
 <header><a class="brand" href="./"><img src="../img/icon-180.png" alt="">Clima Mental</a><label class="langsel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><select aria-label="Language" onchange="location.href=this.value"><option value=".././">日本語</option><option value="../en/">English</option><option value="../ko/">한국어</option><option value="../zh-hans/">简体中文</option><option value="../zh-hant/">繁體中文</option><option value="../de/">Deutsch</option><option value="../es/" selected>Español</option><option value="../pt/">Português</option><option value="../ru/">Русский</option></select></label></header>
 <div class="hero">
  <div><h1>Revisa tu mente<br>en 90 segundos.</h1><p class="lead">Tres mini tareas de memoria, velocidad y razonamiento muestran cómo está tu mente comparada con tu yo de siempre, como el tiempo: de despejado a lluvia.</p>
- <div class="btns"><a class="btn" href="https://apps.apple.com/app/id6846219146">Descargar en App Store</a><a class="btn" href="https://play.google.com/store/apps/details?id=jp.co.dotnull.noutenki&amp;hl=es">Disponible en Google Play</a><a class="btn2" href="../app/">Pruébalo en el navegador</a></div></div>
+ <div class="btns"><a class="badge" href="https://apps.apple.com/app/id6846219146"><img src="/assets/store-badges/app-store-es.svg" alt="Descargar en App Store" height="52"></a><a class="badge" href="https://play.google.com/store/apps/details?id=jp.co.dotnull.noutenki&amp;hl=es"><img src="/assets/store-badges/google-play-es.png" alt="Disponible en Google Play" height="52"></a><a class="btn2" href="../app/">Pruébalo en el navegador</a></div></div>
  <div class="phone"><img src="../img/es-home.jpg?v=20261212" alt="Pronóstico de hoy" width="390" height="844"></div>
 </div>
 </div>
