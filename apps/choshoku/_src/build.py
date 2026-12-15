@@ -48,8 +48,8 @@ FONTS = {
 
 # 公開後に入れる（例: "https://apps.apple.com/jp/app/id0000000000"）
 STORE_URLS = {
-    "ios": None,
-    "android": None,  # "https://play.google.com/store/apps/details?id=com.brunocasave.choshoku_quiz"
+    "ios": "https://apps.apple.com/app/id6842189136",
+    "android": "https://play.google.com/store/apps/details?id=com.brunocasave.choshoku_quiz",
 }
 # App Store のキャンペーン計測用のプロバイダトークン（数字。App Store Connect で確認）
 APPSTORE_PROVIDER_TOKEN = None
