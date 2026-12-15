@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>脳力レーダー - 16種目の脳トレで4つの力をレーダーに</title>
+<meta name="description" content="言語・推理・記憶・速さの4つの力を、16種目のミニゲームで遊ぶ脳トレアプリ。結果はレーダーチャートで、1週間前・1か月前の自分と重ねて比べられます。無料・登録不要。">
+<meta property="og:title" content="脳力レーダー - 16種目の脳トレで4つの力をレーダーに"><meta property="og:description" content="言語・推理・記憶・速さの4つの力を、16種目のミニゲームで遊ぶ脳トレアプリ。結果はレーダーチャートで、1週間前・1か月前の自分と重ねて比べられます。無料・登録不要。"><meta property="og:image" content="https://dotnull.co.jp/apps/nouryoku-radar/img/og.jpg"><meta property="og:type" content="website">
+<link rel="canonical" href="https://dotnull.co.jp/apps/nouryoku-radar/">
+<meta property="og:url" content="https://dotnull.co.jp/apps/nouryoku-radar/"><meta property="og:site_name" content="株式会社どっとぬる"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://dotnull.co.jp/apps/nouryoku-radar/","url":"https://dotnull.co.jp/apps/nouryoku-radar/","name":"脳力レーダー - 16種目の脳トレで4つの力をレーダーに","inLanguage":"ja","about":{"@id":"https://dotnull.co.jp/apps/nouryoku-radar/#app"},"publisher":{"@id":"https://dotnull.co.jp/#organization"}},{"@type":"MobileApplication","@id":"https://dotnull.co.jp/apps/nouryoku-radar/#app","name":"脳力レーダー","description":"言語・推理・記憶・速さの4つの力を、16種目のミニゲームで遊ぶ脳トレアプリ。結果はレーダーチャートで、過去の自分と重ねて比べられます。","url":"https://dotnull.co.jp/apps/nouryoku-radar/","inLanguage":"ja","applicationCategory":"EducationalApplication","operatingSystem":"iOS, Android","downloadUrl":["https://apps.apple.com/app/id6847466001","https://play.google.com/store/apps/details?id=jp.co.dotnull.nouryoku"],"image":"https://dotnull.co.jp/apps/nouryoku-radar/img/icon-512.png","screenshot":["https://dotnull.co.jp/apps/nouryoku-radar/img/ja-home.jpg","https://dotnull.co.jp/apps/nouryoku-radar/img/ja-grow.jpg","https://dotnull.co.jp/apps/nouryoku-radar/img/ja-list.jpg"],"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@id":"https://dotnull.co.jp/#organization"},"author":{"@id":"https://dotnull.co.jp/#organization"}},{"@type":"FAQPage","@id":"https://dotnull.co.jp/apps/nouryoku-radar/#faq","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"IQがわかる・上がるのですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。脳力レーダーはIQテストで扱われる4つの力をテーマにした脳トレで、知能検査や医療上の診断ではありません。表示する点数は、アプリ内の固定の目盛りで換算した到達度です。"}},{"@type":"Question","name":"記録はどこに保存されますか？","acceptedAnswer":{"@type":"Answer","text":"お使いの端末の中だけです。アカウント登録は不要です。機種変更のときは、設定の「記録を書き出す」と「記録を読み込む」で引き継げます。"}},{"@type":"Question","name":"料金はかかりますか？","acceptedAnswer":{"@type":"Answer","text":"16種目すべてと練習は無料で遊べます。最初の3日間は広告なし、その後は結果の前に1日1回まで広告が表示されます。プレミアム（980円・買い切り）で広告が消え、本番が何回でも遊べるようになります。"}},{"@type":"Question","name":"ランキングはありますか？","acceptedAnswer":{"@type":"Answer","text":"iPhoneはGame Center、AndroidはGoogle Play Gamesのランキングに参加できます（任意）。送るのは各種目その日1回目の本番のスコアだけなので、プレミアムでも順位は有利になりません。"}}]},{"@type":"Organization","@id":"https://dotnull.co.jp/#organization","name":"株式会社どっとぬる","alternateName":"DOTNULL Co.,Ltd","url":"https://dotnull.co.jp/","email":"nouryoku@dotnull.co.jp"}]}</script>
+<link rel="icon" href="img/icon-180.png"><link rel="apple-touch-icon" href="img/icon-180.png">
+<style>
+@font-face{font-family:"Noto Sans JP";font-weight:400;font-display:swap;src:url(/assets/fonts/noto-sans-jp-subset-400.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url(/assets/fonts/noto-sans-jp-subset-700.woff2) format("woff2")}
+:root{--bg:#f4f6fa;--card:#fff;--ink:#14203a;--mute:#5d6884;--line:#dbe2ee;--pri:#2a5bd7;--vc:#d4622f;--pr:#2a7cc7;--wm:#2e8f55;--ps:#8a4fc0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif}
+a{color:var(--pri)}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:9px}
+.top{background:linear-gradient(160deg,#3d7cf0 0%,#2a5bd7 45%,#1c3fae 100%);color:#fff}
+.top .brand{color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding:36px 0 64px}
+h1{font-size:clamp(34px,5.6vw,58px);line-height:1.18;margin:0 0 18px;font-weight:700}
+.lead{opacity:.92;font-size:18px;max-width:30em;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.badge{display:inline-flex}.badge img{display:block;height:52px;width:auto}
+.phone{justify-self:center;width:min(320px,80vw);border-radius:40px;border:9px solid #fff;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.3);background:#fff}
+.phone img{display:block;width:100%;height:auto}
+section{padding:64px 0}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.25;margin:0 0 12px}
+.sub{color:var(--mute);margin:0 0 28px}
+.areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.areas article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 16px;border-top:6px solid var(--c)}
+.areas h3{margin:0;font-size:20px;color:var(--c)}.areas p{margin:4px 0 10px;color:var(--mute);font-size:15px}
+.areas ul{margin:0;padding:0;list-style:none;font-size:15px}.areas li{padding:6px 0;border-top:1px solid var(--line)}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.feats article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.feats h3{margin:0 0 6px;font-size:20px}.feats p{margin:0;color:var(--mute)}
+.shots{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.shots figure{margin:0;flex:0 0 min(240px,66vw);scroll-snap-align:start;text-align:center}
+.shots img{width:100%;height:auto;border-radius:26px;border:6px solid #fff;box-shadow:0 8px 24px rgba(20,32,58,.12)}
+.shots figcaption{color:var(--mute);font-size:14px;margin-top:6px}
+.price{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.price article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.price article.pro{border:2px solid var(--pri)}
+.price h3{margin:0;font-size:20px}.price .yen{font-size:28px;font-weight:700;margin:2px 0 8px}.price .yen small{font-size:14px;color:var(--mute);font-weight:400}
+.price ul{margin:0;padding-left:1.2em;color:var(--mute);font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details p{margin:0 0 14px;color:var(--mute)}
+.support{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.support p{margin:0 0 8px}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:16px}.feats,.price{grid-template-columns:1fr}section{padding:44px 0}}
+@media(max-width:480px){.areas{grid-template-columns:1fr}}
+footer.footer{border-top:1px solid var(--line);padding:38px 0;font-size:13px;color:var(--mute)}
+.footer-top,.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.footer-top{margin-bottom:26px}
+.footer .company{display:flex;align-items:center;gap:12px;font-weight:750;color:var(--ink);text-decoration:none}
+.footer .company span{font-size:12px;font-weight:400}
+.footer nav{display:flex;gap:22px;flex-wrap:wrap}.footer nav a{color:var(--mute)}
+.footer small{font-size:12px}
+@media(max-width:760px){.footer-top,.footer-bottom{align-items:flex-start;flex-direction:column;gap:18px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w">
+<header><a class="brand" href="./"><img src="img/icon-180.png" alt="">脳力レーダー</a></header>
+<div class="hero">
+ <div><h1>4つの力を、<br>レーダーで脳トレ。</h1><p class="lead">言語・推理・記憶・速さ。16種目のミニゲームで遊んだ結果をレーダーチャートにして、1週間前・1か月前の自分と重ねて比べられます。</p>
+ <div class="btns"><a class="badge" href="https://apps.apple.com/app/id6847466001"><img src="/assets/store-badges/app-store-ja.svg" alt="App Store でダウンロード" height="52"></a><a class="badge" href="https://play.google.com/store/apps/details?id=jp.co.dotnull.nouryoku&amp;hl=ja"><img src="/assets/store-badges/google-play-ja.png" alt="Google Play で手に入れよう" height="52"></a></div></div>
+ <div class="phone"><img src="img/ja-home.jpg" alt="ホーム画面。言語・推理・記憶・速さの4軸のレーダーチャート" width="390" height="848"></div>
+</div>
+</div></div>
+
+<section><div class="w">
+<h2>4つの力 × 4種目 ＝ 16種目</h2>
+<p class="sub">1種目は1〜4分。難しさは答えに合わせて自動で変わります。</p>
+<div class="areas">
+<article style="--c:var(--vc)"><h3>言語</h3><p>ことばの意味や関係をつかむ力</p><ul><li>にているところ</li><li>ことばの意味</li><li>ことばの関係</li><li>仲間はずれ</li></ul></article>
+<article style="--c:var(--pr)"><h3>推理</h3><p>図形や数の決まりを見ぬく力</p><ul><li>パターンうめ</li><li>数列のなぞ</li><li>くるくる図形</li><li>ピースあわせ</li></ul></article>
+<article style="--c:var(--wm)"><h3>記憶</h3><p>覚えながら頭の中で操作する力</p><ul><li>数字おぼえ（順）</li><li>数字おぼえ（逆）</li><li>ならべかえ記憶</li><li>ひかるマス</li></ul></article>
+<article style="--c:var(--ps)"><h3>速さ</h3><p>見て判断して手を動かす速さ</p><ul><li>おなじ記号さがし</li><li>記号あて</li><li>同じ？違う？</li><li>数字タッチ</li></ul></article>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="w"><div class="feats">
+<article><h3>比べるのは過去の自分</h3><p>今日のレーダーに、1週間前・1か月前の形を重ねて表示。どの力が伸びたかがひと目でわかります。</p></article>
+<article><h3>迷ったら「今日のおまかせ」</h3><p>力ごとに1種目ずつ、約6分の4種目を毎日えらびます。月1回の定期測定で、同じ条件の記録も残せます。</p></article>
+<article><h3>まちがえた問題は解き方つき</h3><p>結果画面で、まちがえた問題の考え方を確認できます。記録しない練習モードもあります。</p></article>
+<article><h3>ランキングと成長カード</h3><p>Game Center / Google Play Games のランキングに参加できます（任意）。今のレーダーを画像にしてシェアすることも。</p></article>
+<article><h3>登録不要、記録は端末の中</h3><p>アカウントは不要です。記録はお使いの端末の中だけに保存され、機種変更は書き出し・読み込みで引き継げます。</p></article>
+<article><h3>ライトとダーク</h3><p>端末の設定に合わせて、白基調のライトモードと、夜に見やすいダークモードを切り替えます。</p></article>
+</div></div></section>
+
+<section style="padding-top:0"><div class="w"><div class="shots">
+<figure><img src="img/ja-home.jpg" alt="ホームのレーダー" width="390" height="848" loading="lazy"><figcaption>ホーム</figcaption></figure>
+<figure><img src="img/ja-grow.jpg" alt="過去の自分と重ねたレーダー" width="390" height="848" loading="lazy"><figcaption>成長</figcaption></figure>
+<figure><img src="img/ja-list.jpg" alt="種目を選ぶ画面" width="390" height="848" loading="lazy"><figcaption>種目を選ぶ</figcaption></figure>
+<figure><img src="img/ja-matrix.jpg" alt="パターンうめ" width="390" height="848" loading="lazy"><figcaption>パターンうめ</figcaption></figure>
+<figure><img src="img/ja-series.jpg" alt="数列のなぞ" width="390" height="848" loading="lazy"><figcaption>数列のなぞ</figcaption></figure>
+<figure><img src="img/ja-touch.jpg" alt="数字タッチ" width="390" height="848" loading="lazy"><figcaption>数字タッチ</figcaption></figure>
+<figure><img src="img/ja-home-dark.jpg" alt="ダークモードのホーム" width="390" height="848" loading="lazy"><figcaption>ダークモード</figcaption></figure>
+</div></div></section>
+
+<section style="padding-top:0"><div class="w">
+<h2>料金</h2>
+<div class="price">
+<article><h3>無料</h3><p class="yen">0円</p><ul><li>16種目すべてと練習</li><li>本番は各種目1日1回</li><li>まちがえた問題の解き方は1日3問まで</li><li>レーダーの比較は1週間前・1か月前</li><li>最初の3日間は広告なし。その後は結果の前に1日1回まで広告</li></ul></article>
+<article class="pro"><h3>プレミアム</h3><p class="yen">980円 <small>買い切り（アプリ内課金）</small></p><ul><li>広告なし</li><li>本番が何回でも</li><li>まちがえた問題の解き方がすべて</li><li>比較に3か月前・最初の日を追加</li><li>種目ごとの推移が全期間</li><li>成長カードのデザインを追加</li></ul></article>
+</div>
+<p class="note">ランキングに送るのは各種目その日1回目の本番だけなので、プレミアムでも順位は有利になりません。</p>
+</div></section>
+
+<section style="padding-top:0"><div class="w" style="max-width:760px"><h2 id="faq">よくある質問</h2>
+<details><summary>IQがわかる・上がるのですか？</summary><p>いいえ。脳力レーダーはIQテストで扱われる4つの力をテーマにした脳トレで、知能検査や医療上の診断ではありません。表示する点数は、アプリ内の固定の目盛りで換算した到達度（0〜100）です。</p></details>
+<details><summary>記録はどこに保存されますか？</summary><p>お使いの端末の中だけです。アカウント登録は不要です。機種変更のときは、設定の「記録を書き出す」と「記録を読み込む」で引き継げます。</p></details>
+<details><summary>料金はかかりますか？</summary><p>16種目すべてと練習は無料で遊べます。最初の3日間は広告なし、その後は結果の前に1日1回まで広告が表示されます。プレミアム（980円・買い切り）で広告が消え、本番が何回でも遊べるようになります。</p></details>
+<details><summary>機種変更したらプレミアムはどうなりますか？</summary><p>同じ Apple ID / Google アカウントなら、設定の「購入を復元」で引き継げます。iPhone と Android の間では引き継げません。</p></details>
+<details><summary>ランキングはありますか？</summary><p>iPhone は Game Center、Android は Google Play Games のランキングに参加できます（任意）。参加しない間はスコアを送りません。</p></details>
+<details><summary>点数が前より下がりました</summary><p>その日の体調や集中具合で上下します。各種目は直近3回の平均で表示しているので、何日か続けて全体の形を見てください。</p></details>
+</div></section>
+
+<section style="padding-top:0"><div class="w" style="max-width:760px"><h2 id="support">サポート・お問い合わせ</h2>
+<div class="support"><p>ご質問、不具合のご報告、ご要望は、下記のメールアドレスまでお送りください。お使いの機種と OS のバージョンを書き添えていただけると、早くご案内できます。</p>
+<p><a href="mailto:nouryoku@dotnull.co.jp">nouryoku@dotnull.co.jp</a></p>
+<p class="note">株式会社どっとぬる（〒514-2203 三重県津市芸濃町中縄437-1）</p></div>
+</div></section>
+
+<footer class="footer"><div class="w"><div class="footer-top"><a class="company" href="https://dotnull.co.jp/"><img class="dotnull-logo" src="/assets/logo/dotnull-white.svg" alt=".null" width="54" height="22" style="display:inline-block;height:22px;width:auto;vertical-align:middle;border-radius:0;filter:invert(1)"><span>株式会社どっとぬる</span></a><nav><a href="./">アプリ紹介</a><a href="privacy/">プライバシーポリシー</a><a href="/legal/tokushoho/">特定商取引法に基づく表記</a><a href="#support">お問い合わせ</a></nav></div><div class="footer-bottom"><small>© 2026 DOTNULL Co.,Ltd</small></div></div></footer>
+</body>
+</html>
