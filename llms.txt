@@ -22,6 +22,8 @@
 
 - [調色クイズ 紹介ページ（日本語）](https://dotnull.co.jp/apps/choshoku/ja/)
 - [Color Match Quiz (English)](https://dotnull.co.jp/apps/choshoku/en/)
+- [App Store](https://apps.apple.com/app/id6842189136)
+- [Google Play](https://play.google.com/store/apps/details?id=com.brunocasave.choshoku_quiz)
 - [サポート・よくある質問](https://dotnull.co.jp/apps/choshoku/support/ja/): お問い合わせ先 choshoku@dotnull.co.jp
 - [プライバシーポリシー](https://dotnull.co.jp/apps/choshoku/privacy/ja/)
 - [利用規約](https://dotnull.co.jp/apps/choshoku/terms/ja/)
