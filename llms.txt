@@ -62,7 +62,7 @@ Brain Weather is a daily 90-second check that shows how sharp you are today as a
 - [忘れないメモ (Don't Forget Notes)](https://dotnull.co.jp/apps/notes/ja/): すぐ書けるメモ帳。大きなホーム画面ウィジェットと、iPhoneのロック画面ウィジェットで、必要なメモが目に入ります。Androidのロック画面は対応端末で利用できます。 [English](https://dotnull.co.jp/apps/notes/en/)
 - [スマホ休憩 (Phone Break: Screen Time Reminders)](https://dotnull.co.jp/apps/phone-break/ja/index.html): ちょっとだけのつもりが、いつの間にか。アプリを行き来する間の使いすぎを知らせて、画面から離れるきっかけを届けます。 [English](https://dotnull.co.jp/apps/phone-break/en/index.html)
 - [残り予算 (Budget Left)](https://dotnull.co.jp/apps/remaining-budget/ja/): 残りの金額をすぐ確認できる、シンプルな予算管理。 [English](https://dotnull.co.jp/apps/remaining-budget/en/)
-- [ひとくち水槽 (Sip Aquarium)](https://dotnull.co.jp/apps/sip-aquarium/ja.html): 飲んだ量をタップして記録。今日の合計と7日間を確認できます。 [English](https://dotnull.co.jp/apps/sip-aquarium/index.html)
+- [ぷかり (Pukari)](https://dotnull.co.jp/apps/sip-aquarium/ja.html): 飲みもの別に記録し、7日間のグラフと月ごとのカレンダーで振り返れます。記録した日が増えると、シロクマを含む8匹が仲間になります。 [English](https://dotnull.co.jp/apps/sip-aquarium/index.html)
 - [買わなかった貯金 (Skipped Spending)](https://dotnull.co.jp/apps/skipped-spend/ja.html): 見送った買い物をタップで記録し、今日と今月の合計を確認できます。 [English](https://dotnull.co.jp/apps/skipped-spend/index.html)
 - [立替精算 (Split Settle)](https://dotnull.co.jp/apps/split-settle/): 誰が誰にいくら渡すか計算し、結果を共有。全員の登録やアプリ導入は不要です。 [English](https://dotnull.co.jp/apps/split-settle/en/)
 - [時間記録 (Time Log)](https://dotnull.co.jp/apps/time-log/ja.html): 開始・終了だけで、時間の使い方が分かる。 [English](https://dotnull.co.jp/apps/time-log/en.html)
