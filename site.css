@@ -1327,3 +1327,24 @@ body.film-open {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Keep Copy Trap's store links together on narrow game cards. */
+.feature-copytrap .copytrap-store-badges {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+.feature-copytrap .copytrap-store-badges a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  flex: 0 0 auto;
+}
+.feature-copytrap .copytrap-store-badges img {
+  display: block;
+  width: auto;
+  height: clamp(28px, 9.375vw, 40px);
+  max-width: none;
+}
