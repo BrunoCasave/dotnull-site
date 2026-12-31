@@ -338,6 +338,22 @@ body {
 .btn-spinyan { background: #e2583a; color: #fff; }
 .btn-spinyan:hover { background: #ee7d63; }
 
+/* かくれもちの紙の風合いと、やわらかな緑。 */
+.feature-kakuremochi {
+  background: radial-gradient(circle at 90% 10%, #d5e6d5, transparent 48%), #f5edda;
+  color: #302f2b;
+}
+.feature-kakuremochi::before { background-image: radial-gradient(#665a4019 1px, transparent 1px); }
+.feature-kakuremochi .feature-badge { color: #4d5d4b; }
+.feature-kakuremochi .feature-badge span { background: #d4e3d0; color: #304c38; }
+.feature-kakuremochi .feature-brand h3 { font-family: inherit; letter-spacing: 0; }
+.feature-kakuremochi .feature-brand img { border-radius: 22%; filter: none; }
+.feature-kakuremochi .feature-lead { color: #48473f; }
+.feature-kakuremochi .feature-facts li { border-color: #849780; color: #344d38; }
+.feature-kakuremochi .feature-shot { box-shadow: 0 0 0 1px #77694a24, 0 15px 35px -20px #51462d80; }
+.btn-kakuremochi { background: #486d51; color: #fff; }
+.btn-kakuremochi:hover { background: #365940; }
+
 /* テラピ: the app's logo teal and mint LCD glass, with its orange button. */
 .feature-terrapi {
   background: radial-gradient(70% 90% at 100% 0%, #d3f0e238, transparent 75%), #1f5f54;
