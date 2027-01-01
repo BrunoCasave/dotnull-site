@@ -18,10 +18,11 @@
 
 ## かくれもち
 
-写真の中に隠れた仲間を探す、ひとり用のゲームです。集合体、虫やクモ、高所、深海などの写真風の場面が登場します。苦手な写真は隠したり、飛ばしたりできます。iPhone・iPad向けに配信中で、基本プレイは無料です。広告と任意の買い切り商品があります。
+写真の中に隠れた仲間を探す、ひとり用のゲームです。集合体、虫やクモ、高所、深海などの写真風の場面が登場します。苦手な写真は隠したり、飛ばしたりできます。iPhone・iPadとAndroid向けに配信中で、基本プレイは無料です。広告と任意の買い切り商品があります。
 
 - [かくれもち 公式サイト](https://dotnull.co.jp/apps/kakuremochi/)
 - [App Store](https://apps.apple.com/jp/app/id6852923186)
+- [Google Play](https://play.google.com/store/apps/details?id=jp.dotnull.kakuremochi)
 - [サポート](https://dotnull.co.jp/apps/kakuremochi/support/)
 
 ## 調色クイズ
